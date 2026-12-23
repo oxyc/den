@@ -6,8 +6,8 @@ on:
     branches: [master, main]
   workflow_dispatch:
 
-# `swift` runs on `macos-26` (DenKit targets Swift 6 / macOS 15) so it does not compete with
-# `uitest` for the scarcer `xcode-27` pool. `uitest` stays on `xcode-27`, which carries Xcode 27.0
+# `swift` runs on `macos-15` (with Xcode 26.3; DenKit targets Swift 6 / macOS 15) so it avoids
+# `macos-26`/`xcode-27` queue congestion. `uitest` stays on `xcode-27`, which carries Xcode 27.0
 # at /Applications/Xcode_27.app and the tvOS 27.0 simulator runtime.
 concurrency:
   group: ci-${{ github.ref }}
@@ -62,12 +62,14 @@ jobs:
   swift:
     needs: changes
     if: ${{ needs.changes.outputs.denkit == 'true' }}
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+      - name: Select Xcode 26.3
+        run: sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
       - name: Pinned SwiftLint (strict — new warnings are errors)
         run: scripts/swiftlint.sh
       - name: DenKit unit/contract/integration tests + coverage gate

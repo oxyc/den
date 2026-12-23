@@ -28,7 +28,7 @@ concurrency:
 jobs:
   analyze:
     name: Analyze ${{ matrix.language }}
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -37,13 +37,17 @@ jobs:
           - language: javascript-typescript
             runner: ubuntu-latest
           # Swift analysis needs a real build, so it has to run on macOS with the toolchain.
-          # DenKit targets Swift 6 / macOS 15, so `macos-26` avoids competing for `xcode-27`.
+          # DenKit targets Swift 6 / macOS 15, so `macos-15` (with Xcode 26.3) avoids `macos-26`/`xcode-27` queue contention.
           - language: swift
-            runner: macos-26
+            runner: macos-15
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Select Xcode 26.3
+        if: matrix.language == 'swift'
+        run: sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
 
       # Resolve SwiftPM dependencies before CodeQL's DYLD_INSERT_LIBRARIES tracer attaches;
       # tracing git-remote-https on macOS hangs and fails cloning swift-sodium.
