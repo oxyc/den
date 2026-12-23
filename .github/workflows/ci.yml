@@ -41,6 +41,7 @@ jobs:
               - 'Package.swift'
               - 'Vendor/DenCore/**'
             deploy:
+              - '.github/workflows/ci.yml'
               - 'deploy/**'
               - 'spec/tools/**'
               - 'scripts/test-deploy.sh'
@@ -79,10 +80,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install Caddy for the real configuration test
+        with:
+          submodules: recursive
+      - name: Load production-pinned Caddy for the real configuration test
         run: |
-          sudo apt-get update
-          sudo apt-get install -y caddy
+          caddy_image="$(sed -n 's/^Image=//p' deploy/quadlet/den-public-proxy.container)"
+          if ! grep -Eq '^docker\.io/library/caddy@sha256:[0-9a-f]{64}$' <<< "$caddy_image"; then
+            echo 'Production Caddy is not pinned to one immutable image digest.' >&2
+            exit 1
+          fi
+
+          docker pull "$caddy_image"
+          container_id="$(docker create "$caddy_image")"
+          trap 'docker rm -f "$container_id" >/dev/null' EXIT
+
+          caddy_bin="$RUNNER_TEMP/production-caddy/bin"
+          mkdir -p "$caddy_bin"
+          docker cp "$container_id:/usr/bin/caddy" "$caddy_bin/caddy"
+          chmod 0755 "$caddy_bin/caddy"
+          "$caddy_bin/caddy" version
+          echo "$caddy_bin" >> "$GITHUB_PATH"
       - name: All deployment and spec-tool contract tests
         run: bash scripts/test-deploy.sh
 
@@ -94,8 +111,11 @@ jobs:
       - uses: actions/checkout@v7
       - name: Select Xcode 27
         run: sudo xcode-select -s /Applications/Xcode_27.app/Contents/Developer
-      - name: Install tvOS runtime (idempotent; cold runners lack it)
-        run: xcodebuild -downloadPlatform tvOS
+      - name: Install tvOS runtime if absent
+        run: |
+          if ! xcrun simctl list runtimes --json | jq -e '.runtimes[] | select(.isAvailable and (.identifier | startswith("com.apple.CoreSimulator.SimRuntime.tvOS-27")))' >/dev/null; then
+            xcodebuild -downloadPlatform tvOS
+          fi
       - name: Select an available tvOS simulator
         id: tvos-destination
         run: |
