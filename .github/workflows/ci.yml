@@ -36,12 +36,16 @@ jobs:
               - 'Tests/**'
               - 'Package.swift'
               - 'Vendor/DenCore/**'
+              - 'scripts/coverage-gate.sh'
+              - 'scripts/swiftlint.sh'
+              - 'scripts/test-denkit.sh'
             app:
               - '.github/workflows/ci.yml'
               - 'App/**'
               - 'Sources/**'
               - 'Package.swift'
               - 'Vendor/DenCore/**'
+              - 'scripts/coverage-gate.sh'
             deploy:
               - '.github/workflows/ci.yml'
               - 'deploy/**'

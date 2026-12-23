@@ -53,8 +53,10 @@ if [[ -n "$PROF" && -n "$TESTBIN" ]]; then
   checked=1
   # Swift's summary can count one physical line more than once when async/generic coverage regions map back to
   # it (for example it has reported 411 executable lines in a 300-line source file). The policy is LINE coverage,
-  # so annotate the checked-in Sources tree and count each executable source line once. Vendor is outside Sources.
-  COV_TEXT="$(xcrun llvm-cov show -instr-profile "$PROF" "$TESTBIN" "$REPO_ROOT/Sources" 2>&1)" || {
+  # so annotate the checked-in Sources/DenKit tree and count each executable source line once. Scoping to
+  # Sources/DenKit keeps SwiftPM's merged DenKitPackageTests bundle (Xcode 26) aligned with the per-target
+  # DenKitTests bundle (Xcode 27), which only links DenKit. Vendor is outside Sources.
+  COV_TEXT="$(xcrun llvm-cov show -instr-profile "$PROF" "$TESTBIN" "$REPO_ROOT/Sources/DenKit" 2>&1)" || {
     echo "coverage-gate: llvm-cov failed for $TESTBIN" >&2
     echo "$COV_TEXT" | head -3 >&2
     exit 1
