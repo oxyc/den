@@ -2,13 +2,14 @@
 #
 # Separate from `ci.yml` because CodeQL builds its own database and takes minutes — gating every
 # push on it would make the fast lane slow, and a SAST finding is rarely a "stop the line" event.
-# It runs on pushes to master, on PRs, and weekly so a newly-published rule still finds old code.
+# Runs after `CI` finishes on main (so it never competes with CI for a hosted macOS runner slot),
+# weekly so a newly-published rule still finds old code, and manually via workflow_dispatch.
 name: CodeQL
 
 on:
-  push:
-    branches: [master, main]
-  pull_request:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
     branches: [master, main]
   schedule:
     # Monday 04:00 UTC — a new rule set should surface without waiting for a commit.
@@ -27,6 +28,7 @@ concurrency:
 jobs:
   analyze:
     name: Analyze ${{ matrix.language }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled' }}
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -40,6 +42,8 @@ jobs:
             runner: macos-26
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       # Resolve SwiftPM dependencies before CodeQL's DYLD_INSERT_LIBRARIES tracer attaches;
       # tracing git-remote-https on macOS hangs and fails cloning swift-sodium.

@@ -59,6 +59,7 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.denkit == 'true' }}
     runs-on: macos-26
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
@@ -67,7 +68,7 @@ jobs:
         run: scripts/swiftlint.sh
       - name: DenKit unit/contract/integration tests + coverage gate
         run: |
-          swift test --enable-code-coverage
+          DENKIT_TEST_TIMEOUT_SECONDS=600 bash scripts/test-denkit.sh --enable-code-coverage
           bash scripts/coverage-gate.sh
 
   # The dataset sync runs as root under a systemd timer on the deploy host, where a mistake wedges
@@ -108,6 +109,7 @@ jobs:
     needs: [changes, swift]
     if: ${{ !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.app == 'true' && (needs.swift.result == 'success' || needs.swift.result == 'skipped') }}
     runs-on: xcode-27
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v7
       - name: Select Xcode 27

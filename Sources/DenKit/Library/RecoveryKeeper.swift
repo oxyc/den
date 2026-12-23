@@ -1,4 +1,5 @@
 import CryptoKit
+import Dispatch
 import Foundation
 
 /// What a recovery code needs of the library log: its `set:recovery` row, compare-and-set writes of it, a read to the
@@ -165,10 +166,14 @@ public final class RecoveryKeeper {
         // non-cancellable worker and still receives the full timeout once its own worker is admitted.
         let lease = try await RecoveryDerivationGate.shared.acquire()
         let (results, continuation) = AsyncStream<Result<RecoveryCode.Derived, any Error>>.makeStream()
-        Task.detached(priority: .userInitiated) {
+        // Offload the synchronous Argon2id derivation onto GCD rather than Swift's cooperative pool so
+        // heavy C work (or a held test gate) cannot starve cooperative threads on low-core hosts.
+        DispatchQueue.global(qos: .userInitiated).async {
             let result = Result { try derive(data) }
-            await RecoveryDerivationGate.shared.release(lease)
-            continuation.yield(result)
+            Task {
+                await RecoveryDerivationGate.shared.release(lease)
+                continuation.yield(result)
+            }
         }
         let timer = Task {
             try? await Task.sleep(for: timeout)

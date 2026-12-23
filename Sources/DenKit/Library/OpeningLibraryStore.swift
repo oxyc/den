@@ -1,11 +1,21 @@
-/// A library store opened off the caller's thread: `open` runs on a background task from init, and every call waits
+import Dispatch
+
+/// A library store opened off the caller's thread: `open` runs on a background queue from init, and every call waits
 /// for it, so nothing reads the library as empty merely because it has not opened yet. Whatever `open` returns — the
 /// SQLite store, or the fallback it chose and reported when that failed — answers every call.
 public final class OpeningLibraryStore: RuntimeFencedLibraryStore {
     private let opening: Task<any LibraryStore, Never>
 
     public init(_ open: @escaping @Sendable () -> any LibraryStore) {
-        opening = Task.detached(priority: .userInitiated) { open() }
+        // Run the synchronous open on GCD rather than Swift's cooperative pool so blocking SQLite I/O
+        // (or a held test gate) cannot starve cooperative threads on low-core hosts.
+        opening = Task {
+            await withCheckedContinuation { continuation in
+                DispatchQueue.global(qos: .userInitiated).async {
+                    continuation.resume(returning: open())
+                }
+            }
+        }
     }
 
     /// The store, once open.
