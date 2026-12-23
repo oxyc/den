@@ -208,7 +208,7 @@ final class ScreenUITests: XCTestCase {
         XCTAssertTrue(retry.waitForExistence(timeout: 10))
         XCTAssertTrue(Remote.press(.down, in: app, max: 25) { retry.hasFocus })
         XCUIRemote.shared.press(.select)
-        XCTAssertTrue(Remote.press(.up, in: app) { !retry.hasFocus && !app.focusedIdentifier.isEmpty },
+        XCTAssertTrue(Remote.press(.up, in: app) { !["", "detail_studio_retry"].contains(app.focusedIdentifier) },
                       "the viewer can leave Retry while its exact lane is busy")
 
         let studio = app.buttons["detail_studio_Q182950"]

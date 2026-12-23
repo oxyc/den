@@ -27,7 +27,8 @@ final class MockStudioAtlasHTTP: HTTPClient, @unchecked Sendable {
             }
             if fails { return response(request, status: 503, body: "{}") }
             if mode == .lookupSlowRecovery, attempt == 2 {
-                try await Task.sleep(nanoseconds: 1_000_000_000)
+                // Leave enough headroom for slower CI simulators to move focus off Retry before recovery lands.
+                try await Task.sleep(nanoseconds: 3_000_000_000)
             }
             if mode == .lookupEmpty {
                 return response(request, status: 200, body: #"{"studios":[]}"#)

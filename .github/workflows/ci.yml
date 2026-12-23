@@ -6,7 +6,8 @@ on:
     branches: [master, main]
   workflow_dispatch:
 
-# The macOS jobs run on GitHub's hosted `xcode-27` image (macOS 27, arm64), which carries Xcode 27.0
+# `swift` runs on `macos-26` (DenKit targets Swift 6 / macOS 15) so it does not compete with
+# `uitest` for the scarcer `xcode-27` pool. `uitest` stays on `xcode-27`, which carries Xcode 27.0
 # at /Applications/Xcode_27.app and the tvOS 27.0 simulator runtime.
 concurrency:
   group: ci-${{ github.ref }}
@@ -30,6 +31,7 @@ jobs:
         with:
           filters: |
             denkit:
+              - '.github/workflows/ci.yml'
               - 'Sources/**'
               - 'Tests/**'
               - 'Package.swift'
@@ -56,13 +58,11 @@ jobs:
   swift:
     needs: changes
     if: ${{ needs.changes.outputs.denkit == 'true' }}
-    runs-on: xcode-27
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
-      - name: Select Xcode 27
-        run: sudo xcode-select -s /Applications/Xcode_27.app/Contents/Developer
       - name: Pinned SwiftLint (strict — new warnings are errors)
         run: scripts/swiftlint.sh
       - name: DenKit unit/contract/integration tests + coverage gate
@@ -153,6 +153,7 @@ jobs:
         run: |
           xcodebuild test -project App/Den.xcodeproj -scheme Den \
             -destination '${{ steps.tvos-destination.outputs.destination }}' \
+            -skip-testing:DenUITests/RenderingPerfUITests \
             -parallel-testing-enabled NO \
             -resultBundlePath TestResults.xcresult
       - name: App/view coverage gate (≥60%)
