@@ -104,8 +104,9 @@ jobs:
         run: bash scripts/test-deploy.sh
 
   uitest:
-    needs: changes
-    if: ${{ needs.changes.outputs.app == 'true' }}
+    # Run after `swift` so CI never requests two macOS runners at once and fails fast on DenKit/lint errors.
+    needs: [changes, swift]
+    if: ${{ !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.app == 'true' && (needs.swift.result == 'success' || needs.swift.result == 'skipped') }}
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
@@ -176,8 +177,8 @@ jobs:
           results='${{ needs.changes.result }} ${{ needs.secrets-guard.result }} ${{ needs.swift.result }} ${{ needs.uitest.result }} ${{ needs.deploy.result }}'
           echo "results: $results"
           for r in $results; do
-            if [ "$r" = "failure" ] || [ "$r" = "cancelled" ]; then
-              echo "a required job failed"; exit 1
+            if [ "$r" != "success" ] && [ "$r" != "skipped" ]; then
+              echo "a required job did not succeed ($r)"; exit 1
             fi
           done
           echo "ci-ok"
