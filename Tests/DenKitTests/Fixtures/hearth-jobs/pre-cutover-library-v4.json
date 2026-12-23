@@ -1,0 +1,55 @@
+{
+  "snapshotRevision": "legacy_rev_42",
+  "lease": {
+    "kind": "set",
+    "schema": 2,
+    "name": "download-lease",
+    "values": {
+      "lease": {"value": {"strings": ["apple-tv", "8"]}, "at": [1796200800000, 0, "device-a"]}
+    }
+  },
+  "rows": [
+    {
+      "kind": "set",
+      "schema": 2,
+      "name": "download:movie:550:-1:-1",
+      "values": {
+        "release": {"value": {"string": "{\"cached\":false,\"identity\":\"hash-q\",\"label\":\"Film Q\",\"url\":\"/scout/p/q\"}"}, "at": [1796100000000, 0, "device-a"]},
+        "title": {"value": {"string": "{\"mediaId\":550,\"mediaType\":\"movie\",\"title\":\"Film Q\"}"}, "at": [1796100000000, 0, "device-a"]},
+        "queuedAt": {"value": {"int": 1796100000000}, "at": [1796100000000, 0, "device-a"]},
+        "candidates": {"value": {"int": 3}, "at": [1796100000000, 0, "device-a"]},
+        "tried": {"value": {"strings": ["hash-old"]}, "at": [1796100010000, 0, "device-a"]}
+      }
+    },
+    {
+      "kind": "set",
+      "schema": 2,
+      "name": "download:tv:1399:2:2",
+      "values": {
+        "title": {"value": {"string": "{\"airDate\":1797000000000,\"episode\":2,\"mediaId\":1399,\"mediaType\":\"tv\",\"season\":2,\"title\":\"Rebecka Martinsson\"}"}, "at": [1796130000000, 0, "device-a"]},
+        "queuedAt": {"value": {"int": 1796130000000}, "at": [1796130000000, 0, "device-a"]},
+        "exhausted": {"value": {"bool": true}, "at": [1796130000000, 0, "device-a"]},
+        "retries": {"value": {"int": 5}, "at": [1796130300000, 0, "device-a"]}
+      }
+    },
+    {
+      "kind": "set",
+      "schema": 2,
+      "name": "download:movie:553:-1:-1",
+      "values": {
+        "release": {"value": {"string": "{\"cached\":true,\"identity\":\"hash-done\",\"label\":\"Film Done\",\"url\":\"/scout/p/done\"}"}, "at": [1796125000000, 0, "device-a"]},
+        "title": {"value": {"string": "{\"mediaId\":553,\"mediaType\":\"movie\",\"title\":\"Film Done\"}"}, "at": [1796125000000, 0, "device-a"]},
+        "queuedAt": {"value": {"int": 1796125000000}, "at": [1796125000000, 0, "device-a"]},
+        "announced": {"value": {"bool": true}, "at": [1796125300000, 0, "device-a"]}
+      }
+    },
+    {
+      "kind": "set",
+      "schema": 2,
+      "name": "download:movie:552:-1:-1",
+      "values": {
+        "removed": {"value": {"bool": true}, "at": [1796120000000, 0, "device-b"]}
+      }
+    }
+  ]
+}

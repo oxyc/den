@@ -1,0 +1,12 @@
+{
+  "id": 550,
+  "cast": [
+    { "id": 819, "name": "Edward Norton", "character": "The Narrator", "profile_path": "/aoxPi6dz6Lg5lN1uOFiZHU58oAr.jpg", "order": 0 },
+    { "id": 287, "name": "Brad Pitt", "character": "Tyler Durden", "profile_path": "/cckcYc2v0yh8tIVGcXBdvUchQRX.jpg", "order": 1 },
+    { "id": 1283, "name": "Helena Bonham Carter", "character": "Marla Singer", "profile_path": "/DDeITcCpnBd0CkAIRPhggy9bt5.jpg", "order": 2 }
+  ],
+  "crew": [
+    { "id": 7467, "name": "David Fincher", "job": "Director", "department": "Directing", "profile_path": "/dcBHejOsKvzVZVozWJAPzYthb8X.jpg" },
+    { "id": 7469, "name": "Jim Uhls", "job": "Screenplay", "department": "Writing", "profile_path": null }
+  ]
+}

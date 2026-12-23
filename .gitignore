@@ -1,0 +1,54 @@
+# secrets / API keys — never commit
+Secrets.xcconfig
+# signing identity (team, bundle identifier, device ids) — per developer
+Signing.xcconfig
+**/Secrets.swift
+*.env
+.env
+
+# local, machine-specific Claude context (host IPs, access runbook) — never commit
+CLAUDE.local.md
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+DerivedData/
+build/
+*.xcworkspace/xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# CocoaPods / Carthage (if ever used)
+Pods/
+Carthage/Build/
+
+# Node
+node_modules/
+
+# macOS / editor
+.DS_Store
+*.swp
+
+# taxonomy-backfill working dirs — scratch enriched records hold raw TMDB overviews
+# (ToS: never redistribute). Only the derived labels/vectors index is shippable, and even
+# that is a one-time central artifact, not committed here. Covers out/ (movie), out-tv/, and
+# out.smoke.*/ scratch.
+tools/taxonomy-backfill/out*
+
+# Device log captures (field diagnostics — see deploy/log-collector.py)
+.logs/
+
+# Tool scratch that lands in the repo root. Not source, not worth reviewing, and a `git status`
+# full of it is how a real stray file goes unnoticed.
+.playwright-mcp/
+test-results/
+__pycache__/
+# Saved work-in-progress patches from earlier sessions (`.<topic>-work/`).
+.*-work/
+# Local review captures and parity screenshots.
+.artifacts/
+docs/parity-baseline/
+docs/parity-review/

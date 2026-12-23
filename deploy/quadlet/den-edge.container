@@ -1,0 +1,46 @@
+# den-edge — Den's sync relay: phone linking, the companion inbox, the library backup, the shared plugin list
+# and settings, and the companion web page, at host :8094. Read-only rootfs. Authoritative state is under
+# /var/lib/den/edge-data; reconstructible provider answers use a separate persistent, non-backed-up host tree.
+# It also serves the Cast page, on CAST_ORIGIN's host and only there (den-edge#569, which replaced den-cast).
+# Its host ports, :8094 and :8096, are den-edge.socket's, not published here: systemd keeps them open while this
+# container is replaced, so a restart queues connections instead of refusing them.
+[Unit]
+Description=den-edge (sync relay)
+# A durable first-deploy transaction marker. Starting with only a prefix of the five legacy directories moved would
+# hide the rest behind empty child mounts and create two cache histories; provisioning clears this only after verify.
+ConditionPathExists=!/var/lib/den/edge-provider-cache/.migration-incomplete
+# The socket must exist before the container starts, or it would start with nothing to hand it.
+Requires=den-edge.socket
+After=den-edge.socket
+
+[Container]
+Image=ghcr.io/oxyc/den-edge:latest
+ContainerName=den-edge
+LogDriver=journald
+Network=den.network
+IP=10.89.0.10
+EnvironmentFile=/etc/den/env/den-edge.env
+Volume=/var/lib/den/edge-data:/data
+# These keep den-edge's existing DATA_DIR layout while preventing six-month provider answers from entering the
+# authoritative-state backup. Child bind mounts override only these directories inside the /data parent mount.
+Volume=/var/lib/den/edge-provider-cache/tmdb:/data/tmdb
+Volume=/var/lib/den/edge-provider-cache/ratings:/data/ratings
+Volume=/var/lib/den/edge-provider-cache/warnings:/data/warnings
+Volume=/var/lib/den/edge-provider-cache/skipdb:/data/skipdb
+Volume=/var/lib/den/edge-provider-cache/title-metadata:/data/title-metadata
+Volume=/run/den-public:/run/den-public:ro
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+PidsLimit=64
+# No auto-update label: den-update proves a new image serves before pinning its digest. --stop-timeout is
+# headroom over den-edge's own 8s drain. 256 MiB: den-edge holds up to 32 cold TMDB answers at once (128 MiB at their
+# 4 MiB ceiling, `DERIVED_RESPONSE_BUDGET_BYTES` in den-edge 0.212.0+), so a screen of search results is one wave.
+PodmanArgs=--memory=256m --stop-timeout=25
+
+[Service]
+Restart=always
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

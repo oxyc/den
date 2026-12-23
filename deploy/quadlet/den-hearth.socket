@@ -1,0 +1,24 @@
+# den-hearth's host ports, owned by systemd instead of by the container: :8080 Scout, :8090 the prefixed listener,
+# :8092 Reel, :8093 Subtitles, :8095 Remux. Restarting den-hearth.service (a deploy, a crash) leaves them open, so a
+# connection made in the gap (a TV asking Scout for streams) waits in the kernel queue and is served by the new
+# container instead of being refused. Installed to /etc/systemd/system by provision-podman.sh (Quadlet only reads
+# .container/.network/... files).
+#
+# The container receives them from fd 3 (LISTEN_FDS=5) and den-hearth serves each as the listener on its port
+# (oxyc/den-hearth#89), so these must be the same numbers as its PORT and HEARTH_*_PORT. It still binds those ports
+# itself, inside its own network namespace, for den-edge, which reaches Remux and /den by name on den.network. An
+# image older than #89 ignores the sockets and would leave all five accepting and answering nothing.
+#
+# IPv4 on purpose, as the PublishPort lines it replaces were.
+[Unit]
+Description=den-hearth listening sockets (kept open across restarts)
+
+[Socket]
+ListenStream=0.0.0.0:8080
+ListenStream=0.0.0.0:8090
+ListenStream=0.0.0.0:8092
+ListenStream=0.0.0.0:8093
+ListenStream=0.0.0.0:8095
+
+[Install]
+WantedBy=sockets.target

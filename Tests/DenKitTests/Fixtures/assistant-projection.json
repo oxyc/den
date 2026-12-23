@@ -1,0 +1,430 @@
+{
+ "note": "the assistant_projection case of den-spec vectors/assistant-v1.json (den-spec 1d4bbf9), request and exact answer",
+ "request": {
+  "documents": [
+   {
+    "addedAt": 1789964000000,
+    "format": 4,
+    "kind": "title",
+    "reaction": {
+     "at": [
+      1789964000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "seen"
+    },
+    "status": {
+     "at": [
+      1789964000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "watchlist"
+    },
+    "title": {
+     "id": 550,
+     "type": "movie"
+    }
+   },
+   {
+    "addedAt": 1789960400000,
+    "deleted": {
+     "at": [
+      1789996400000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": true
+    },
+    "format": 4,
+    "kind": "title",
+    "reaction": {
+     "at": [
+      1789960400000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "love"
+    },
+    "status": {
+     "at": [
+      1789960400000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "watchlist"
+    },
+    "title": {
+     "id": 13,
+     "type": "movie"
+    }
+   },
+   {
+    "format": 4,
+    "kind": "title",
+    "reaction": {
+     "at": [
+      1789967600000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "love"
+    },
+    "resume": {
+     "at": [
+      1789967600000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": 1,
+     "viewing": 0
+    },
+    "status": {
+     "at": [
+      1789967600000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "watched"
+    },
+    "title": {
+     "id": 603,
+     "type": "movie"
+    },
+    "watch": {
+     "cleared": null,
+     "plays": {
+      "0": 1789967600000
+     }
+    }
+   },
+   {
+    "format": 4,
+    "kind": "title",
+    "reaction": {
+     "at": [
+      0,
+      1,
+      ""
+     ],
+     "value": "like"
+    },
+    "status": {
+     "at": [
+      0,
+      1,
+      ""
+     ],
+     "value": "watched"
+    },
+    "title": {
+     "id": 27205,
+     "type": "movie"
+    }
+   },
+   {
+    "format": 4,
+    "kind": "title",
+    "resume": {
+     "at": [
+      1789971200000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "seconds": 2000,
+     "value": 0.4,
+     "viewing": 0
+    },
+    "status": {
+     "at": [
+      1789971200000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "inProgress"
+    },
+    "title": {
+     "id": 680,
+     "type": "movie"
+    }
+   },
+   {
+    "format": 4,
+    "kind": "title",
+    "reaction": {
+     "at": [
+      1789985600000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "dislike"
+    },
+    "status": {
+     "at": [
+      1789978400000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": "inProgress"
+    },
+    "title": {
+     "id": 1399,
+     "type": "tv"
+    }
+   },
+   {
+    "episodes": {
+     "1": {
+      "cleared": null,
+      "imported": false,
+      "plays": {
+       "0": 1789974800000
+      },
+      "progress": {
+       "at": [
+        1789974800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": 1,
+       "viewing": 0
+      }
+     },
+     "2": {
+      "cleared": null,
+      "imported": false,
+      "plays": {},
+      "progress": {
+       "at": [
+        1789978400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": 0.5,
+       "viewing": 0
+      }
+     }
+    },
+    "format": 4,
+    "kind": "season",
+    "season": 1,
+    "seasonReset": null,
+    "title": {
+     "id": 1399,
+     "type": "tv"
+    }
+   },
+   {
+    "episodes": {
+     "1": {
+      "cleared": null,
+      "imported": true,
+      "plays": {
+       "-9005409272740992": 1789982000000
+      }
+     }
+    },
+    "format": 4,
+    "kind": "season",
+    "season": 1,
+    "seasonReset": null,
+    "title": {
+     "id": 1396,
+     "type": "tv"
+    }
+   }
+  ],
+  "grants": {
+   "kind": "set",
+   "name": "assistant-grants",
+   "schema": 2,
+   "values": {
+    "0ad714db3029f1b328e84e1179ecf55e": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+     }
+    },
+    "d7047d7faa4c6f77e1919c132bb6bd9f": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+     }
+    },
+    "fee3c42b428a8786487289d6d6ad544d": {
+     "at": [
+      1789996400000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+     }
+    }
+   }
+  },
+  "head": 4711,
+  "layouts": {
+   "1396": {
+    "last_aired": {
+     "episode": 3,
+     "season": 1
+    },
+    "seasons": [
+     {
+      "episodes": 3,
+      "season": 1
+     }
+    ]
+   }
+  },
+  "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+  "localRevoked": [
+   "b022f916e009de3d52089206f3695532"
+  ],
+  "now": 1790000000000,
+  "prefs": {
+   "kind": "set",
+   "name": "prefs",
+   "schema": 2,
+   "values": {
+    "den.excludedGenreIDs": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "ints": [
+       27,
+       16
+      ]
+     }
+    },
+    "den.excludedLanguages": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "strings": [
+       "tr"
+      ]
+     }
+    },
+    "den.hideAnime": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "bool": true
+     }
+    },
+    "den.hideWatched": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "bool": true
+     }
+    },
+    "den.minReleaseYear": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "int": 1970
+     }
+    }
+   }
+  },
+  "random": "9c8b51a6e9216e23b1f472ea4d41c1f6bb32c18762ca965ae3cb4b9420ccf3fd",
+  "read": {
+   "kind": "set",
+   "name": "assistant-read",
+   "schema": 2,
+   "values": {
+    "0ad714db3029f1b328e84e1179ecf55e": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"client\":\"Claude\",\"createdAt\":1787321600000,\"expiresAt\":1789913600000,\"key\":\"jNa-2AkD5az5afISUTcAHkr-ukSxXXWqnLePw2ZmcPo\",\"revokedAt\":null,\"v\":1}"
+     }
+    },
+    "b022f916e009de3d52089206f3695532": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"QgCRcu0X1XPxqEVy4996dVSqozL611eXrBXxf0GkfRA\",\"revokedAt\":null,\"v\":1}"
+     }
+    },
+    "d7047d7faa4c6f77e1919c132bb6bd9f": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"AnT77kYIMEcXvHr9Sq8a1Kw8O65rGj75hxMa7hl6pKc\",\"revokedAt\":null,\"v\":1}"
+     }
+    },
+    "fee3c42b428a8786487289d6d6ad544d": {
+     "at": [
+      1789136000000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"8mENSooY02HtHop3pWci3a9ij3fMcvz6TuZS-hcztD0\",\"revokedAt\":null,\"v\":1}"
+     }
+    }
+   }
+  }
+ },
+ "ok": {
+  "counts": {
+   "continue": 3,
+   "rated": 3,
+   "seen": 4,
+   "watchlist": 1
+  },
+  "delete": [
+   "0ad714db3029f1b328e84e1179ecf55e",
+   "b022f916e009de3d52089206f3695532",
+   "fee3c42b428a8786487289d6d6ad544d"
+  ],
+  "digest": "ecb81b80ff57a67cc0952b390069e4ad8f44244459565cd36804592847032d0e",
+  "publish": [
+   {
+    "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "parts": [
+     "TyxKmk_SE_RAdnVbatQIaAHn-gMtw2TV8M333w5s8MAr7g29zDk22OSMZErppD3sM9a9ROv6zb2Na9VEDklXx-7XS8v4hYr_bj6iRHMNcdskPdIEqa-Ggnlxs4zsBnteEWeEUPYwKEJrIyd9kExjSm42mw8Wfpkzk8vKblVJqyHaJnBb66dZ1EGa83CwNAPTSmnlTj20Tdz65kPpKzn-9JtzJSvdo-68EoyKEIidlAXfPvz9_plkHW0GcKc2C6TZxdjVkC1q-1l5IrQSIwgdIdQT6aA7vhaQK-LijiA70cOYYWWuWCfiIARkAM5q8uYIk646p6ZfueC9ohCNXeYGNn55uKcU_KR0FiPyyVG7Z6pQDr0uxOug4l8KYswHuAVjO5hOg9HgZ26LAtNTt5LGTICA3zcsG5uzhtMuOUSInyqWjGMnQOGCdAXdGrVLfxuyf2EEyF1KGKI0I62ziAqk-h5l_g"
+    ],
+    "set": "fa55fe2ae16c6d338a484d1b247bb6f6"
+   }
+  ],
+  "skipped": 0
+ }
+}

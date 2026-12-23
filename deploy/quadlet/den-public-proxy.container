@@ -1,0 +1,36 @@
+# The only process on public :443. Host networking is intentional: the router forwards TCP 443 here and
+# den-remux and den-reel bind host loopback ports 8095/8092. The Caddyfile exposes signed media paths only.
+[Unit]
+Description=den public signed-media listener
+After=network-online.target den-public-listener.service
+Wants=network-online.target
+Requires=den-public-listener.service
+ConditionPathExists=/etc/den/public-cert/fullchain.pem
+ConditionPathExists=/etc/den/public-cert/key.pem
+ConditionPathExists=!/etc/den/public/reel-rollout-pending
+
+[Container]
+Image=docker.io/library/caddy@sha256:de23def33b17fb5d1290b0f6c2add1d70780e52341896c00a4c8a2a2fe9d355e
+ContainerName=den-public-proxy
+Network=host
+LogDriver=journald
+EnvironmentFile=/etc/den/env/den-public-proxy.env
+Volume=/etc/den/public/Caddyfile:/etc/caddy/Caddyfile:ro
+Volume=/etc/den/public/access-log.caddy:/etc/caddy/access-log.caddy:ro
+Volume=/etc/den/public/reel.caddy:/etc/caddy/reel.caddy:ro
+Volume=/etc/den/public-cert:/cert:ro
+ReadOnly=true
+Tmpfs=/data:size=16m,mode=0700
+Tmpfs=/config:size=4m,mode=0700
+NoNewPrivileges=true
+DropCapability=ALL
+AddCapability=NET_BIND_SERVICE
+PidsLimit=32
+PodmanArgs=--memory=64m --stop-timeout=10
+
+[Service]
+Restart=always
+TimeoutStopSec=30
+
+# No [Install]: den-public-listener starts this only for a live signed-media purpose and stops it when the last
+# remux session/Reel lease ends. A backend restart yields a bounded 502 without tearing down unrelated playback.

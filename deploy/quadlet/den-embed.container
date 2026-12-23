@@ -1,0 +1,36 @@
+# den-embed — bge-m3 int8 embedder for atlas semantic search. The service/API name stays
+# den-embed, but its implementation and release image are owned by den-atlas. Internal only
+# (no host port): atlas reaches it by name on den.network. Model baked into the image; idle-unloads after
+# IDLE_UNLOAD_SECS. Memory-capped, read-only rootfs (it writes nothing at runtime), capabilities
+# dropped, runs as the image's non-root uid.
+[Unit]
+Description=den-embed (bge-m3 embedder)
+
+[Container]
+Image=ghcr.io/oxyc/den-atlas-embed:latest
+ContainerName=den-embed
+LogDriver=journald
+Network=den.network
+EnvironmentFile=/etc/den/env/den-embed.env
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+PidsLimit=128
+# This unit deliberately carries no auto-update label. Updates go through `den-update`
+# (deploy/den-update.sh), which proves a new image serves before pinning its digest in
+# <unit>.container.d/10-digest.conf. Podman's own updater pulls `:latest` and restarts with no
+# verification and nothing to roll back to, and would fight that pin.
+# --stop-timeout is headroom over den-embed's own drain (DRAIN_GRACE_SECS, default 8s),
+# which is deliberately sized to fit under podman's default 10s so the drain works whether or not
+# this file has reached the box. Before the drain existed the binary was PID 1 with no SIGTERM
+# handler, so every deploy and auto-update was a 10s hard kill with in-flight embeds cut.
+PodmanArgs=--memory=1536m --stop-timeout=25
+
+[Service]
+Restart=always
+TimeoutStartSec=90
+# Above podman's 25s, or systemd's own stop timeout fires first and the container's is never reached.
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

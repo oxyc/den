@@ -1,0 +1,50 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Den favicon variations</title>
+<style>
+  body { margin: 0; padding: 24px; font: 14px/1.4 -apple-system, system-ui, sans-serif; background: #fff; color: #111; }
+  h2 { margin: 28px 0 8px; font-size: 16px; }
+  p { margin: 0 0 8px; color: #555; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .tab { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; }
+  .light { background: #f1f3f4; }
+  .dark { background: #202124; color: #e8eaed; }
+  .tab span { font-size: 13px; }
+  img.big { width: 128px; height: 128px; }
+  .brand img { max-width: 360px; border-radius: 12px; }
+</style>
+<body>
+  <h1>Den favicon variations</h1>
+  <p>
+    The directions explored for the web favicon, 2026-09-22. B was chosen; <code>make icon</code> now generates it
+    (and the rest of the web set) into <code>../web/</code>. These are kept for reference and are not generated.
+  </p>
+  <div id="list"></div>
+
+  <h2>For reference: the designer mark (TV icon)</h2>
+  <div class="row brand">
+    <img src="../den-icon.png" alt="TV icon mark" />
+    <img src="../den-lockup.png" alt="lockup" />
+  </div>
+
+  <script>
+    const variants = [
+      ['a-arch-soft-light.svg', 'A — the arch (the n) with its soft white light, inset on the dark plate. Straight from the TV mark’s numbers.'],
+      ['b-arch-bleed.svg', 'B — same, but the arch fills the plate and runs off the bottom edge: no spare space.'],
+      ['c-arch-no-plate-adaptive.svg', 'C — no plate: the arch alone, dark on light tabs and light on dark tabs, with amber light inside.'],
+      ['d-arch-bleed-warm.svg', 'D — B with a warm amber gradient inside the arch.'],
+      ['e-glow-plate.svg', 'E — B with a brighter light, a lit floor and a subtle plate gradient (closest to the TV icon’s mood).'],
+    ];
+    const list = document.getElementById('list');
+    for (const [file, note] of variants) {
+      const sizes = [16, 32, 64].map((s) => `<img src="${file}" width="${s}" height="${s}">`).join('');
+      list.insertAdjacentHTML('beforeend', `
+        <h2>${file}</h2><p>${note}</p>
+        <div class="row">
+          <div class="tab light">${sizes}<span>Den</span></div>
+          <div class="tab dark">${sizes}<span>Den</span></div>
+          <img class="big" src="${file}">
+        </div>`);
+    }
+  </script>
+</body>

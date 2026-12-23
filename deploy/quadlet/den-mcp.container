@@ -1,0 +1,30 @@
+# den-mcp — Den's MCP server: Claude and ChatGPT search Den's index through it. Internal only (no host
+# port): den-edge relays /mcp to it by name on den.network (http://den-mcp:8080), after checking the token's session,
+# and den-mcp asks den-atlas the same way. One static binary on scratch, a few MB of RAM; read-only rootfs (it writes
+# nothing), capabilities dropped, the image's non-root uid.
+[Unit]
+Description=den-mcp (MCP server for assistants)
+# Only with the connector configured (render-env.sh writes this file when den-mcp has an origin and den-edge's key);
+# otherwise the unit is skipped rather than started into a crash loop.
+ConditionPathExists=/etc/den/env/den-mcp.enabled
+
+[Container]
+Image=ghcr.io/oxyc/den-mcp:latest
+ContainerName=den-mcp
+LogDriver=journald
+Network=den.network
+EnvironmentFile=/etc/den/env/den-mcp.env
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+PidsLimit=32
+# No auto-update label: den-update proves a new image serves before pinning its digest. --stop-timeout is headroom
+# over den-mcp's own 8s drain.
+PodmanArgs=--memory=32m --stop-timeout=25
+
+[Service]
+Restart=always
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

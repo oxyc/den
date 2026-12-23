@@ -1,0 +1,1 @@
+{ "id": "org.objects.addon", "version": "2.0", "resources": [ { "name": "stream", "types": ["movie"] } ], "types": ["movie"] }

@@ -1,0 +1,22 @@
+# den-edge's host ports, owned by systemd instead of by the container: :8094 (everything) and :8096 (the Cloudflare
+# tunnel's Cast route, which still points at den-cast's old port; den-edge answers a request carrying the Cast host
+# with the Cast page alone, and repointing that route to :8094 retires the second line). Restarting den-edge.service
+# (a deploy, a crash, a reboot of the container) leaves both open, so a connection made in the gap waits in the kernel
+# queue and is served by the new container instead of being refused. Installed to /etc/systemd/system by
+# provision-podman.sh (Quadlet only reads .container/.network/... files).
+#
+# The container receives them as fd 3 and 4 (LISTEN_FDS=2) and den-edge serves both (oxyc/den-edge#582; #488 took
+# only one and exits on two), keeping its own PORT (8080) for the containers that reach it by name on den.network.
+# An image older than #488 ignores the sockets and would leave both ports accepting and answering nothing.
+#
+# IPv4 on purpose: the unit it replaces published 0.0.0.0, and a dual-stack `[::]` socket would show IPv4 peers as
+# ::ffff:a.b.c.d, which TRUSTED_PROXIES would no longer match.
+[Unit]
+Description=den-edge listening sockets (kept open across restarts)
+
+[Socket]
+ListenStream=0.0.0.0:8094
+ListenStream=0.0.0.0:8096
+
+[Install]
+WantedBy=sockets.target

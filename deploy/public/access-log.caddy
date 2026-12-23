@@ -1,0 +1,19 @@
+# Shared by the public and home-network listeners. Current credentials are Cookie, Authorization,
+# Proxy-Authorization, X-Den-Browser-Token, X-Den-Edge-Secret, X-Den-Remux-Key, X-Den-Segments-Key and X-Api-Key
+# on requests, and Set-Cookie plus X-Den-Browser-Token on responses. Keep an allowlist instead of paying for one
+# nested filter per name or letting the next custom bearer header leak by default. Core access fields still retain
+# status, duration and byte counts; these bounded diagnostic fields preserve the useful non-secret header evidence.
+log_append request_user_agent {http.request.header.User-Agent}
+log_append response_server_timing {http.response.header.Server-Timing}
+log_append response_den_degraded {http.response.header.X-Den-Degraded}
+log_append response_retry_after {http.response.header.Retry-After}
+
+log {
+	format filter {
+		request>remote_ip ip_mask 24 48
+		request>client_ip ip_mask 24 48
+		request>uri regexp "([/=])[A-Za-z0-9_-]{20,}" "${1}~"
+		request>headers delete
+		resp_headers delete
+	}
+}

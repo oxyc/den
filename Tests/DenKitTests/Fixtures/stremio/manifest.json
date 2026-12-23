@@ -1,0 +1,1 @@
+{ "id": "org.test.addon", "name": "Test Addon", "version": "1.0.0", "resources": ["stream", "subtitles"], "types": ["movie", "series"] }

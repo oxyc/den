@@ -1,0 +1,3 @@
+{ "meta": { "id": "tt0137523", "type": "movie",
+  "links": [ { "name": "Official Trailer", "trailers": "https://cdn.example/fight-club.mp4" },
+             { "name": "Cast", "url": "stremio:///search?actor=x" } ] } }

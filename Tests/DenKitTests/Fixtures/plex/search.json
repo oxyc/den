@@ -1,0 +1,4 @@
+{ "MediaContainer": { "size": 1, "Metadata": [
+  { "ratingKey": "12345", "title": "Fight Club", "year": 1999, "type": "movie",
+    "Media": [ { "container": "mkv", "videoCodec": "hevc", "Part": [ { "key": "/library/parts/9/file.mkv" } ] } ] }
+] } }

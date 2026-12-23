@@ -1,0 +1,6 @@
+{
+  "minSupportedVersion": "0.1.0",
+  "recommendedVersion": "0.3.0",
+  "features": { "addonModule": true, "experimentalFlag": false },
+  "notice": { "message": "Welcome to Den.", "level": "info" }
+}

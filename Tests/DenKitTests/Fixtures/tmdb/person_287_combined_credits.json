@@ -1,0 +1,11 @@
+{
+  "id": 287,
+  "cast": [
+    { "id": 550, "media_type": "movie", "title": "Fight Club", "overview": "…", "poster_path": "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg", "vote_average": 8.4, "release_date": "1999-10-15", "character": "Tyler Durden" },
+    { "id": 4912, "media_type": "tv", "name": "Friends", "overview": "…", "poster_path": "/f496cm9enuEsZkSPzCwnTESEK5s.jpg", "vote_average": 8.0, "first_air_date": "1994-09-22", "character": "Will Colbert" }
+  ],
+  "crew": [
+    { "id": 1422, "media_type": "movie", "title": "The Departed", "overview": "…", "poster_path": "/nT97ifVT2J1yMQmeq20Qblg61T.jpg", "vote_average": 8.2, "release_date": "2006-10-05", "job": "Producer" },
+    { "id": 550, "media_type": "movie", "title": "Fight Club", "overview": "…", "poster_path": "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg", "vote_average": 8.4, "release_date": "1999-10-15", "job": "Producer" }
+  ]
+}

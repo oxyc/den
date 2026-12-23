@@ -1,0 +1,5 @@
+# `xcode-27` is a GitHub-hosted image label (https://github.com/actions/runner-images/issues/15397)
+# that actionlint's built-in label list predates. Listing it here only stops the unknown-label error.
+self-hosted-runner:
+  labels:
+    - xcode-27

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>DenAppGroup</key>
+	<string>$(DEN_APP_GROUP)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(DEN_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>den</string>
+			</array>
+		</dict>
+	</array>
+	<key>DenBundleIdentifier</key>
+	<string>$(DEN_BUNDLE_IDENTIFIER)</string>
+	<key>DenEdgeAPIHost</key>
+	<string>$(DEN_EDGE_API_HOST)</string>
+	<key>DenEdgeWebHost</key>
+	<string>$(DEN_EDGE_WEB_HOST)</string>
+	<key>DenEdgeLANHost</key>
+	<string>$(DEN_EDGE_LAN_HOST)</string>
+	<key>DenRemoteLogHost</key>
+	<string>$(DEN_REMOTE_LOG_HOST)</string>
+	<key>DenRemoteLogToken</key>
+	<string>$(DEN_REMOTE_LOG_TOKEN)</string>
+	<key>DenSharePlayEnabled</key>
+	<string>$(DEN_SHAREPLAY_ENABLED)</string>
+	<key>DenCFAccessClientID</key>
+	<string>$(DEN_CF_ACCESS_CLIENT_ID)</string>
+	<key>DenCFAccessClientSecret</key>
+	<string>$(DEN_CF_ACCESS_CLIENT_SECRET)</string>
+	<key>DenTMDBAPIKey</key>
+	<string>$(DEN_TMDB_API_KEY)</string>
+	<key>DenOMDbAPIKey</key>
+	<string>$(DEN_OMDB_API_KEY)</string>
+	<key>DenSimklClientID</key>
+	<string>$(DEN_SIMKL_CLIENT_ID)</string>
+	<!-- Allow cleartext HTTP on the local network: Jellyfin/Plex servers and addons on the
+	     LAN, and local development servers (http://localhost / http://192.168.x.x).
+	     This does NOT permit arbitrary internet cleartext. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+		<!-- tvOS 16+ gates the first connection to a LAN IP behind a local-network permission
+		     prompt (Jellyfin/Plex/the trailer worker at 192.168.x.x). The simulator never prompts,
+		     so without this string LAN sources silently fail on a real Apple TV (AUD-12). -->
+		<key>NSLocalNetworkUsageDescription</key>
+		<string>Den connects to media servers and add-ons on your local network.</string>
+</dict>
+</plist>

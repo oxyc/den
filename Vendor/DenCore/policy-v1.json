@@ -1,0 +1,4988 @@
+{
+ "about": "Canonical hand-authored den-sync policy boundary cases. Run unchanged through Rust, UniFFI and WASM.",
+ "cases": [
+  {
+   "name": "profiles_validate: one canonical Owner",
+   "request": {
+    "op": "profiles_validate",
+    "document": {"format":4,"kind":"profiles","schema":1,"owner":"00112233445566778899aabbccddeeff","profiles":{"00112233445566778899aabbccddeeff":{"id":"00112233445566778899aabbccddeeff","role":"owner","display":{"value":{"name":"Cindy","avatar":"fox"},"at":[1800000000000,0,"a1b2c3d4e5f60718"]},"library":{"value":{"keyVersion":1,"key":"ERERERERERERERERERERERERERERERERERERERERERE="},"at":[1800000000000,1,"a1b2c3d4e5f60718"]},"policy":{"value":{"maximumAge":null,"unknownRatings":"allow","futurePolicyFlag":true},"at":[1800000000000,2,"a1b2c3d4e5f60718"]},"deleted":{"value":false,"at":[1800000000000,3,"a1b2c3d4e5f60718"]}}}}
+   },
+   "ok": {"format":4,"kind":"profiles","schema":1,"owner":"00112233445566778899aabbccddeeff","profiles":{"00112233445566778899aabbccddeeff":{"id":"00112233445566778899aabbccddeeff","role":"owner","display":{"value":{"name":"Cindy","avatar":"fox"},"at":[1800000000000,0,"a1b2c3d4e5f60718"]},"library":{"value":{"keyVersion":1,"key":"ERERERERERERERERERERERERERERERERERERERERERE="},"at":[1800000000000,1,"a1b2c3d4e5f60718"]},"policy":{"value":{"maximumAge":null,"unknownRatings":"allow","futurePolicyFlag":true},"at":[1800000000000,2,"a1b2c3d4e5f60718"]},"deleted":{"value":false,"at":[1800000000000,3,"a1b2c3d4e5f60718"]}}}}
+  },
+  {
+   "name": "profiles_validate: map key and profile id must match",
+   "request": {
+    "op": "profiles_validate",
+    "document": {"format":4,"kind":"profiles","schema":1,"owner":"00112233445566778899aabbccddeeff","profiles":{"00112233445566778899aabbccddeeff":{"id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","role":"owner","display":{"value":{"name":"Cindy"},"at":[1,0,""]},"library":{"value":{"keyVersion":1,"key":"ERERERERERERERERERERERERERERERERERERERERERE="},"at":[1,1,""]},"policy":{"value":{"maximumAge":null,"unknownRatings":"allow"},"at":[1,2,""]},"deleted":{"value":false,"at":[1,3,""]}}}}
+   },
+   "error": "profile_id_mismatch"
+  },
+  {
+   "name": "profiles_merge: later display stamp wins",
+   "request": {
+    "op": "profiles_merge",
+    "a": {"format":4,"kind":"profiles","schema":1,"owner":"00112233445566778899aabbccddeeff","migration":{"version":1,"attempt":"0123456789abcdef0123456789abcdef","source":{"generation":7,"head":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"backup":{"id":"backup-7","digest":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"ownerProfile":"00112233445566778899aabbccddeeff","ownerHead":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"profiles":{"00112233445566778899aabbccddeeff":{"id":"00112233445566778899aabbccddeeff","role":"owner","display":{"value":{"name":"Cindy"},"at":[1,0,""]},"library":{"value":{"keyVersion":1,"key":"ERERERERERERERERERERERERERERERERERERERERERE="},"at":[1,1,""]},"policy":{"value":{"maximumAge":null,"unknownRatings":"allow"},"at":[1,2,""]},"deleted":{"value":false,"at":[1,3,""]}}}},
+    "b": {"format":4,"kind":"profiles","schema":1,"owner":"00112233445566778899aabbccddeeff","migration":{"version":1,"attempt":"0123456789abcdef0123456789abcdef","source":{"generation":7,"head":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"backup":{"id":"backup-7","digest":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"ownerProfile":"00112233445566778899aabbccddeeff","ownerHead":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"profiles":{"00112233445566778899aabbccddeeff":{"id":"00112233445566778899aabbccddeeff","role":"owner","display":{"value":{"name":"Cindy Two"},"at":[2,0,""]},"library":{"value":{"keyVersion":1,"key":"ERERERERERERERERERERERERERERERERERERERERERE="},"at":[1,1,""]},"policy":{"value":{"maximumAge":null,"unknownRatings":"allow"},"at":[1,2,""]},"deleted":{"value":false,"at":[1,3,""]}}}}
+   },
+   "ok": {"format":4,"kind":"profiles","schema":1,"owner":"00112233445566778899aabbccddeeff","migration":{"version":1,"attempt":"0123456789abcdef0123456789abcdef","source":{"generation":7,"head":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},"backup":{"id":"backup-7","digest":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},"ownerProfile":"00112233445566778899aabbccddeeff","ownerHead":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},"profiles":{"00112233445566778899aabbccddeeff":{"id":"00112233445566778899aabbccddeeff","role":"owner","display":{"value":{"name":"Cindy Two"},"at":[2,0,""]},"library":{"value":{"keyVersion":1,"key":"ERERERERERERERERERERERERERERERERERERERERERE="},"at":[1,1,""]},"policy":{"value":{"maximumAge":null,"unknownRatings":"allow"},"at":[1,2,""]},"deleted":{"value":false,"at":[1,3,""]}}}}
+  },
+  {
+   "name": "profile_policy_normalize_legacy: pg13 is age 13 and fail-open",
+   "request": {"op":"profile_policy_normalize_legacy","legacy":"pg13"},
+   "ok": {"maximumAge":13,"unknownRatings":"allow"}
+  },
+  {
+   "name": "profile_policy_allows: age 10 blocks age 13",
+   "request": {"op":"profile_policy_allows","policy":{"maximumAge":10,"unknownRatings":"block"},"minimumAge":13,"explicitApproval":false},
+   "ok": false
+  },
+  {
+   "name": "capture seen",
+   "request": {
+    "op": "capture",
+    "before": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "none",
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": 1000,
+     "watchedAt": null
+    },
+    "after": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "watched",
+      "at": [
+       2000,
+       0,
+       "device"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": 1000,
+     "watchedAt": null
+    },
+    "at": [
+     2000,
+     0,
+     "device"
+    ],
+    "id": "seen"
+   },
+   "ok": {
+    "schema": 1,
+    "id": "seen",
+    "at": [
+     2000,
+     0,
+     "device"
+    ],
+    "before": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "none",
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": 1000,
+     "watchedAt": null
+    },
+    "after": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "watched",
+      "at": [
+       2000,
+       0,
+       "device"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": 1000,
+     "watchedAt": null
+    },
+    "changes": {
+     "status": {
+      "before": {
+       "value": "none",
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "after": {
+       "value": "watched",
+       "at": [
+        2000,
+        0,
+        "device"
+       ]
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "derive seen command",
+   "request": {
+    "op": "commands",
+    "event": {
+     "schema": 1,
+     "id": "seen",
+     "at": [
+      2000,
+      0,
+      "device"
+     ],
+     "before": {
+      "kind": "rec",
+      "schema": 2,
+      "title": {
+       "type": "movie",
+       "id": 550
+      },
+      "status": {
+       "value": "none",
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "resume": {
+       "value": 0,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ],
+       "viewing": 0
+      },
+      "reaction": {
+       "value": null,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "deleted": {
+       "value": false,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "dismissed": {
+       "value": false,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "episodesReset": null,
+      "addedAt": 1000,
+      "watchedAt": null
+     },
+     "after": {
+      "kind": "rec",
+      "schema": 2,
+      "title": {
+       "type": "movie",
+       "id": 550
+      },
+      "status": {
+       "value": "watched",
+       "at": [
+        2000,
+        0,
+        "device"
+       ]
+      },
+      "resume": {
+       "value": 0,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ],
+       "viewing": 0
+      },
+      "reaction": {
+       "value": null,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "deleted": {
+       "value": false,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "dismissed": {
+       "value": false,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "episodesReset": null,
+      "addedAt": 1000,
+      "watchedAt": null
+     },
+     "changes": {
+      "status": {
+       "before": {
+        "value": "none",
+        "at": [
+         1000,
+         0,
+         "aaaa"
+        ]
+       },
+       "after": {
+        "value": "watched",
+        "at": [
+         2000,
+         0,
+         "device"
+        ]
+       }
+      }
+     }
+    },
+    "current": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "watched",
+      "at": [
+       2000,
+       0,
+       "device"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": 1000,
+     "watchedAt": null
+    }
+   },
+   "ok": [
+    {
+     "kind": "watched",
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "season": null,
+     "episode": null,
+     "added": true,
+     "rating": null,
+     "at": 2000,
+     "stamp": [
+      2000,
+      0,
+      "device"
+     ],
+     "eventID": "seen:status"
+    }
+   ]
+  },
+  {
+   "name": "superseded field",
+   "request": {
+    "op": "commands",
+    "event": {
+     "schema": 1,
+     "id": "seen",
+     "at": [
+      2000,
+      0,
+      "device"
+     ],
+     "before": {
+      "kind": "rec",
+      "schema": 2,
+      "title": {
+       "type": "movie",
+       "id": 550
+      },
+      "status": {
+       "value": "none",
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "resume": {
+       "value": 0,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ],
+       "viewing": 0
+      },
+      "reaction": {
+       "value": null,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "deleted": {
+       "value": false,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "dismissed": {
+       "value": false,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "episodesReset": null,
+      "addedAt": 1000,
+      "watchedAt": null
+     },
+     "after": {
+      "kind": "rec",
+      "schema": 2,
+      "title": {
+       "type": "movie",
+       "id": 550
+      },
+      "status": {
+       "value": "watched",
+       "at": [
+        2000,
+        0,
+        "device"
+       ]
+      },
+      "resume": {
+       "value": 0,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ],
+       "viewing": 0
+      },
+      "reaction": {
+       "value": null,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "deleted": {
+       "value": false,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "dismissed": {
+       "value": false,
+       "at": [
+        1000,
+        0,
+        "aaaa"
+       ]
+      },
+      "episodesReset": null,
+      "addedAt": 1000,
+      "watchedAt": null
+     },
+     "changes": {
+      "status": {
+       "before": {
+        "value": "none",
+        "at": [
+         1000,
+         0,
+         "aaaa"
+        ]
+       },
+       "after": {
+        "value": "watched",
+        "at": [
+         2000,
+         0,
+         "device"
+        ]
+       }
+      }
+     }
+    },
+    "current": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "none",
+      "at": [
+       3000,
+       0,
+       "peer"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": 1000,
+     "watchedAt": null
+    }
+   },
+   "ok": []
+  },
+  {
+   "name": "no new action",
+   "request": {
+    "op": "capture",
+    "before": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "none",
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": 1000,
+     "watchedAt": null
+    },
+    "after": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "none",
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": 1000,
+     "watchedAt": null
+    },
+    "at": [
+     2000,
+     0,
+     "device"
+    ],
+    "id": "noop"
+   },
+   "ok": null
+  },
+  {
+   "name": "clock skew",
+   "request": {
+    "op": "issue",
+    "last": [
+     5000,
+     2,
+     "peer"
+    ],
+    "now": 2000,
+    "device": "device"
+   },
+   "ok": [
+    5000,
+    3,
+    "device"
+   ]
+  },
+  {
+   "name": "negative historical time",
+   "request": {
+    "op": "merge",
+    "a": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "none",
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": -62135769600000,
+     "watchedAt": -1
+    },
+    "b": {
+     "kind": "rec",
+     "schema": 2,
+     "title": {
+      "type": "movie",
+      "id": 550
+     },
+     "status": {
+      "value": "none",
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "resume": {
+      "value": 0,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     },
+     "reaction": {
+      "value": null,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "deleted": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "dismissed": {
+      "value": false,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ]
+     },
+     "episodesReset": null,
+     "addedAt": -62135769600000,
+     "watchedAt": -1
+    }
+   },
+   "ok": {
+    "kind": "rec",
+    "schema": 2,
+    "title": {
+     "type": "movie",
+     "id": 550
+    },
+    "status": {
+     "value": "none",
+     "at": [
+      1000,
+      0,
+      "aaaa"
+     ]
+    },
+    "resume": {
+     "value": 0,
+     "at": [
+      1000,
+      0,
+      "aaaa"
+     ],
+     "viewing": 0
+    },
+    "reaction": {
+     "value": null,
+     "at": [
+      1000,
+      0,
+      "aaaa"
+     ]
+    },
+    "deleted": {
+     "value": false,
+     "at": [
+      1000,
+      0,
+      "aaaa"
+     ]
+    },
+    "dismissed": {
+     "value": false,
+     "at": [
+      1000,
+      0,
+      "aaaa"
+     ]
+    },
+    "episodesReset": null,
+    "addedAt": -62135769600000,
+    "watchedAt": -1
+   }
+  },
+  {
+   "name": "safe undo",
+   "request": {
+    "op": "decide",
+    "command": {
+     "kind": "unwatched",
+     "at": 2000,
+     "current": true,
+     "baseline": false,
+     "episode": false,
+     "added": false,
+     "rating": null
+    },
+    "remote": {
+     "authoritative": true,
+     "account_matches": true,
+     "simkl": true,
+     "watched": {
+      "at": 1000
+     },
+     "listed": null,
+     "rated": null,
+     "any_title_watch": true,
+     "unknown_or_newer_title_watch": false,
+     "episodes_complete": false
+    }
+   },
+   "ok": {
+    "action": "send",
+    "reason": "explicit_current_intent"
+   }
+  },
+  {
+   "name": "newer remote undo held",
+   "request": {
+    "op": "decide",
+    "command": {
+     "kind": "unwatched",
+     "at": 2000,
+     "current": true,
+     "baseline": false,
+     "episode": false,
+     "added": false,
+     "rating": null
+    },
+    "remote": {
+     "authoritative": true,
+     "account_matches": true,
+     "simkl": true,
+     "watched": {
+      "at": 3000
+     },
+     "listed": null,
+     "rated": null,
+     "any_title_watch": true,
+     "unknown_or_newer_title_watch": false,
+     "episodes_complete": false
+    }
+   },
+   "ok": {
+    "action": "hold",
+    "reason": "remote_order_unknown_or_newer"
+   }
+  },
+  {
+   "name": "unknown remote undo held",
+   "request": {
+    "op": "decide",
+    "command": {
+     "kind": "unwatched",
+     "at": 2000,
+     "current": true,
+     "baseline": false,
+     "episode": false,
+     "added": false,
+     "rating": null
+    },
+    "remote": {
+     "authoritative": true,
+     "account_matches": true,
+     "simkl": true,
+     "watched": {
+      "at": null
+     },
+     "listed": null,
+     "rated": null,
+     "any_title_watch": true,
+     "unknown_or_newer_title_watch": false,
+     "episodes_complete": false
+    }
+   },
+   "ok": {
+    "action": "hold",
+    "reason": "remote_order_unknown_or_newer"
+   }
+  },
+  {
+   "name": "independent rating protected",
+   "request": {
+    "op": "decide",
+    "command": {
+     "kind": "unwatched",
+     "at": 2000,
+     "current": true,
+     "baseline": false,
+     "episode": false,
+     "added": false,
+     "rating": null
+    },
+    "remote": {
+     "authoritative": true,
+     "account_matches": true,
+     "simkl": true,
+     "watched": {
+      "at": 1000
+     },
+     "listed": null,
+     "rated": {
+      "at": 1000,
+      "value": 10
+     },
+     "any_title_watch": true,
+     "unknown_or_newer_title_watch": false,
+     "episodes_complete": false
+    }
+   },
+   "ok": {
+    "action": "hold",
+    "reason": "would_remove_independent_state"
+   }
+  },
+  {
+   "name": "episode absence incomplete",
+   "request": {
+    "op": "decide",
+    "command": {
+     "kind": "unwatched",
+     "at": 2000,
+     "current": true,
+     "baseline": false,
+     "episode": true,
+     "added": false,
+     "rating": null
+    },
+    "remote": {
+     "authoritative": true,
+     "account_matches": true,
+     "simkl": true,
+     "watched": null,
+     "listed": null,
+     "rated": null,
+     "any_title_watch": true,
+     "unknown_or_newer_title_watch": false,
+     "episodes_complete": false
+    }
+   },
+   "ok": {
+    "action": "hold",
+    "reason": "incomplete_episode_coverage"
+   }
+  },
+  {
+   "name": "episode absence authoritative",
+   "request": {
+    "op": "decide",
+    "command": {
+     "kind": "unwatched",
+     "at": 2000,
+     "current": true,
+     "baseline": false,
+     "episode": true,
+     "added": false,
+     "rating": null
+    },
+    "remote": {
+     "authoritative": true,
+     "account_matches": true,
+     "simkl": true,
+     "watched": null,
+     "listed": null,
+     "rated": null,
+     "any_title_watch": true,
+     "unknown_or_newer_title_watch": false,
+     "episodes_complete": true
+    }
+   },
+   "ok": {
+    "action": "acknowledge",
+    "reason": "already_unseen"
+   }
+  },
+  {
+   "name": "outage holds",
+   "request": {
+    "op": "decide",
+    "command": {
+     "kind": "unwatched",
+     "at": 2000,
+     "current": true,
+     "baseline": false,
+     "episode": false,
+     "added": false,
+     "rating": null
+    },
+    "remote": {
+     "authoritative": false,
+     "account_matches": true,
+     "simkl": true,
+     "watched": {
+      "at": 1000
+     },
+     "listed": null,
+     "rated": null,
+     "any_title_watch": true,
+     "unknown_or_newer_title_watch": false,
+     "episodes_complete": false
+    }
+   },
+   "ok": {
+    "action": "hold",
+    "reason": "snapshot_unavailable"
+   }
+  },
+  {
+   "name": "account switch holds",
+   "request": {
+    "op": "decide",
+    "command": {
+     "kind": "unwatched",
+     "at": 2000,
+     "current": true,
+     "baseline": false,
+     "episode": false,
+     "added": false,
+     "rating": null
+    },
+    "remote": {
+     "authoritative": true,
+     "account_matches": false,
+     "simkl": true,
+     "watched": {
+      "at": 1000
+     },
+     "listed": null,
+     "rated": null,
+     "any_title_watch": true,
+     "unknown_or_newer_title_watch": false,
+     "episodes_complete": false
+    }
+   },
+   "ok": {
+    "action": "hold",
+    "reason": "account_changed"
+   }
+  },
+  {
+   "name": "capped retry",
+   "request": {
+    "op": "retry",
+    "attempts": 10,
+    "now": 1000
+   },
+   "ok": 1801000
+  },
+  {
+   "name": "retry after lower bound",
+   "request": {
+    "op": "retry",
+    "attempts": 1,
+    "now": 1000,
+    "retry_after": 50000
+   },
+   "ok": 50000
+  },
+  {
+   "name": "invalid row not empty state",
+   "request": {
+    "op": "merge",
+    "a": {},
+    "b": {}
+   },
+   "error": "invalid_integer"
+  },
+  {
+   "name": "a watched bit with no time adds nothing to a watched mark",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 1,
+      "at": [
+       0,
+       0,
+       ""
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": {
+     "fraction": 1,
+     "at": 1700000000000
+    }
+   },
+   "ok": {
+    "action": "keep"
+   }
+  },
+  {
+   "name": "a watched bit with no time is still held when nothing is known",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 1,
+      "at": [
+       0,
+       0,
+       ""
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": null
+   },
+   "ok": {
+    "action": "flag"
+   }
+  },
+  {
+   "name": "value zero is an un-watch and clears the mark",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0,
+      "at": [
+       1700000000000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 1
+     }
+    },
+    "mark": {
+     "fraction": 1,
+     "at": 1600000000000
+    }
+   },
+   "ok": {
+    "action": "clear"
+   }
+  },
+  {
+   "name": "a reconstructed un-watch cannot undo progress written after it",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0,
+      "at": [
+       1600000000000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 1
+     }
+    },
+    "mark": {
+     "fraction": 0.5,
+     "at": 1700000000000
+    },
+    "authoritative": false
+   },
+   "ok": {
+    "action": "keep"
+   }
+  },
+  {
+   "name": "an authoritative un-watch is the record and clears whatever is held",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0,
+      "at": [
+       1600000000000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 1
+     }
+    },
+    "mark": {
+     "fraction": 0.5,
+     "at": 1700000000000
+    },
+    "authoritative": true
+   },
+   "ok": {
+    "action": "clear"
+   }
+  },
+  {
+   "name": "a reconstructed row loses a tie to what is already held",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 1,
+      "at": [
+       1700000000000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 1
+     }
+    },
+    "mark": {
+     "fraction": 0.5,
+     "at": 1700000000000
+    },
+    "authoritative": false
+   },
+   "ok": {
+    "action": "keep"
+   }
+  },
+  {
+   "name": "a mark that is not an object is nothing held",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 1,
+      "at": [
+       0,
+       0,
+       ""
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": 42
+   },
+   "ok": {
+    "action": "flag"
+   }
+  },
+  {
+   "name": "a newer stamp wins and carries its seconds",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0.5,
+      "at": [
+       2000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0,
+      "seconds": 3000
+     }
+    },
+    "mark": {
+     "fraction": 0.2,
+     "at": 1000
+    }
+   },
+   "ok": {
+    "action": "replace",
+    "fraction": 0.5,
+    "at": 2000,
+    "seconds": 3000.0
+   }
+  },
+  {
+   "name": "an older stamp does not displace a newer mark",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0.5,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": {
+     "fraction": 0.9,
+     "at": 2000
+    }
+   },
+   "ok": {
+    "action": "keep"
+   }
+  },
+  {
+   "name": "an authoritative row wins even when its stamp is older",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0.5,
+      "at": [
+       1000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": {
+     "fraction": 0.9,
+     "at": 2000
+    },
+    "authoritative": true
+   },
+   "ok": {
+    "action": "replace",
+    "fraction": 0.5,
+    "at": 1000
+   }
+  },
+  {
+   "name": "an authoritative row does not override an unknown time",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 1,
+      "at": [
+       0,
+       0,
+       ""
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": {
+     "fraction": 1,
+     "at": 1700000000000
+    },
+    "authoritative": true
+   },
+   "ok": {
+    "action": "keep"
+   }
+  },
+  {
+   "name": "a watched bit with no time does not overwrite partial progress",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 1,
+      "at": [
+       0,
+       0,
+       ""
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": {
+     "fraction": 0.3,
+     "at": 1700000000000
+    }
+   },
+   "ok": {
+    "action": "keep"
+   }
+  },
+  {
+   "name": "equal stamps keep what is held",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0.5,
+      "at": [
+       2000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": {
+     "fraction": 0.9,
+     "at": 2000
+    }
+   },
+   "ok": {
+    "action": "keep"
+   }
+  },
+  {
+   "name": "a bit at exactly the threshold with nothing held is a flag",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0.95,
+      "at": [
+       0,
+       0,
+       ""
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": null
+   },
+   "ok": {
+    "action": "flag"
+   }
+  },
+  {
+   "name": "a bit with no time and no completion is left alone rather than refused",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0.4,
+      "at": [
+       0,
+       0,
+       ""
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": null
+   },
+   "ok": {
+    "action": "keep"
+   }
+  },
+  {
+   "name": "a held mark with no time of its own loses to a real stamp",
+   "request": {
+    "op": "episode_mark",
+    "row": {
+     "kind": "ep",
+     "schema": 2,
+     "title": {
+      "type": "tv",
+      "id": 1399
+     },
+     "season": 1,
+     "episode": 2,
+     "progress": {
+      "value": 0.5,
+      "at": [
+       2000,
+       0,
+       "aaaa"
+      ],
+      "viewing": 0
+     }
+    },
+    "mark": {
+     "fraction": 0.9
+    }
+   },
+   "ok": {
+    "action": "replace",
+    "fraction": 0.5,
+    "at": 2000
+   }
+  },
+  {
+   "name": "a Specials season counts towards nothing",
+   "request": {
+    "op": "series_state",
+    "seasons": [
+     {
+      "season": 0,
+      "episodes": 3
+     },
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "watched": [
+     {
+      "season": 1,
+      "episode": 1
+     },
+     {
+      "season": 1,
+      "episode": 2
+     }
+    ]
+   },
+   "ok": {
+    "watched": 2,
+    "total": 6,
+    "nextUp": {
+     "season": 1,
+     "episode": 3
+    },
+    "complete": false
+   }
+  },
+  {
+   "name": "the aired episodes are the regular seasons in order, up to the last aired",
+   "request": {
+    "op": "aired_episodes",
+    "seasons": [
+     {
+      "season": 0,
+      "episodes": 2
+     },
+     {
+      "season": 2,
+      "episodes": 2
+     },
+     {
+      "season": 1,
+      "episodes": 2
+     }
+    ],
+    "last_aired": {
+     "season": 2,
+     "episode": 1
+    }
+   },
+   "ok": [
+    {
+     "season": 1,
+     "episode": 1
+    },
+    {
+     "season": 1,
+     "episode": 2
+    },
+    {
+     "season": 2,
+     "episode": 1
+    }
+   ]
+  },
+  {
+   "name": "a series watched to its last aired episode is complete",
+   "request": {
+    "op": "series_state",
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 8
+     }
+    ],
+    "last_aired": {
+     "season": 1,
+     "episode": 2
+    },
+    "watched": [
+     {
+      "season": 1,
+      "episode": 1
+     },
+     {
+      "season": 1,
+      "episode": 2
+     }
+    ]
+   },
+   "ok": {
+    "watched": 2,
+    "total": 2,
+    "nextUp": null,
+    "complete": true
+   }
+  },
+  {
+   "name": "the episode after a finale is never a Special",
+   "request": {
+    "op": "episode_after",
+    "seasons": [
+     {
+      "season": 0,
+      "episodes": 3
+     },
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "at": {
+     "season": 1,
+     "episode": 6
+    }
+   },
+   "ok": {
+    "next": null,
+    "aired": false
+   }
+  },
+  {
+   "name": "a listed episode that has not aired is reported as listed but unaired",
+   "request": {
+    "op": "episode_after",
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 8
+     }
+    ],
+    "last_aired": {
+     "season": 1,
+     "episode": 5
+    },
+    "at": {
+     "season": 1,
+     "episode": 5
+    }
+   },
+   "ok": {
+    "next": {
+     "season": 1,
+     "episode": 6
+    },
+    "aired": false
+   }
+  },
+  {
+   "name": "a two-second look at a later episode does not hide a series finished to E4",
+   "request": {
+    "op": "continue_entry",
+    "mark": {
+     "season": 1,
+     "episode": 5,
+     "fraction": 0.01,
+     "at": 1000
+    },
+    "finished": {
+     "season": 1,
+     "episode": 4
+    },
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "next",
+    "code": "next",
+    "episode": {
+     "season": 1,
+     "episode": 5
+    },
+    "fraction": 0.0,
+    "reason": "the next episode after the one finished last"
+   }
+  },
+  {
+   "name": "a finished rewatch continues after it, not after a later episode finished before it",
+   "request": {
+    "op": "continue_entry",
+    "mark": {
+     "season": 2,
+     "episode": 1,
+     "fraction": 1.0,
+     "at": 3000
+    },
+    "finished": {
+     "season": 2,
+     "episode": 1,
+     "at": 3000
+    },
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 10
+     },
+     {
+      "season": 2,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "next",
+    "code": "next",
+    "episode": {
+     "season": 2,
+     "episode": 2
+    },
+    "fraction": 0.0,
+    "reason": "the next episode after the one finished last"
+   }
+  },
+  {
+   "name": "a rewatch in progress resumes though a later episode was finished before it",
+   "request": {
+    "op": "continue_entry",
+    "mark": {
+     "season": 2,
+     "episode": 1,
+     "fraction": 0.317,
+     "at": 3000
+    },
+    "finished": {
+     "season": 2,
+     "episode": 2,
+     "at": 2000
+    },
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 10
+     },
+     {
+      "season": 2,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "resume",
+    "code": "resume",
+    "episode": {
+     "season": 2,
+     "episode": 1
+    },
+    "fraction": 0.317,
+    "reason": "resuming where it was left"
+   }
+  },
+  {
+   "name": "an earlier mark touched before the last finish does not resume",
+   "request": {
+    "op": "continue_entry",
+    "mark": {
+     "season": 2,
+     "episode": 1,
+     "fraction": 0.317,
+     "at": 1000
+    },
+    "finished": {
+     "season": 2,
+     "episode": 2,
+     "at": 2000
+    },
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 10
+     },
+     {
+      "season": 2,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "next",
+    "code": "next",
+    "episode": {
+     "season": 2,
+     "episode": 3
+    },
+    "fraction": 0.0,
+    "reason": "the next episode after the one finished last"
+   }
+  },
+  {
+   "name": "a series known only through a bare watched flag still offers its next episode",
+   "request": {
+    "op": "continue_entry",
+    "mark": null,
+    "finished": null,
+    "flag": {
+     "season": 1,
+     "episode": 4
+    },
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "next",
+    "code": "next",
+    "episode": {
+     "season": 1,
+     "episode": 5
+    },
+    "fraction": 0.0,
+    "reason": "the next episode after the one finished last"
+   }
+  },
+  {
+   "name": "a mark past the floor and ahead of the front resumes",
+   "request": {
+    "op": "continue_entry",
+    "mark": {
+     "season": 1,
+     "episode": 3,
+     "fraction": 0.4,
+     "at": 1000
+    },
+    "finished": null,
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "resume",
+    "code": "resume",
+    "episode": {
+     "season": 1,
+     "episode": 3
+    },
+    "fraction": 0.4,
+    "reason": "resuming where it was left"
+   }
+  },
+  {
+   "name": "a flag ahead of the newest mark overtakes it",
+   "request": {
+    "op": "continue_entry",
+    "mark": {
+     "season": 1,
+     "episode": 2,
+     "fraction": 0.5,
+     "at": 1000
+    },
+    "finished": null,
+    "flag": {
+     "season": 1,
+     "episode": 4
+    },
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "next",
+    "code": "next",
+    "episode": {
+     "season": 1,
+     "episode": 5
+    },
+    "fraction": 0.0,
+    "reason": "the next episode after the one finished last"
+   }
+  },
+  {
+   "name": "a watched episode started again resumes though a flag sits ahead of it",
+   "request": {
+    "op": "continue_entry",
+    "mark": {"season": 1, "episode": 1, "fraction": 0.5, "at": 1000, "viewing": 1},
+    "finished": null,
+    "flag": {"season": 1, "episode": 6},
+    "seasons": [{"season": 1, "episodes": 6}, {"season": 2, "episodes": 4}],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "resume",
+    "code": "resume",
+    "episode": {"season": 1, "episode": 1},
+    "fraction": 0.5,
+    "reason": "resuming where it was left"
+   }
+  },
+  {
+   "name": "a title marked watched is still offered when the layout is known",
+   "request": {
+    "op": "continue_entry",
+    "mark": null,
+    "finished": {
+     "season": 1,
+     "episode": 4
+    },
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null,
+    "title_watched": true
+   },
+   "ok": {
+    "action": "next",
+    "code": "next",
+    "episode": {
+     "season": 1,
+     "episode": 5
+    },
+    "fraction": 0.0,
+    "reason": "the next episode after the one finished last"
+   }
+  },
+  {
+   "name": "a title marked watched with no layout has nothing better to go on",
+   "request": {
+    "op": "continue_entry",
+    "mark": {
+     "season": 1,
+     "episode": 2,
+     "fraction": 0.5,
+     "at": 1000
+    },
+    "finished": null,
+    "flag": null,
+    "seasons": [],
+    "last_aired": null,
+    "dismissed_at": null,
+    "title_watched": true
+   },
+   "ok": {
+    "action": "none",
+    "code": "title_watched",
+    "episode": null,
+    "fraction": 0.0,
+    "reason": "title watched, no layout to judge it by"
+   }
+  },
+  {
+   "name": "dismissed at or after the last activity stays off the row",
+   "request": {
+    "op": "continue_entry",
+    "mark": {
+     "season": 1,
+     "episode": 2,
+     "fraction": 0.5,
+     "at": 1000
+    },
+    "finished": null,
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": 2000
+   },
+   "ok": {
+    "action": "none",
+    "code": "dismissed",
+    "episode": null,
+    "fraction": 0.0,
+    "reason": "dismissed"
+   }
+  },
+  {
+   "name": "a finished finale has nothing listed after it",
+   "request": {
+    "op": "continue_entry",
+    "mark": null,
+    "finished": {
+     "season": 1,
+     "episode": 6
+    },
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 6
+     }
+    ],
+    "last_aired": null,
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "none",
+    "code": "finished",
+    "episode": null,
+    "fraction": 0.0,
+    "reason": "finished: nothing listed after it"
+   }
+  },
+  {
+   "name": "caught up to the last aired episode",
+   "request": {
+    "op": "continue_entry",
+    "mark": null,
+    "finished": {
+     "season": 1,
+     "episode": 5
+    },
+    "flag": null,
+    "seasons": [
+     {
+      "season": 1,
+      "episodes": 8
+     }
+    ],
+    "last_aired": {
+     "season": 1,
+     "episode": 5
+    },
+    "dismissed_at": null
+   },
+   "ok": {
+    "action": "none",
+    "code": "not_aired",
+    "episode": null,
+    "fraction": 0.0,
+    "reason": "caught up: the next episode has not aired"
+   }
+  },
+  {
+   "name": "caught up with the next episode out in 6 days stays, waiting for it",
+   "request": {
+    "op": "continue_entry",
+    "mark": {"season": 2, "episode": 1, "fraction": 1.0, "at": 2000},
+    "finished": {"season": 2, "episode": 1, "at": 2000},
+    "flag": null,
+    "seasons": [{"season": 1, "episodes": 10}, {"season": 2, "episodes": 10}],
+    "last_aired": {"season": 2, "episode": 1},
+    "dismissed_at": null,
+    "airing": [
+     {"season": 2, "episode": 1, "date": "2026-10-30"},
+     {"season": 2, "episode": 2, "date": "2026-11-06"}
+    ],
+    "today": "2026-10-31"
+   },
+   "ok": {
+    "action": "upcoming",
+    "code": "upcoming",
+    "episode": {"season": 2, "episode": 2},
+    "fraction": 0.0,
+    "date": "2026-11-06",
+    "reason": "caught up: the next episode comes out within 14 days"
+   }
+  },
+  {
+   "name": "caught up with the next episode 20 days out drops",
+   "request": {
+    "op": "continue_entry",
+    "mark": {"season": 2, "episode": 1, "fraction": 1.0, "at": 2000},
+    "finished": {"season": 2, "episode": 1, "at": 2000},
+    "flag": null,
+    "seasons": [{"season": 1, "episodes": 10}, {"season": 2, "episodes": 10}],
+    "last_aired": {"season": 2, "episode": 1},
+    "dismissed_at": null,
+    "airing": [{"season": 2, "episode": 2, "date": "2026-11-20"}],
+    "today": "2026-10-31"
+   },
+   "ok": {
+    "action": "none",
+    "code": "not_aired",
+    "episode": null,
+    "fraction": 0.0,
+    "reason": "caught up: the next episode has not aired"
+   }
+  },
+  {
+   "name": "an ended series is not kept waiting for a dated episode",
+   "request": {
+    "op": "continue_entry",
+    "mark": {"season": 2, "episode": 1, "fraction": 1.0, "at": 2000},
+    "finished": {"season": 2, "episode": 1, "at": 2000},
+    "flag": null,
+    "seasons": [{"season": 1, "episodes": 10}, {"season": 2, "episodes": 10}],
+    "last_aired": {"season": 2, "episode": 1},
+    "dismissed_at": null,
+    "airing": [{"season": 2, "episode": 2, "date": "2026-11-06"}],
+    "today": "2026-10-31",
+    "ended": true
+   },
+   "ok": {
+    "action": "none",
+    "code": "not_aired",
+    "episode": null,
+    "fraction": 0.0,
+    "reason": "caught up: the next episode has not aired"
+   }
+  },
+  {
+   "name": "an aired unwatched episode wins over a dated later one",
+   "request": {
+    "op": "continue_entry",
+    "mark": {"season": 2, "episode": 1, "fraction": 1.0, "at": 2000},
+    "finished": {"season": 2, "episode": 1, "at": 2000},
+    "flag": null,
+    "seasons": [{"season": 1, "episodes": 10}, {"season": 2, "episodes": 10}],
+    "last_aired": {"season": 2, "episode": 2},
+    "dismissed_at": null,
+    "airing": [{"season": 2, "episode": 3, "date": "2026-11-06"}],
+    "today": "2026-10-31"
+   },
+   "ok": {
+    "action": "next",
+    "code": "next",
+    "episode": {"season": 2, "episode": 2},
+    "fraction": 0.0,
+    "reason": "the next episode after the one finished last"
+   }
+  },
+  {
+   "name": "a rewatch in progress resumes whatever is dated next",
+   "request": {
+    "op": "continue_entry",
+    "mark": {"season": 1, "episode": 3, "fraction": 0.4, "at": 3000},
+    "finished": {"season": 2, "episode": 1, "at": 2000},
+    "flag": null,
+    "seasons": [{"season": 1, "episodes": 10}, {"season": 2, "episodes": 10}],
+    "last_aired": {"season": 2, "episode": 1},
+    "dismissed_at": null,
+    "airing": [{"season": 2, "episode": 2, "date": "2026-11-06"}],
+    "today": "2026-10-31"
+   },
+   "ok": {
+    "action": "resume",
+    "code": "resume",
+    "episode": {"season": 1, "episode": 3},
+    "fraction": 0.4,
+    "reason": "resuming where it was left"
+   }
+  },
+  {
+   "name": "continue_entries: each series' continue_entry answer, in the order asked",
+   "request": {
+    "op": "continue_entries",
+    "series": [
+     {
+      "mark": {"season": 1, "episode": 2, "fraction": 0.4, "at": 5000},
+      "finished": null,
+      "flag": null,
+      "seasons": [{"season": 1, "episodes": 10}],
+      "last_aired": null,
+      "dismissed_at": null
+     },
+     {
+      "mark": null,
+      "finished": null,
+      "flag": {"season": 1, "episode": 2},
+      "seasons": [{"season": 1, "episodes": 10}],
+      "last_aired": null,
+      "dismissed_at": null
+     },
+     {
+      "mark": {"season": 1, "episode": 3, "fraction": 0.5, "at": 5000},
+      "finished": null,
+      "flag": null,
+      "seasons": [{"season": 1, "episodes": 10}],
+      "last_aired": null,
+      "dismissed_at": 6000
+     },
+     {
+      "mark": {"season": 1, "episode": 2, "fraction": 1.0, "at": 4000},
+      "finished": {"season": 1, "episode": 2, "at": 4000},
+      "flag": null,
+      "seasons": [],
+      "last_aired": null,
+      "dismissed_at": null
+     }
+    ]
+   },
+   "ok": [
+    {"action": "resume", "code": "resume", "episode": {"season": 1, "episode": 2}, "fraction": 0.4,
+     "reason": "resuming where it was left"},
+    {"action": "next", "code": "next", "episode": {"season": 1, "episode": 3}, "fraction": 0.0,
+     "reason": "the next episode after the one finished last"},
+    {"action": "none", "code": "dismissed", "episode": null, "fraction": 0.0, "reason": "dismissed"},
+    {"action": "none", "code": "no_layout", "episode": null, "fraction": 0.0, "reason": "no season layout known"}
+   ]
+  },
+  {
+   "name": "continue_entries: no series, no answers",
+   "request": {"op": "continue_entries", "series": []},
+   "ok": []
+  },
+  {
+   "name": "continue_entries: a series that is no continue_entry input refuses the call",
+   "request": {"op": "continue_entries", "series": [{"mark": 1}]},
+   "error": "invalid_request"
+  },
+  {
+   "name": "new_episodes: an episode is new for 7 days, the day it came out included",
+   "request": {
+    "op": "new_episodes",
+    "today": "2026-11-06",
+    "continuing": [{"series": 1, "season": 2, "episode": 1, "upcoming": false, "fraction": 0, "watched": false}],
+    "airing": [{"series": 1, "previous": {"season": 2, "episode": 1, "date": "2026-10-30"},
+                "premiere": {"season": 2, "date": "2026-10-30"}}]
+   },
+   "ok": {
+    "candidates": [1],
+    "followed": [1],
+    "released": [{"series": 1, "season": 2, "episode": 1}],
+    "new": [{"series": 1, "season": 2, "episode": 1, "released": {"season": 2, "episode": 1}, "name": null}],
+    "coming_up": []
+   }
+  },
+  {
+   "name": "new_episodes: on the eighth day it is an episode not watched, not a new one",
+   "request": {
+    "op": "new_episodes",
+    "today": "2026-11-07",
+    "continuing": [{"series": 1, "season": 2, "episode": 1, "upcoming": false, "fraction": 0, "watched": false}],
+    "airing": [{"series": 1, "previous": {"season": 2, "episode": 1, "date": "2026-10-30"},
+                "premiere": {"season": 2, "date": "2026-10-30"}}]
+   },
+   "ok": {"candidates": [1], "followed": [1], "released": [], "new": [], "coming_up": []}
+  },
+  {
+   "name": "new_episodes: followed are the Watchlist and the series caught up on, never one sampled once or seasons behind",
+   "request": {
+    "op": "new_episodes",
+    "today": "2026-10-31",
+    "watchlist": [5, 7],
+    "continuing": [
+     {"series": 259909, "season": 2, "episode": 1, "upcoming": false},
+     {"series": 1416, "season": 10, "episode": 3, "upcoming": false},
+     {"series": 2, "season": 4, "episode": 2, "upcoming": false},
+     {"series": 3, "season": 2, "episode": 1, "upcoming": false},
+     {"series": 6, "season": 2, "episode": 2, "upcoming": true}
+    ],
+    "caught_up": [4],
+    "seen": [1416, 8],
+    "dismissed": [7],
+    "airing": [
+     {"series": 259909, "previous": {"season": 2, "episode": 1, "date": "2026-10-30"},
+      "next": {"season": 2, "episode": 2, "date": "2026-11-06"}, "upcoming": [],
+      "premiere": {"season": 2, "date": "2026-10-30"}},
+     {"series": 1416, "previous": {"season": 22, "episode": 5, "date": "2026-10-30"},
+      "premiere": {"season": 22, "date": "2026-10-02"}},
+     {"series": 2, "previous": {"season": 4, "episode": 5, "date": "2026-10-30"},
+      "premiere": {"season": 4, "date": "2026-10-02"}},
+     {"series": 3, "previous": {"season": 2, "episode": 10, "name": "Finale", "date": "2026-10-30"},
+      "premiere": {"season": 2, "date": "2026-10-30"}}
+    ]
+   },
+   "ok": {
+    "candidates": [5, 259909, 1416, 2, 3, 6, 4, 8],
+    "followed": [5, 259909, 3, 6, 4, 8],
+    "released": [{"series": 259909, "season": 2, "episode": 1}, {"series": 3, "season": 2, "episode": 10}],
+    "new": [
+     {"series": 259909, "season": 2, "episode": 1, "released": {"season": 2, "episode": 1}, "name": null},
+     {"series": 3, "season": 2, "episode": 1, "released": {"season": 2, "episode": 10}, "name": null}
+    ],
+    "coming_up": [{"series": 259909, "season": 2, "episode": 2, "date": "2026-11-06", "premiere": false}]
+   }
+  },
+  {
+   "name": "new_episodes: a series on the Watchlist and on the row is new at its row episode",
+   "request": {
+    "op": "new_episodes",
+    "today": "2026-10-31",
+    "watchlist": [20],
+    "continuing": [{"series": 20, "season": 1, "episode": 4, "upcoming": false}],
+    "airing": [{"series": 20, "previous": {"season": 1, "episode": 4, "date": "2026-10-30"}}]
+   },
+   "ok": {
+    "candidates": [20],
+    "followed": [20],
+    "released": [{"series": 20, "season": 1, "episode": 4}],
+    "new": [{"series": 20, "season": 1, "episode": 4, "released": {"season": 1, "episode": 4}, "name": null}],
+    "coming_up": []
+   }
+  },
+  {
+   "name": "new_episodes: an episode watched or played past the resume floor is started, and not new",
+   "request": {
+    "op": "new_episodes",
+    "today": "2026-11-06",
+    "continuing": [
+     {"series": 10, "season": 1, "episode": 3, "upcoming": false, "fraction": 0.02, "watched": false},
+     {"series": 11, "season": 1, "episode": 3, "upcoming": false, "fraction": 0.03, "watched": false},
+     {"series": 12, "season": 1, "episode": 3, "upcoming": false, "fraction": 0, "watched": true}
+    ],
+    "airing": [
+     {"series": 10, "previous": {"season": 1, "episode": 3, "name": "Three", "date": "2026-11-05"}},
+     {"series": 11, "previous": {"season": 1, "episode": 3, "name": "Three", "date": "2026-11-05"}},
+     {"series": 12, "previous": {"season": 1, "episode": 3, "name": "Three", "date": "2026-11-05"}}
+    ]
+   },
+   "ok": {
+    "candidates": [10, 11, 12],
+    "followed": [10, 11, 12],
+    "released": [{"series": 10, "season": 1, "episode": 3}, {"series": 11, "season": 1, "episode": 3},
+                 {"series": 12, "season": 1, "episode": 3}],
+    "new": [{"series": 10, "season": 1, "episode": 3, "released": {"season": 1, "episode": 3}, "name": "Three"}],
+    "coming_up": []
+   }
+  },
+  {
+   "name": "new_episodes: Coming up is each followed series' soonest release within 30 days, today included, by date then series",
+   "request": {
+    "op": "new_episodes",
+    "today": "2026-10-31",
+    "watchlist": [13, 9, 8, 11, 12, 14],
+    "airing": [
+     {"series": 9, "premiere": {"season": 3, "date": "2026-11-20"}},
+     {"series": 8, "premiere": {"season": 2, "date": "2026-11-20"}},
+     {"series": 11, "premiere": {"season": 5, "date": "2026-11-30"}},
+     {"series": 12, "premiere": {"season": 5, "date": "2026-12-01"}},
+     {"series": 13, "premiere": {"season": 4, "date": "2026-10-31"}},
+     {"series": 14, "previous": {"season": 1, "episode": 1, "date": "2026-10-26"},
+      "next": {"season": 0, "episode": 3, "date": "2026-11-02"},
+      "upcoming": [{"season": 1, "episode": 2, "date": "2026-11-09"}, {"season": 1, "episode": 3, "date": "2026-11-16"}]}
+    ]
+   },
+   "ok": {
+    "candidates": [13, 9, 8, 11, 12, 14],
+    "followed": [13, 9, 8, 11, 12, 14],
+    "released": [{"series": 14, "season": 1, "episode": 1}],
+    "new": [],
+    "coming_up": [
+     {"series": 13, "season": 4, "episode": 1, "date": "2026-10-31", "premiere": true},
+     {"series": 14, "season": 1, "episode": 2, "date": "2026-11-09", "premiere": false},
+     {"series": 8, "season": 2, "episode": 1, "date": "2026-11-20", "premiere": true},
+     {"series": 9, "season": 3, "episode": 1, "date": "2026-11-20", "premiere": true},
+     {"series": 11, "season": 5, "episode": 1, "date": "2026-11-30", "premiere": true}
+    ]
+   }
+  },
+  {
+   "name": "new_episodes: without the viewer's day the answer is who is followed, and nothing is new or coming up",
+   "request": {
+    "op": "new_episodes",
+    "watchlist": [1, 0],
+    "continuing": [{"series": 2, "season": 1, "episode": 1, "upcoming": true}],
+    "airing": [{"series": 1, "previous": {"season": 1, "episode": 1, "date": "2026-10-30"},
+                "next": {"season": 1, "episode": 2, "date": "2026-11-06"}}]
+   },
+   "ok": {"candidates": [1, 2], "followed": [1, 2], "released": [], "new": [], "coming_up": []}
+  },
+  {
+   "name": "new_episodes: a day that is no calendar date is refused",
+   "request": {"op": "new_episodes", "today": "31.10.2026", "watchlist": [1]},
+   "error": "invalid_request"
+  },
+  {
+   "name": "new_episodes: a row entry without its episode is refused",
+   "request": {"op": "new_episodes", "today": "2026-10-31", "continuing": [{"series": 1, "upcoming": false}]},
+   "error": "invalid_request"
+  },
+  {
+   "name": "recovery_code: 22 random bytes make den-spec recovery-v1's first code",
+   "request": {
+    "op": "recovery_code",
+    "random": "e6e4a1588a2d3f12c25c19744e5f3bd2ccb0cad1954b"
+   },
+   "ok": {
+    "code": "GEB2-LP9U-C63W-Q95U-NSLT-XMFL",
+    "data": "GEB2LP9UC63WQ95UNSLTXM"
+   }
+  },
+  {
+   "name": "recovery_read: lowercase with spaces reads as the data characters",
+   "request": {
+    "op": "recovery_read",
+    "text": " geb2 lp9u c63w q95u nslt xmfl "
+   },
+   "ok": {
+    "data": "GEB2LP9UC63WQ95UNSLTXM"
+   }
+  },
+  {
+   "name": "recovery_read: a wrong check character is a typo",
+   "request": {
+    "op": "recovery_read",
+    "text": "GEB2-LP9U-C63W-Q95U-NSLT-XMFA"
+   },
+   "error": "checksum"
+  },
+  {
+   "name": "recovery_read: a lowercase o is outside the alphabet",
+   "request": {
+    "op": "recovery_read",
+    "text": "GEB2-oP9U-C63W-Q95U-NSLT-XMFL"
+   },
+   "error": "mistyped"
+  },
+  {
+   "name": "recovery_read: a long s is not read as S (ASCII uppercase only)",
+   "request": {
+    "op": "recovery_read",
+    "text": "GEB2-LP9U-C63W-Q95U-NſLT-XMFL"
+   },
+   "error": "mistyped"
+  },
+  {
+   "name": "recovery_derive: den-spec recovery-v1's first locator and wrap key",
+   "request": {
+    "op": "recovery_derive",
+    "data": "GEB2LP9UC63WQ95UNSLTXM"
+   },
+   "ok": {
+    "locator": "df858499eebc4d6ea5736d45e3019632",
+    "wrapKey": "ab5a68f55d111a8a4fa0bf7fbfd608568c6a36359e942162ad1e7475be32839b"
+   }
+  },
+  {
+   "name": "merge: the download lease row merges its lease by epoch, as set:deliver does",
+   "request": {
+    "op": "merge",
+    "a": {
+     "kind": "set",
+     "schema": 2,
+     "name": "download-lease",
+     "values": {
+      "lease": {
+       "value": {
+        "strings": [
+         "0f1e2d3c4b5a6978",
+         "2"
+        ]
+       },
+       "at": [
+        9,
+        0,
+        "0f1e2d3c4b5a6978"
+       ]
+      }
+     }
+    },
+    "b": {
+     "kind": "set",
+     "schema": 2,
+     "name": "download-lease",
+     "values": {
+      "lease": {
+       "value": {
+        "strings": [
+         "a1b2c3d4e5f60718",
+         "3"
+        ]
+       },
+       "at": [
+        5,
+        0,
+        "a1b2c3d4e5f60718"
+       ]
+      }
+     }
+    }
+   },
+   "ok": {
+    "kind": "set",
+    "schema": 2,
+    "name": "download-lease",
+    "values": {
+     "lease": {
+      "value": {
+       "strings": [
+        "a1b2c3d4e5f60718",
+        "3"
+       ]
+      },
+      "at": [
+       5,
+       0,
+       "a1b2c3d4e5f60718"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "assistant_keygen_dropbox: the seed is the X-Wing private key",
+   "ok": {
+    "kid": "9c264deea898d78a0a218143b016a672",
+    "public": "3vxtkzqRoihESFF0m9SE5EM45vE40fB-LKggpNsLPzO7ycCyDrJlCFZ253dDpHopUABtiGIkWex2n5GnwSd8pRtPb5Orv9tuO_G-s-g1b6gr6GGnzGhGXnTEIJwXSPdMG4ixiaC0ZtJ1bbQoy-Gs16wYErCcvLMe_XQZp9FkvglxwGR6hpJfRfEaxvILKswd6LpOIINb4ziqKnNjGsk2TUqoItB1myeAkUNDRQGaDSOgksdvg-wsq5AieHuzUBETBTg0QoK8OFaKqFCwoPmfW6aKJzVIueAa-QU_xNQHNFQ_rDA4qsMBUwEF-udfXeguq7MjpuzF7fCyiXhkmfSkw3i4shOAw8F6JFKHynM0BosNF3qcFEkL-jDH6dNHg9MMNPyQOvwlQQPC7wuToIoA1NJC6fqEHngocBtCW4ZMpjgOVKtntKxMttKBcjsVO3gWPJSVRUHGmOsZJ1mVFCvNbxpuDyGot6RE7jpQAyqPQdRiotXD2zZC4JSeC3AbyZuOTravCZxF6eRYiscUIiiM_ix_OKZUEBjEu3UB0_wZtHWdI_ihZbVhdZUoNtlc6Mu-jNg__9GxbKvC34lgFet3A-WSGMkdj2jB_9N_LvlNSFwsSCNM5QFN_OBmDrmn9ly83SU6e3o6EtcK-zApf_q80GmtJKmyrWgBvqCyJSCtPUM5oBc7dmYDqjKI5DE_VjY8ASyzvAyiJ4OVt8XIm5ytE2NaVpY7z5JAmiRxYajGB_lwBShPd7mahoYzmsx61ZGYjKYh45WElXIxQYuBoEI3zuKWgaxz-XBnamBj8skz1WdfWKEmhdlUifQA9byqfskZ48YMCNqOabeR1OjICGjMLREq-_ez4WUtz0BEZ4MOXUSwOzwB05CaohdXhycuqPOD76HCumBCcjBX3ZcnFqZ6rQgAhgTLBrKkBehctyxix0sJa1VvOBU3udhKhki9kNxiWZpc3aQJmneyZMvD2ze3u4B50VLK7FY1XlA4cZe75-cCkhG73oUiF6bBFrdCFhaZu0cRSpM4u2VLspc1-9Orp8oFgRh_jYG7YnITBidh6EZWmJKivEBvh2hfuyQuTjZVF2YkP1LPxNNkoZumz7Uy1ukkdYy7gOoRBwNyt3sJDOdqY9GFmLifNUgqiou4hyFePmBvCXc9i7JlDzx3V8eyfIIiQtuYdABvv4YVMwRNBwTLL3Ev2BuOt_ePhgBv09BRqAId9rGTRJkWlIM6O4djtRFe8ORwMeJl1eKouHuY_7IMHCKzGjB6_jq5CyxFQ6VQphsjLUAty8lwOGG7uUhxm6CRRCiwh2yeRrwULEyD0nQGYHO7eSOy7taPoimiOmPEuSO3ZuwCu8dYMbBRLQRX8Hh60nZyEOphQGGFN8QmjgMTAXLJ1qJb42yRvGoDdwAYnpY12PeAaVerKQBwDvpdVTOkLNp-c1zGVqAZC9CcovV_cWF97UrE_xtZVCMoq7O1xRiZDsZkhMyZinaunpGYgeBLGprA5Ma7ifa41vszRQxKmFkdzeV1g-u2-NJfTKS9rTLClsdvx-IM9-pj-jhEmN7HVwCOBsCGEjfX0PwMIjnKhPeHatgY4Aw9krRI062odi8Hyg5CTCkv_HHrP419Sw",
+    "setting": "dropbox.9c264deea898d78a0a218143b016a672",
+    "value": {
+     "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+    }
+   },
+   "request": {
+    "op": "assistant_keygen_dropbox",
+    "random": "22908c5f7fa1dd38bbcf370ae9f87ac326a51de4ba1272e144f8c97c741b830a"
+   }
+  },
+  {
+   "name": "assistant_dropbox: the key with the latest stamp",
+   "ok": {
+    "kid": "6a370b0c8f654388999a147f5ffe2c88",
+    "public": "PoOfx-QrHFdQSqYdE2BsLOIbIJy1YPFvf7VveUskeSWmz6nMiRAa23Qe2bTDuuweuEHL1kuhAMmimGVR7OCnL2J0yjtl55l4qoUYTEFTCIR_HERpcjc2x5of5nM9srSKKLVv7AN_epGVxxibk3Gt1tkIlhWJgPo_h9StEsSZfGdSG3pGmOAo0wR7SlqNZBdw4EFuE0I6EFOdTLdY6myxuShioGl1KGJGSqecOzWWS_cQnwexqYsy35XH5EbNn8s2MDZq_BQo2cMeVkg6xrCSmFSLr9qpvXrL5-RI_jp1fnWJdMAJyoce76EG2DVZa6NYTVGLpNYTqBgADoNNUQoS6bVQ-giTwgi7ogOGZjVk2Gc7NUOya5YxHLw4Flu79ZQzmax79DCQxYRa5ujN2sJSo1MKiRJfW9IznRpqnCRuMSRjJ_Yzbem1ZLrOcaQj6mKneEMo99SrT9AYLAkCPmfL3blq8_iT68ZeQOoa2wyU67oluKMPNvMU0EN7TsVDoECag8hnhNItBqClkNdwBdU6pbZFtSYERqcMl4uL-vN6TIImhyuARAZqxEbKCeG-vcJaGSTMgekGmoxKHhc-xfVug5sjKdQsnwBLc4u7_8cnxYhgypvES2ksEpgFHKm2UhGXx8KCTwppHqaqaLVLhvSt8EsuaRsxyIQ_jVdqE4BWtRBZ6bd6eEGPfmFtXeAob3F-9zTJy2QKnTkR1ZGdfxh_XMlB-MUn9htB-gvCD6diMXS8a8M6TALErkjPZcISGlgTWbdQ8DhYC6l5h-ZPjqZR3htp7aqIfri8fMw9_ymmAsB9HSGTSuTI_gjJ1UqQRBok5YkpZPhrS0TD8MYTF7czV6AXBAq32MNW0hEdZzkIB7ZZREwEoUqSnDBCiLOaFLCbVpSKmIZSY1JSoMa558QdfUJbSbCFIWMo_nBrSMiZd6KHrmHAqJJCL8CJqwwHBGhkNtOKZ8xuY3Vhe3xoscVJt0AReOO3lWEdhRpHNwiNQmUDm0fKZ_QgaEx8mHC-fSYWg1Q4sahQH4NyPEgCrdCoA-RC9bilX-JJYsFN1oqJZPEH-qBXhzFPIsS0dep4NotpnmZ_wVxgGkNHgvBQCblgZSpIfodLKrkn52ceSoQF83zNneEwn_fD9qt8WRzGjHkxz4puaPFuOLJrVZE7rqEnZDUqxMhkOfPKd-UokhlsMtkJ64BM5cCniNrKpdJoPYSL4xGrWDSommLIk5Bjl3IZJba1u2FK8dfOvbaRyRlpJbsvAky0DvMZw4GFxaKP5Vi-ujWXzYV3PyXNORcw8HdjUTcosZoR4eGbERgmXLRKrQgAcjdG64cT2CtFtWqOmeYkRzCUicKYDwIKlYGWVCmTMTU2bYbMLcSSqLgN0gsFCqoJ9rq2x5CIaATNH3dhhQRzV8si4ZoKpihlxhwIR4SyqEcU_IAeR0K3lENT65HFDwZBEks1fMq7_GUxwRcT8rqtSRCQPllTgYkjGoYpGrMnnvwkdOR1S4pScxpQLBOmS7uQICIIXmm8TPqVaDsTAOuWvtq2liWd1FEeUeJupfhkNXnFKwEPodGm5RPppxHdtyOT6yXzjiLWwWgZiJOJCWVgagj-HTAjO_H845Jd-TdrBg"
+   },
+   "request": {
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.6a370b0c8f654388999a147f5ffe2c88": {
+       "at": [
+        1786544000001,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "HL0S5FoHsbZNFXGWb8Hir-_q5any9fCr2nQbKZ2nSoo"
+       }
+      },
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "op": "assistant_dropbox"
+   }
+  },
+  {
+   "name": "assistant_keygen_grant: ops sorted and deduplicated, expiring in 30 days",
+   "ok": {
+    "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "public": "jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0",
+    "secret": "JGYTiPC5L6x-kuOb8CAxkAY9vspXKoQtHHpC3rKwCFM",
+    "setting": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "value": {
+     "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+    }
+   },
+   "request": {
+    "cap": 3,
+    "client": "Claude",
+    "now": 1789136000000,
+    "op": "assistant_keygen_grant",
+    "ops": [
+     "watchlist_add",
+     "watchlist_remove",
+     "seen",
+     "rate",
+     "seen"
+    ],
+    "random": "24661388f0b92fac7e92e39bf0203190063dbeca572a842d1c7a42deb2b00853"
+   }
+  },
+  {
+   "error": "invalid_cap",
+   "name": "assistant_keygen_grant: a cap over 1000",
+   "request": {
+    "cap": 1001,
+    "client": "Claude",
+    "now": 1790000000000,
+    "op": "assistant_keygen_grant",
+    "ops": [
+     "seen"
+    ],
+    "random": "24661388f0b92fac7e92e39bf0203190063dbeca572a842d1c7a42deb2b00853"
+   }
+  },
+  {
+   "name": "assistant_revoke: sets revokedAt",
+   "ok": {
+    "value": {
+     "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":1790000000000,\"v\":1}"
+    }
+   },
+   "request": {
+    "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "now": 1790000000000,
+    "op": "assistant_revoke",
+    "value": {
+     "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+    }
+   }
+  },
+  {
+   "name": "assistant_renew: a revoked grant stays revoked",
+   "ok": {
+    "value": {
+     "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1792592000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":1789913600000,\"v\":1}"
+    }
+   },
+   "request": {
+    "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "now": 1790000000000,
+    "op": "assistant_renew",
+    "value": {
+     "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":1789913600000,\"v\":1}"
+    }
+   }
+  },
+  {
+   "name": "assistant_grants: every grant with its state, the device's own revocations counting",
+   "ok": {
+    "grants": [
+     {
+      "cap": 5,
+      "client": "ChatGPT",
+      "createdAt": 1787321600000,
+      "expiresAt": 1789913600000,
+      "grant": "0ad714db3029f1b328e84e1179ecf55e",
+      "ops": [
+       "seen"
+      ],
+      "revokedAt": null,
+      "state": "expired"
+     },
+     {
+      "grant": "b022f916e009de3d52089206f3695532",
+      "state": "malformed"
+     },
+     {
+      "cap": 3,
+      "client": "Claude",
+      "createdAt": 1789136000000,
+      "expiresAt": 1791728000000,
+      "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+      "ops": [
+       "rate",
+       "seen",
+       "watchlist_add",
+       "watchlist_remove"
+      ],
+      "revokedAt": null,
+      "state": "active"
+     },
+     {
+      "cap": 5,
+      "client": "Claude",
+      "createdAt": 1789136000000,
+      "expiresAt": 1791728000000,
+      "grant": "fee3c42b428a8786487289d6d6ad544d",
+      "ops": [
+       "seen"
+      ],
+      "revokedAt": null,
+      "state": "revoked"
+     }
+    ],
+    "plays": [],
+    "reads": []
+   },
+   "request": {
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":5,\"client\":\"ChatGPT\",\"createdAt\":1787321600000,\"expiresAt\":1789913600000,\"ops\":[\"seen\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "b022f916e009de3d52089206f3695532": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":5,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":null,\"v\":1}"
+       }
+      }
+     }
+    },
+    "localRevoked": [
+     "fee3c42b428a8786487289d6d6ad544d"
+    ],
+    "now": 1790000000000,
+    "op": "assistant_grants"
+   }
+  },
+  {
+   "name": "merge: assistant grants keep the earliest revocation and the latest stamp",
+   "ok": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       7,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":1500,\"v\":1}"
+      }
+     }
+    }
+   },
+   "request": {
+    "a": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        7,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":2000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "b": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        6,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":1500,\"v\":1}"
+       }
+      }
+     }
+    },
+    "op": "merge"
+   }
+  },
+  {
+   "name": "merge: a revocation in a malformed version still revokes the grant",
+   "ok": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       5,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":1234,\"v\":1}"
+      }
+     }
+    }
+   },
+   "request": {
+    "a": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        5,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      }
+     }
+    },
+    "b": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        9,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"revokedAt\":1234}"
+       }
+      }
+     }
+    },
+    "op": "merge"
+   }
+  },
+  {
+   "name": "assistant_prune: both times over 14 days old, a skewed clock keeping the rest",
+   "ok": {
+    "remove": [
+     "373e0431e42eccad12c238eb38de6362",
+     "39f8b401afa0fa37e2b2c4e4594cb360",
+     "9b12341b0fd57ef9a91a79f285db0d66"
+    ]
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "14adfc6e2525e0f071e4e1b919251d9f": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1788790400000,\"at\":1788790400000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "373e0431e42eccad12c238eb38de6362": {
+       "at": [
+        1790000000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "not json"
+       }
+      },
+      "9b12341b0fd57ef9a91a79f285db0d66": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1788707600000,\"at\":1788704000000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "f7db778baef1a112daf05fc0d6200bd5": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1788272000000,\"at\":1789913600000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "fd33912e4b5b6efdbf9e6ca4868014ef": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1788704000000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "localApplied": {
+     "37845047090c81c635bfdb69f2dcc884": {
+      "string": "{\"applied\":1789913600000,\"at\":1788272000000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+     },
+     "39f8b401afa0fa37e2b2c4e4594cb360": {
+      "string": "{\"applied\":1788272000000,\"at\":1788272000000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+     }
+    },
+    "now": 1790000000000,
+    "op": "assistant_prune"
+   }
+  },
+  {
+   "name": "assistant_open: an episode marked unseen",
+   "ok": {
+    "accept": {
+     "args": {
+      "episode": 2,
+      "season": 1,
+      "title": {
+       "id": 1399,
+       "type": "tv"
+      },
+      "value": false
+     },
+     "at": 1789999940000,
+     "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+     "id": "43d118724ec23633211146a8a6431c45",
+     "op": "seen",
+     "setting": "43d118724ec23633211146a8a6431c45",
+     "stamp": [
+      1789999940000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"applied\":1790000000000,\"at\":1789999940000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+     }
+    }
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "sealed": "FC-KUEZzgKyL4aJAL3kbjSeCn18RdULIJEK0FF1pm9mD-vVHd8JZ6M-opHVlrMguoVzlukuGNIi6lYeZX5-DezVx-Z55rNb4fxgoXH6tjxZIy5wrsyGCj__i_-xSCnbRkcbh75yG2fWzyQTyGYjiYJ11I6TNkE3cHzInX_Q4hjXUccNxdw2v4gGXthf4zacGY8lvOyReChycNJEp5d5WV1b4fw9jGI5LGcVJ8U2A6oiTJn3AT7RI-txVB60-VQ8rbzUToDQC2hczU5iVnHTCZDzjxydYTjMKB61M4AtmtBUKgoNlmn6_nx7WvLWfq0MATCJbmFgQeOxgl8ZQvrq8ZpJa8haTKNNqOeOgaATUde-Nmp917GuXLIe1NDbzt8rIBi0clpq16qdHFsbVVRo_jNj3QqE4L2f7PhDe9oDnrbYbioGqt0wlkHswEAIPvGMludL8wBdCxqIWrh09ozHy6DSTf6yDz-HIWxSzU17s3iSTRFNf1IyZHjMhzS7VP7hnI6HCEO7wSIxWh_XeJElkmwiC7bba7ri_QCEZFzCHkL_avLBfUJrEn-XFehg1Qtg89QNRKLFX4HkXxehH8QuiV3iTrbws0iGDt9S4edqT1YidmT0yv-7R2ZUQtpazxFKp0JV45qNxKdGD26cyn3TiT_4s3ogEUDIakU0yFDByWku4b2XiaALFYUjmiwAHA1MzRdkqUo3s4EbCy5N4KmN1FSfvc7bfCd2YmT2RisTWHXjVdv6VHJ5n27e3mpVAKbaxSCkbOgUal34zpnNo4QaZQMHefDtxrpOrTDySuw3CCWpueGR6IFQ0f_-UQ_3-Uv1jyBTnrB-3QVOfp6kbn1tjC_AMKhka2dcf_13QLm3uPepx-QBusntJlmoYptfLfLrsffCiatRAxsAAzn2Iswi_50YMXwis5niKEtdeatkKdVaQ7G5djFRGYYAg3KanI8dL_EBXb0SvOXCwq_1nPoHu_hKQdDiFmFKSpAvYL5K2_ulUgdYxJKz-JZsJg2C9ljS_oC5NBehefily7DXOnF_gYFJ9MuPxoSAHKTlwcd397sZibsWYD572H2tmYcJWlf-7jsrjyoDWFdixEs2CPvSfJFqdHS61Q9B2EH5Ioaw6g36vbSQmv9N5OfYcNnC-lOm1O3oMbu3PGkb1vbBP1B41cMAIESprd6DTew4DrIrg3tgKP4vGbhb8XUkN5KIDo-rPQjSaoOpo--hCoitZk-GZAm6prY_jG6wNYbiMpdkXwvDLfiTEbdezPFuZrdcOPUvxHlbXFeTVcm1fBIN6EXphF7KqfBgec1RsWHoFJfkVPQabH3IzbwR5BogtMl88vbXuhGCKoK9_55jfPKzdfLdr1E_glBXroWwD7-eq1LWvFaQ80Y61FYUC7R1JbxhINELiaCvmZwCmY8K4DGe3uvNl4WG_exSJVatXfKRPj8PMHNlHwiR25AN_30pXTEadbVxgsMS1LnkRl7uVtoSCEZRbOSY4a4T7tzqbUezLnHGSRUW5fxq8R0nkRSvhHqnXmxLQga1vGDSQVnj2zI1mPo7jnz1-3G0Pncz35U9USXldNsZZzUyUtdo9BE54Ao-A3vzlHiHxgycASPSPzpaGEetXWedDCpwORqBOiYiQXYSSV7wu662H_FCMs05g6oItQSCjTPJSi9HcDR1Bz9fFvN4rsrcaiIKOBzW6W1r41Z6qTZzsCBahlX5o8u8raWTXJvObSvzCjXfzY3nx5LWkibvn_3ZcHXfVeod0ak2ABYWV76AtDYHMXeoPEB7b0cfI7Q2TJ1T15mr98ZVO9ArNI9G6CRUhXvylyUvEL00ae9_HP_MGCbLJjhTEoFxLpQbpOcdLvneZO0Ay0L11c7-iFU_90MkBx2EFQ_AL7yKPH4OZe4mpSAGOquuPaHAlBNMLI9BiSw_D9A"
+   }
+  },
+  {
+   "name": "assistant_open: an id already applied",
+   "ok": {
+    "reject": "replay"
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "sealed": "wDS3Sxot-p9WpcrZ7x5A8eOZfAEE-6zQQdMM-EThYYdFWxZ8xZowqTd8MUr9A1GeI206fAHO41kf1sJrl-HPPH72SFS8bL5cU4quLTfsVcAAs0FZIAeAdGJNFIEUerj0qHbGaBKRGI2S1tMich0N-yPlJqeK6T-qchp24_FhzL7r72uKXQanJqYi4QZBIjhI2hBMAXTZlO_17AjQVkbw1gN1SIpjaj8UBYzh7_Jvcr3vJbt-_ubc8dox7Wd-3hR5H78b8xd7EsYNCe8TsnYIkLijR7uiSO32tqow4qax0QVyuu2GXSIaGoZ2kORdBphVR0qCLbAWyNuw9aSWoiTG10FGgorlWfd1Mnpfa775tNgpU_WhnOZTMM4FIExgiiRfBpLSRl1AOuBlZwQHbTU7kDibL_R8kMSdy-0Fs-L6JtmkW8_20K08AdfJFAa2w9QiZsHRrv2INXGqQgcK-cevEXbekZ5HJ19vNujVlfAbqAd0Gu7FqaxZXK4HJ3xruTIfAIytZq-EMffW9ChD2xGLzircAY3ajQKHR9uK8uVhyfrc7Day4QHNsNBVhT2JvsONFJCIzJkD_JrBS13V7ITlqViyI5nnowS_EJp74wEDagKyNGrjA8dyFOSAyuJTV_sgLoghXeiHXnoHBMeIjUCMAnM3X_eA2ctxLvQTpusURfMIitBe_upyJgfhBbwWSkwtlNu9AXcSUZaF-0gouYHYqblbefvS2PYqwYtz7zH9u0mIi7KI3SD6LGGQqbc0vhWnEZXt1iN-mzWKbCcVacYfAufwfdkDKd2WaAfWnjE0PdCHw1zzPXNJHQ4siFSjY2jxFVIdixaORIlcZVhdJyBKmrBjl6FX6Tb5nc-EtIJNLKGktVCp41aQneCnrBzyB0ED2K9KNtDifXNdZsuCIbSZ6zkuTwL26C_D0tkbxbcq5jj5W7tQl3rqubHwxz8xsbDV14_Gk_Vuiab_nBTrSrG0xBrheIXzu8g6hVSG51RPp2rOQnITnEMgmrNn1WjqorLqHx62M2f446At_aTIbPGozMrbl4ALkEnJqi8APjRJojkBL_LTUD8Kib7c0WsXDsjbFp_VQ8C_IlGHWPQuvdON28QA6zM2GAKH7cC0RsaB5L5V5y1IWReGPAiDlVelNfC0nbtDhR0_WO672bS-TmliysjznqQ626tPFtw9fwcqBDqqi1UxLH119bzA3jKCSg-o8MkqMg6BXU8AwrFpLQcPJN5fMfpWkwc_eAHQFSCJSeBNvD8lSQVNvpxGd_XDJv1aAb0i-tNIwnAATajEjLIuQjDgqMgpxPj9p-4trtKyDpzCnaXmmtkic5HOinJeVPnG9Gk7ANOyiDN31h0IkGbiJQsf2kPpCF6mlbcY6COMqK6E_PoPvvmL8rHDh2QN97JwM1pu7N7OBRnNl166kNfWYpqTa3c2g3ZwM_JQMtUI6Vb0ruLtL-BH8A2U7LhbI1MINA2C-brp3pFi3Pfq_cxfO4_fdMyaGhidFOi5kPi_B-pS2gdiz1SFGZKaKaqC9yuqQAG4Vdcsn-erOfc0CwruIG7ZYJJIay0gnsASPPPjGCiKf0Lou_gI8miaBtLge8MyMFimhnZ2uZI7siAVKpJCdeS1m7dVqlLk22jYUR1zj_voktfxOSKucY_WGmQy2eQ6vM37BfAYIv35x2Bh-UXBcENbtV5kwsLIAa__PPPDfzhefOTvhPowq-3nfiWhBbiJN415jGqnGuQYCc_EjIwMD2Kp4D6Qp_5iu4ZMoqnPYI6tGO6RJQOphnCpUARv4n4zU1Qzp3wtpWojUKgAmbK5Na5hLbWdcuVxzd9NJSSu_VDgR5ngfobcJUG7167tIVWo6Sqq_91yhSQFCn1mQ4KiZ868fWAHvDleBY8"
+   }
+  },
+  {
+   "name": "assistant_open: the fourth of a cap of 3 in a day",
+   "ok": {
+    "reject": "over_daily_cap"
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "b25ca4c4167fa263e861c07a47fb3331": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789996400000,\"at\":1789996400000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "e4a358ea3414b3b5210bd849de64335b": {
+       "at": [
+        1789999940000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789999940000,\"at\":1789999940000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "sealed": "S_Oi3p1VD0IilPbYuFCe4oty7mYwYfuuqPLUTPnWXBl8GrrhT-eK4s_nvUN4NJJoj5c7bnlG4DIYQKF6nkFHoM1rogFvmQ1D4kiPkUhribrXFEId_0Z2LTYw0D-u-lmaPKxwcGLj4VdFu9duV6jdM6dUgIVOdq7epgPpRV4TwRNJKom3-MD0dekG5N5yrh3-RuNeVQqJgh3--bnYxGoeXiLJDfXslFaqu8T-Kvvwbaz0yCTlUtjgD5bBnl_IR4B23iBC_j_wAuCwusIfm0iQThbZmMMFSye2wRFKP4LyD9UbNXBVHY9r2Wis-UODELm5YEXSb8tDgy9rOgxx53RfOK0Gco4h-0NyK69u3QUjXP3u3n4I-ePaoPMtFasRQAvPjmBclIQdPfQnE7sBBtOZJd9YSyStSfII3moe6AqF6lceTqrk-w6g_0-po3zuY3uC1CFFJdLz3dpoIW2w3WsiBt7Vv71MTJUkxXOI-u00A1dmSqoW-H81ULfx8leGI9zOsABpvsEmb2ZK1F2JvDrBfyr52QdLd8WhoFM6tWjNoIefJ-swSK2Du14VOebJsy92V5a7r4wCVWSLpv8NtpclUArqglVyekEAL02KwWqVPy8iBT5pJ9rWgZfR2afGZSR7jSTDNfGtscvYh1Dxwdg1U0PbUIOdzNGBG8JX76zmYjwlpmr_WpTJsGjS4USxoGBEblSKNNT4mcpfZtFac2BRpNTQAeqz2VXJCO8mcssZ4BKxfsUX_eeiTdi4Pj1BuBfzqv8S_V4aTB_C6HEQ5-qXJ2AXZ2d9en-_i4GkK-j8c_KOVyNoB58C1L3a9IBNPh7RKIDpkpY7Vg0tRRhr01ghg6_Jkb5X0UaOsyOcE7YsEWFmssT455z4WASU1HQ7pCs7Zuyi6YU0zuVzDKXNRJkT1XyO78c72gsM7V__1tDvEFYnlj7_3tbs5YWqjP4oGP_dsFOKk0WizNM7haWsOLAJrkOvh5wRvH2Vyv_wGMfMc_0KF3CErzsI7ggm2PyM-HPlg-YmNVgo2acgDeYg19AXcijS68GIU9nI63nZyRw_YR21zpt82FoW1RBG9v9g5OWvoHYI9w373G9X7bssHXB-btBxwUqyglChTQKCh-A0pzPhWfOCW90kYQU4p-BKq04v83n5PW78D8Ouf-Y4RhSXRIXkTNcDfTAhcRbiqpzlwt-N9dGMY4_cPw04Xee28rLz4rk0B9_zqI2gtNffYGG_uKijxljmcO0eQ6lbCZB5_Sb2XiT2d9-TRqJBOJt5XW4Y_puYwaEnmnFUb7KNm5bAwr0C3VkGtkECKntCo9XGaGGmSeFscfB27hehi5LkQ1ktXIE4i7DCLEuTo5_U5dY5nwi3PFWbq77tLziuWtitzmcxXpCrgtPN_bljDyugwx79p2qXrh2qRQsCBrCWqsHDpIWYbbPapskSzaoLnpopifbBelI6ur0OM-7ThlWun4NZc83mRXmM2W8LU1COTWkJKXG2S3TKFGZDlr8V5iOA3CkSatJBmww6lODU9s-1MXQJWrb80xWu2-VMwCuOPkouaEpKmqW51n53teAuROE1HdYty1KxuzzJy-4KCkAAG5zHMHp8oOBCVZZ4NC-cG5LnJ8ZuH6LTjklRvcnq42Vk_ULur5t4iiOBXYqweVq_KlTNzJgJ0a-uYvBFHHu-EUoD3siFFqFoJaFJJ62gP5xmOQG2VMSvbCCI3X-1UNtw-2QhpXX1oxy_7nvRFNm0eQZZHBLVx33-3cO6TmiG4JmN3mKVUTMZ_IfOsUpf532x3iSem8o-m_jevNuMurKuMFfxRpJTJQbxRcOyDRjvNa8SqgBIBqREyh6M9o8HbiLr8mvUAZeNsx0qFTH8AMWpASODE2IuOvP9F4zlcdU"
+   }
+  },
+  {
+   "name": "assistant_open: a grant the device has seen revoked, though the row it was served is older",
+   "ok": {
+    "reject": "revoked"
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "localRevoked": [
+     "d7047d7faa4c6f77e1919c132bb6bd9f"
+    ],
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "sealed": "TSGH32hKWqLHlmKAdKPzWc2xB_BvdWVi9hT5og2dFTuLS8BNP0SS6Cg7EerYZ9nx9XzL2dhi0h-Qn-jUx5myx_zXpSaoU4eiwm2gK-q4Wp_W_mNolAxkpsdK4uM2geESnw7dkYJ_Xn-enB0bT6QVtSzkEPYyAGVFqiehSKmZkl-tUhYi4jSy3iP90zg-pK749fxtUzsOL1itVHn_FeZ8DyvIjxdtYpgt1cJKgAakXv9kH9Ja4OHKSQDIuBfcsQSgTNnHxLz6nNb19TB44ZsxOpNjNrcITokgrk0Z9UoZAQ4YhoeWItdtzubSICVR1pktfloZ1Kdn3Rt7IGLLUvr9-GyF5K0gv4IGil6TixNwpT3lYauK0ORUh-OTbb7A73GcwSy78h2K97ypfbNMfelaa64CsBfZrCWxjQL4H0E8PDaBK_dm4eI7GZhM4q4_LzpMjcx6FRqcRSymaotzcwZagRIDk2svv3JflRAo7IuLE1SCfCcSDBywBnNoEHwGmTl5RZoJIk5psy4sqF1WoFJR3q6yrJpaLN6dJ8rHWTwFyers_FkVsd1hjIZ755HJbBbtEjnhwx01oyY0sBcRD5xm44lB5iugu3S4kE13gIESPy0bI2y4yChklnqEC_kZRINMEx1XTqKoYRApG0FDw2PDKI5qTnpPmw8uHzmTikwvql7Q937EK9v-zQY7khNWyNwx2jF4QhHGi8sHBn-cvXSi-hjmFr9RrPBlRbvuDtEU9vEAnQQAAeywqiSYxRJG6PSRxmQ-cR8FTCGXjNEcbuUz7t0XBgnvZZMh2wRN6nvAxpRdW2mQiLoKlBoBqfDL0Gi1u-BwCNbVCkXlZNSyi4xMeceXnFFsXxGzB89k5sqhxquSWWM0r_LlSaGcUUdBN8IvyK4_miuawL9wyPb0jEZmFx1IowIPqGy3j5f0AWbxH8-825a87UBvkzo2sMg54_Pau3sx1sgIdyKncz42ynCSCh1NVeNgizZCOobu6tGI_eF47V8a6eJBL6gstWxkIR2dqmrx89QsD7cjVzpt-602cmUv-XMvdFVlOmzVTQO9EAqajCDMXcxTqoLEJYQSWhP4pVHM1jtpiyF2OrzREe7-dR9KRJxc7kvAuaazm1u5JTYr_RK_Wt23rIV_CF495QM87qPDiDBdykY4OZEJy9gDvuDovg4cHrWyCjVxRI7d4s8B4nyqaNVeO50W6c-lOmCb7KGtfrDTJ6MIKkkY1Je5jDpss9CuBZfTttfWVJG8u2pUWUCdVxWSSuLhdrzbG5CCSgBvRQChb0967_eTSfbfC5tn_3tztUXQMEXYuumbMBzODHJndCSDCVkyldDlh42_zjZdXBZQO5r9qEhOXQ-5gKIc8mzx6AnTdeksSO3Tb8YrhAvLsjeByEtK3AVEOeBDwZd6wG6rwqU-T63vrg9k7UITVW91YyraZU-4fgyea6vp_F-sO-5MHuRDeKGFMTrtEIKQB6znd3DVDXCgfT49G2Oj8-ZJFg_RKVIyvd72JTYRFs-_N-GgmesOY4QhhZmFlTTpMne94euBkqABcR9dnrUBX2hNjXtp-tVxbuB-WogCfIdtDp31IijO3bhSHQMe9JX9j8c_AC2vCrdExlN6mQB6ZEcLIzLcQVA_mWNHSozOQCbbTaVexi8A5UhubeYSXj6gM7KfkReLwS4f4jfBoen50HdX2yi2A9THT32MDFR54W67xdO7Aa3JV_ObqdSlCUaUP7akxWgHH1w8ANJwr3HaeGyfXxBaTHEtTDiEuQ6rL9FtzwwlFUxzZcYsKIUEz2fFYvee4Fn7prEl1woLMwzz78FOFIXmGbgCFA0VrNbrj0Bhuo9vq8KqHgmRnitDWEEUNflRRjDue-DpesVcSJdZAD19RYnTaCA"
+   }
+  },
+  {
+   "name": "assistant_open: a grant at its expiresAt",
+   "ok": {
+    "reject": "expired"
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "1a4eb72c9e30a821e8ebefa7528d492e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1787408000000,\"expiresAt\":1790000000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"d7xmqGli5VKx3N4jGaqIZy3rXTW-EtMKJUXNunMgn1w\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "sealed": "bi7KUrl7LV8enNSK8HojqoV64mpz4deW-EiyrEk0bibTFxlObojwPYuVMTMtr9f1zCbsdKk9BQCj1mZGr5snxJeMC9ivNmatXVBexK5GiY4SFounL7bExUsv61j2SjoadhJQoMlXw0mbgkxiNHB2nQV-NSpSpk4lIIZLoUh7ROwCHm8HllTbHpdxZkF7vkbY1pMCXWz0jQ5GQqb-mGAMbabwMj1rVPlA_cKz8KJkg7MEJYS1p5T1fP_OutqmDSohXzVR-jROb_Jdgcs6z7ka7QK9h-JPGfV2esVpNce6Nw5FwRfIY_AYXtpPMciQHxLTGlaNQV2geT-Eqxc1VVotBdn-Z5E_Dytebo-BixhV3JG562ViQrqQS8WI5dOr_fGlgXO1cc7cG_B2sRa9CnrrnXzyK0gbuwBvwWKxGspv7kGsMyhA04eO4RkOB0Ck0NNuhF-_529gt8306IiZwLslUhhWqmOS9Ma3oAPG28OKEtHzfWMrrBieTcuzuWJH0hvSsMGhQ-Okbe4r-a_r7MqV9KwxorPfg0J7epkowZGkKwnbS2XthaMk77j_rZPkqUyC32V2iP7LlByTheGGjscCT4KGB51j8Az6Wsz5JCqjALsj6tnK1JMlikIIxSkvGKSgNiSSOwSFvKiny6D-eWctjzpohgdGCkzO47W-3F0pPnAQV75sHNC8HSIBm7h-tDXp1c9OEmDxih499U5C9Tijvdn_l4GRCwxvDQp8d19gRev7UTAkSzuSa5CurVupOnTGZAPNlqta4KhdLamT2KVkiZQ-6WockO_FFzg_VZEK8nP2tWYrOM0dGMGbiEGgcTw_kM-fWcbvCB9aYHihU1D39KrpFFo50xztoabqL0wRVsrji8y5ItpUeAQETLt4xqG4Px6Vejgpv8OP9rAnwWzM258MtGw7MWE9bTkPqkMzMq7vFClLV6119VcYdogxD2TLEKDtmKO2d-v-xXKeIJLW2Cp13b--D0Dy3OYvSOONwfp6oO-LBK6nQ2r1ZA9PC6CIuXA3OlsXFvViyIXJOYFWFoYVK3oTd6ais1XQZdAWEmNXx0YBYMBeHRh8Z8MFar7GG5HHDCo1G4R5NYwN7r3Cw1CZe_rLiv3K-Zxo-oMpm5f2B-oBpQJklG76aSz_IoIUoPvLZGzJhMpQmgSMzHv67_ryfUA_F9Prhj62mspqx8ykaID694QCWbwjLqIweWb3ZZZLb5M6NlnYl7jCQL0CTF4zQrXaPQ5SKClaAbkKk89Dr5i_MAWVE5StpZxelWVRNjoh0LSWtgAT6UB0llRVqG7nyWQp_7x3Sw60M50Xjn1C6bmRhZKWjEEKJqLmh_BWOEzhV_zGVyGVjvi19Y6xHZcIaoRaayl0bG99IWsHPY3RbuussH61hYrb5kQ_7Mwu5I2kgYOpKRzrJkuxHmz0iUyug7-K79nnZyQdwla-nvNAoYLFhpRRZvAhTw7eIymTYNfKkUTOAxV0bRPBTsWTXeHcb7J5yLV72y19_Ddh__19NH2JI7SH28uEJTVu_rNUaght_D-m8KSAOhlL58UGm-R0VD5geqM-qaOc3o8GAmfm0i0Mlp78k4ygzrfaSjTe7PjwrpQuZWpnn8rrOR5i-HtqehAwIy1cHxMKT7Oop1I1gTHXG8w3vzYtcye-IaF65wINms1JGGxoBPyjRLElVsgvFnGUBUe4vvnPT7rLXh5NdBJixBIbec7y1tmsmfcthGLmWiOQkyN0Yz3egCLtDSTV1DGquzjLI04PO5mPYdMDhZVzGk4eHUSnFC5cM-F6pu_XWtXyLDlhKXdiBVKeWheSmAbf-8PJU8XhHj4JbWXKqV0JmS8fi2Z3hxWKuYkBbrD5tqFaZ_pjKJKiPCG32ISLZ1teelqjRKc"
+   }
+  },
+  {
+   "name": "assistant_keygen_read: the read key and its record, expiring in 30 days",
+   "ok": {
+    "key": "AnT77kYIMEcXvHr9Sq8a1Kw8O65rGj75hxMa7hl6pKc",
+    "setting": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "value": {
+     "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"AnT77kYIMEcXvHr9Sq8a1Kw8O65rGj75hxMa7hl6pKc\",\"revokedAt\":null,\"v\":1}"
+    }
+   },
+   "request": {
+    "client": "Claude",
+    "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "now": 1789136000000,
+    "op": "assistant_keygen_read",
+    "random": "0274fbee4608304717bc7afd4aaf1ad4ac3c3bae6b1a3ef987131aee197aa4a7"
+   }
+  },
+  {
+   "name": "assistant_grants: read records, a revocation of their grant counting",
+   "ok": {
+    "grants": [
+     {
+      "cap": 50,
+      "client": "ChatGPT",
+      "createdAt": 1789136000000,
+      "expiresAt": 1791728000000,
+      "grant": "0ad714db3029f1b328e84e1179ecf55e",
+      "ops": [
+       "seen",
+       "watchlist_add"
+      ],
+      "revokedAt": null,
+      "state": "active"
+     },
+     {
+      "cap": 3,
+      "client": "Claude",
+      "createdAt": 1789136000000,
+      "expiresAt": 1791728000000,
+      "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+      "ops": [
+       "rate",
+       "seen",
+       "watchlist_add",
+       "watchlist_remove"
+      ],
+      "revokedAt": null,
+      "state": "active"
+     },
+     {
+      "cap": 50,
+      "client": "Claude",
+      "createdAt": 1789136000000,
+      "expiresAt": 1791728000000,
+      "grant": "fee3c42b428a8786487289d6d6ad544d",
+      "ops": [
+       "rate",
+       "seen",
+       "watchlist_add",
+       "watchlist_remove"
+      ],
+      "revokedAt": 1789996400000,
+      "state": "revoked"
+     }
+    ],
+    "plays": [],
+    "reads": [
+     {
+      "client": "Claude",
+      "createdAt": 1789136000000,
+      "expiresAt": 1791728000000,
+      "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+      "revokedAt": null,
+      "state": "active"
+     },
+     {
+      "client": "Claude",
+      "createdAt": 1789136000000,
+      "expiresAt": 1791728000000,
+      "grant": "fee3c42b428a8786487289d6d6ad544d",
+      "revokedAt": null,
+      "state": "revoked"
+     }
+    ]
+   },
+   "request": {
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "now": 1790000000000,
+    "op": "assistant_grants",
+    "read": {
+     "kind": "set",
+     "name": "assistant-read",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"AnT77kYIMEcXvHr9Sq8a1Kw8O65rGj75hxMa7hl6pKc\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"8mENSooY02HtHop3pWci3a9ij3fMcvz6TuZS-hcztD0\",\"revokedAt\":null,\"v\":1}"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "merge: assistant read records keep a revocation and the later expiry",
+   "ok": {
+    "kind": "set",
+    "name": "assistant-read",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       7,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1792592000000,\"key\":\"AnT77kYIMEcXvHr9Sq8a1Kw8O65rGj75hxMa7hl6pKc\",\"revokedAt\":1500,\"v\":1}"
+      }
+     }
+    }
+   },
+   "request": {
+    "a": {
+     "kind": "set",
+     "name": "assistant-read",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        6,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"AnT77kYIMEcXvHr9Sq8a1Kw8O65rGj75hxMa7hl6pKc\",\"revokedAt\":1500,\"v\":1}"
+       }
+      }
+     }
+    },
+    "b": {
+     "kind": "set",
+     "name": "assistant-read",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        7,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1792592000000,\"key\":\"AnT77kYIMEcXvHr9Sq8a1Kw8O65rGj75hxMa7hl6pKc\",\"revokedAt\":null,\"v\":1}"
+       }
+      }
+     }
+    },
+    "op": "merge"
+   }
+  },
+  {
+   "name": "assistant_projection: the watchlist, Continue Watching and Seen for each live read grant",
+   "ok": {
+    "counts": {
+     "continue": 3,
+     "rated": 3,
+     "seen": 4,
+     "watchlist": 1
+    },
+    "delete": [
+     "0ad714db3029f1b328e84e1179ecf55e",
+     "b022f916e009de3d52089206f3695532",
+     "fee3c42b428a8786487289d6d6ad544d"
+    ],
+    "digest": "658b6f0daea0168b630209d5f925bd41352c3cea2e072f014a22ac955f4e21ab",
+    "publish": [
+     {
+      "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+      "parts": [
+       "TyxKmk_SE_RAdnVbatWIaAHn_iNxR2TDkLa67pr70UiTNz1ObuvrF7fEMnIvhCmy_Zi-hper0hUAMY9cqbrhIKCC8A6iYvGTk0pqo5muaHK7BoEtyt8c9EkMX3qHjtdUPCcyKTE02tAg1kegdw84WQ4sPnn6zizMi_W6z2qnZBA--RbGB5jFXD7tuWgPNS5umxiErtoZO29bsp-kFuoEpaHmJRC_iVHqqbLkxuysCLKz4a6AswSUmO-r6uFO74JmoLTh-t6N5pKgiIoE2IT6zRhp7SoZyk6dxQ5se0a7MU4SjjraLW557sy3EnC10kk5fdG3vP3lu6ZB67biVwoMd1Daa35AFm5YDN8fN58eHOCRx6dC6YzFECNcqKHLg6R3XiDBkh0ILXbte6mkn8sAGzeh0tcquhYMT4ZZTQWWRCW4DWFCEf0aTDELCmEb0x6utwZNOSZIVMlCte_rEP3lQA"
+      ],
+      "set": "fa55fe2ae16c6d338a484d1b247bb6f6"
+     }
+    ],
+    "skipped": 0
+   },
+   "request": {
+    "documents": [
+     {
+      "addedAt": 1789964000000,
+      "format": 4,
+      "kind": "title",
+      "reaction": {
+       "at": [
+        1789964000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "seen"
+      },
+      "status": {
+       "at": [
+        1789964000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "watchlist"
+      },
+      "title": {
+       "id": 550,
+       "type": "movie"
+      }
+     },
+     {
+      "addedAt": 1789960400000,
+      "deleted": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": true
+      },
+      "format": 4,
+      "kind": "title",
+      "reaction": {
+       "at": [
+        1789960400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "love"
+      },
+      "status": {
+       "at": [
+        1789960400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "watchlist"
+      },
+      "title": {
+       "id": 13,
+       "type": "movie"
+      }
+     },
+     {
+      "format": 4,
+      "kind": "title",
+      "reaction": {
+       "at": [
+        1789967600000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "love"
+      },
+      "resume": {
+       "at": [
+        1789967600000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": 1,
+       "viewing": 0
+      },
+      "status": {
+       "at": [
+        1789967600000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "watched"
+      },
+      "title": {
+       "id": 603,
+       "type": "movie"
+      },
+      "watch": {
+       "cleared": null,
+       "plays": {
+        "0": 1789967600000
+       }
+      }
+     },
+     {
+      "format": 4,
+      "kind": "title",
+      "reaction": {
+       "at": [
+        0,
+        1,
+        ""
+       ],
+       "value": "like"
+      },
+      "status": {
+       "at": [
+        0,
+        1,
+        ""
+       ],
+       "value": "watched"
+      },
+      "title": {
+       "id": 27205,
+       "type": "movie"
+      }
+     },
+     {
+      "format": 4,
+      "kind": "title",
+      "resume": {
+       "at": [
+        1789982000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "seconds": 2000,
+       "value": 0.4,
+       "viewing": 0
+      },
+      "status": {
+       "at": [
+        1789982000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "inProgress"
+      },
+      "title": {
+       "id": 680,
+       "type": "movie"
+      }
+     },
+     {
+      "format": 4,
+      "kind": "title",
+      "reaction": {
+       "at": [
+        1789985600000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "dislike"
+      },
+      "status": {
+       "at": [
+        1789978400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": "inProgress"
+      },
+      "title": {
+       "id": 1399,
+       "type": "tv"
+      }
+     },
+     {
+      "episodes": {
+       "1": {
+        "cleared": null,
+        "imported": false,
+        "plays": {
+         "0": 1789974800000
+        },
+        "progress": {
+         "at": [
+          1789974800000,
+          0,
+          "a1b2c3d4e5f60718"
+         ],
+         "value": 1,
+         "viewing": 0
+        }
+       },
+       "2": {
+        "cleared": null,
+        "imported": false,
+        "plays": {},
+        "progress": {
+         "at": [
+          1789978400000,
+          0,
+          "a1b2c3d4e5f60718"
+         ],
+         "value": 0.5,
+         "viewing": 0
+        }
+       }
+      },
+      "format": 4,
+      "kind": "season",
+      "season": 1,
+      "seasonReset": null,
+      "title": {
+       "id": 1399,
+       "type": "tv"
+      }
+     },
+     {
+      "episodes": {
+       "1": {
+        "cleared": null,
+        "imported": true,
+        "plays": {
+         "-9005409272740992": 1789982000000
+        }
+       }
+      },
+      "format": 4,
+      "kind": "season",
+      "season": 1,
+      "seasonReset": null,
+      "title": {
+       "id": 1396,
+       "type": "tv"
+      }
+     }
+    ],
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "head": 4711,
+    "layouts": {
+     "1396": {
+      "last_aired": {
+       "episode": 3,
+       "season": 1
+      },
+      "seasons": [
+       {
+        "episodes": 3,
+        "season": 1
+       }
+      ]
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "localRevoked": [
+     "b022f916e009de3d52089206f3695532"
+    ],
+    "now": 1790000000000,
+    "op": "assistant_projection",
+    "prefs": {
+     "kind": "set",
+     "name": "prefs",
+     "schema": 2,
+     "values": {
+      "den.excludedGenreIDs": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "ints": [
+         27,
+         16
+        ]
+       }
+      },
+      "den.excludedLanguages": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "strings": [
+         "tr"
+        ]
+       }
+      },
+      "den.hideAnime": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "bool": true
+       }
+      },
+      "den.hideWatched": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "bool": true
+       }
+      },
+      "den.minReleaseYear": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "int": 1970
+       }
+      }
+     }
+    },
+    "random": "9c8b51a6e9216e23b1f472ea4d41c1f6bb32c18762ca965ae3cb4b9420ccf3fd",
+    "read": {
+     "kind": "set",
+     "name": "assistant-read",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1787321600000,\"expiresAt\":1789913600000,\"key\":\"jNa-2AkD5az5afISUTcAHkr-ukSxXXWqnLePw2ZmcPo\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "b022f916e009de3d52089206f3695532": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"QgCRcu0X1XPxqEVy4996dVSqozL611eXrBXxf0GkfRA\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"AnT77kYIMEcXvHr9Sq8a1Kw8O65rGj75hxMa7hl6pKc\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"key\":\"8mENSooY02HtHop3pWci3a9ij3fMcvz6TuZS-hcztD0\",\"revokedAt\":null,\"v\":1}"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "name": "assistant_keygen_play: the play record, expiring in 30 days",
+   "ok": {
+    "setting": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "value": {
+     "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+    }
+   },
+   "request": {
+    "client": "Claude",
+    "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+    "now": 1789136000000,
+    "op": "assistant_keygen_play"
+   }
+  },
+  {
+   "name": "assistant_open: an episode played on the TV",
+   "ok": {
+    "accept": {
+     "args": {
+      "episode": 2,
+      "season": 1,
+      "title": {
+       "id": 1399,
+       "type": "tv"
+      }
+     },
+     "at": 1789999990000,
+     "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+     "id": "6713a8b33cad6b3901ffd1777962892c",
+     "op": "play",
+     "setting": "6713a8b33cad6b3901ffd1777962892c",
+     "stamp": [
+      1789999990000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"applied\":1790000000000,\"at\":1789999990000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+     }
+    }
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "awakeSince": 1789996400000,
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "play": {
+     "kind": "set",
+     "name": "assistant-play",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+       }
+      }
+     }
+    },
+    "queue": "tv",
+    "sealed": "Gh7sa-4jKqFHkxO4td3ROh7P2Qf6TJ1wdwQgshT37I-XbilYmK7bqzIcMnBNEIgP4YkbsGfGs3kJ2qaykkFidkgjHZEUe-Y8hb-sN4K5HBzmjj-OGxTXIohb8Mj27JEHxBnT8dHRScLY2CFGx1-svnECNNuiAiW-wE5bcl6B5-J-f3wiVixzsB7jewSbGdCB_WI4X9zvcgNp741u7Tji3s-ZF96nroYV5PdLKgpmKDoWHjXiY2Zu6YPioWaxrXdVbL5zlQSSQ9NjhMljcQrRbIuPSK_QH2mCv6CpU0VRcVvpIE5FRqfqy5sJMZimxO0gkbLFMKr6B7CPyZl-pyztoj4DJ02WgDE5cPdRq22wXrPtOFtMvkFaAeGpwF3kqjPI4I9MOsWVd-kJl62JHRWk3J67pEJZavCbXhl1Wmu6lB_jdLLV0nBjMOa3iN91ODmUFRt2HvqwRHXnO0X0WLgN8DFvlJtBGAvrPODChEr0UXdB2ni6GY_fBAfS87S9xNt6cactUb-O0dNavxfHMmVF_DOTp9XsRSAt4_StDkoAbR3BQV2Wndav87GLUXee-UF7SNrJcvrGjH1USBLXeBaHksJt818VtOrAPJxUFggiCvSLKwPmlfwRnoY_j5EWf-5mMcXZHiKtfdebDP1rL8ZwY3ystu4rSo7mN8R_zM2DvntjHpgK4Npg230S61xGnu-F_xc4OS-lbD3jflLt04Qe-WLtIsYKc3r8OgVRFsqzluO69ay9T3ol16PYppOE1LwaakRlCXIpLm74NQCWRLClyeQuT79kDj1DZj03E2W0yPDpeLTi64K211G4sgPx8BhOn-qfJlIccwJjBltuvN3bOM_RA69SoElbTh__tJZdHk-C-wPKDFvHhlxhL_3RJfaNWp-FBg5DbjStTizpmiop2SlOrMnTzy3xAz7PlgghMoeow-yDaBIQrsmNvy958axMOZ0FYxlwefiYsod5JdAxG5O2c1VzyCft5KmipOP7GCeYOdfYj9a_EDrwUXBvO_kPLm8v8T8lwwI57sYIQjxQWRTaD6HAvlTAQrD8OB6boXo_gXYqrWnlElonSROmCTsQT-TPKF_2TjxHNqi7JHVLxMllE9BkdC-e2AVps1CxOy6sIQfRBo7JwTZQkF5FXBFOMrvpeJqaUdtEp8vmFlYhITsRmdUK7jPNcncRo7ZgmAKV9kJ-78bXRsty3E-bi-XwZiyJDUwg3r9j6NaI6CRGUE3oXigPTDUEsxJTfxah3FIlfUyNn3RkzxpHke86jf5CNTEA-pFZZERZKKl8Q87DnoTD14syaBIbbTVXNDhB6j-72cbn7nZjyufV2-cm9c_Wt5O9t2SOlQOt4ECcXYnTAjjQuoZpAucJQFnlKE6aAKKBhgVr3TlT4C0pfydBZKs-Jl9FXPJdmGimKo82NlRLtW2Nvdp7IshTeoNxfb0qQ8SVFJHr1PRc-QMakQabKk1f5Flne4VbTI1c8GmU4yLOAapeUNoHI9x3sonriDuXynwh85gSwThhGwLvCNa3xCN1EQYKufVgPMvsPE_AnjZ4giW0kajmk5BrgyYnGBxoeVk_Q1wLCmIh9XL4WrkjXTc2IJh8YsecKnSfBJNg_pK0TcRRQH-cd6kuVOAyDpfvioj5WcvKhSZexGzV2d0ppBCBh_sJBbNowT8eMeSPQYxsvk5rGLtfQ4SgeJjnn2draIBznSdBPKKUhnv-yjj9IQJ-bGgM7yEsjodxCqMeCHvIBQEFoGkPue5kr90N6DcaAGO7qSxgl7_tDkeVB6mPhEfOgckYN9AVeG5FJkd5diiDx2xRJm4PnNM54-biDMNuQkG7z44jJOc6IIJjE9jbtOawchqUe6trGz9A8gqMcGMep4kF_OLnqHAC-WCp-3QWAnNtcgPuy5k"
+   }
+  },
+  {
+   "name": "assistant_open: a play moved into the library's queue",
+   "ok": {
+    "reject": "wrong_queue"
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "play": {
+     "kind": "set",
+     "name": "assistant-play",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+       }
+      }
+     }
+    },
+    "sealed": "yVGLmQLDUNk_cPbrvh_tVnqex2_63HUJiK_QDBPXMqth6MZKNvviEMIu2cFXStqVKco8TxHED2Zuzw7zvAIAXjLTsNZ94CuaN3DLA_Ybjq3hrvP7I3TlxJBMZY0Aft8cliFexSPUOIBc1f7WHRtwLHCpup3UvcOUAA-E3_BhcuP5P0q0viuccqGCiBPTf6q4wHrVIpUrcYPAy1kmyGCyv75WSD-ft_rU-KjoLU0HtRXVBrbkphiWdLedyI3RZL3GH5cvbq9ud8EjQFypHLbkPyl3BgILlPc9FXxLkrVMkJzoMU_RacXjJjx0p-djIfUwbrezzYIndHjo0p1GQlJT9CkDYX2g6p-C13JmmB4qy1es0i4zew9JN6uP8TVSWbBWPL9QlJI4-1_QPPb98m63tygXoKZzIWqdlpjr4DB3PHlpm60BYw1e65KnKFXd_8pbwW_DFqSNron7sFgWn5tGkUtq6tO574s7Or1MWTqzXGQTsIaUNf1IlmQNe5HXiFFwWkpfMsStWmHhY0eN6cWjabJX0vqD7yVEBZuMMUB6rfh3FaLlM1xTNuE2WR8Fj3SQl4nxZbB7zKdJN4miJ0bB2LPuemeENA5-wnEsByhdme-3ZmxK_b-31jh33rjP_g19X1mpiJ3DbcE__hXENMgb5AMKZMv5ypr-vOK8xSCZba7X2MMFuMVgoL1Pa0OmiBB3C1lyf1UEDNhzj5cDXinCNlP1hIt3rv7-Q7_N-F13KceH-_7qwJg6aCF6epLr5-RE4OYo7X9-lGcNclacS6ufspJXxkB8Yjd3GhpRpmaeMG_E4IAnp0IcOXQ8DLGkqricS4mm2sUwNguOcvoM-0XEo2EL4YiqYq_1ayK208U4NMySC2jMR3WAi5A9XzngW_jMRux26JTuaDt876CFSbK-2hWYfV3-P3tTP5x7y-DEzCLQmgfCCROK-qwfBzVPF_MP35uyNkM0FURjzcpt3SegwKZRVAD6xbnqvedmavpTAjU0dBtplEMR-Yh-dtk7VtSEdIiy4PWXLw2U6rb587G57GU9rAkRTxlNzxcCcOsUrmFGZ3gQtgnEexdar2EDAWV6gQFFRyCi_gczhM_Puaj3aUketmWlPO8q8RtmeLwzYRw9XPDqS6ADRWlspGjguQiVtCf9AeeMmp-qlPqP_093pY_wjBsSFCeIv_TPvoHZO5eLwSTs14fbk6jUB9EdfHIKe-wuLlwYvkd8vGdnezmfJ2tU-zPnhAhT7Axk9klAf9hGFzPOow1w5KijTmrM_Abfc0Mt_uSwm4-yPVl2trrmc88fYSbAvS0boUoz-sK127AkI5c0e2hYM8sjN4pKb_8WnwR1Xb9zDi0XaZ7hwK9SR3ZJrJfAgDE1t4-hEKjD5dO4b5uN76oYQCRG8pA7JhxyE3IJTVSCX-pyk-dVY1bX0qh9TtRHMGdWPyWQj4dTu_x8uIWBQeKVnMWjHr2qbrykp-ag0AmSm-qpPV2ByYHIb3US548PKdbVBIIFOgYc59parc7hxG1u8hC2Zh64N9Sgk1Kv-OralNQ7ZXz8vDrF6B7n9NdyAMAEEWpReeB1xp-4qPAlUde1uytWt9MwrowDzlALXvC-aJzv3GLgETjfMf81lK9m_Sr5z0ewYJWkx422QdQsRTPyESZ-cKKYb6QVH96WEEq83BcQv0Zd1nnxShC24dYKFWK6RfbNoV3ziqf_tDONdIiogVnIVsD4jmFVO_yCpDmwV8__j3zuJwLYkXh05steLMi4FwMWS4Bf8mj-kCHR73edTK8LUQUQhRuNzsGSsj9QoNkpu3ZtJHoLC_2GjsvGxQyxj49AR5Gs2eCxgytd_BtsjpXBDJDt2ATQVgah9FSFq38T_4za4VsFPWU"
+   }
+  },
+  {
+   "name": "assistant_open: a play made while the TV slept",
+   "ok": {
+    "reject": "stale"
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "awakeSince": 1789999980000,
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "play": {
+     "kind": "set",
+     "name": "assistant-play",
+     "schema": 2,
+     "values": {
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+       }
+      }
+     }
+    },
+    "queue": "tv",
+    "sealed": "CJOJNUqgXcHk9D3KH8qiR-DfCJc_46yVKGDPjUdPMBb2-02aGR4pCdTlydaE8xdSyIRi7Yog8mi2wE-a-3ailG8cN4oNx1ya9A8-6zvYy6uEIc4ONr9wq4adJxcYD3fMmFl44VUKfH0m6Nc69yiBNZolrtmQAwDCpW4tDN-gCaB32GBr76KigcSkTuflfGz9ODGI81FI25lttbUZixfJRJkzeJ7RSodTugDhT23xj-Mwkg6nJJaOb3SoN0Iv3JhB4XgFU695BNo4NwOcIG2KaXQq-3r_7I_Ozxd0p6RKwzQGkdi8cE6u37qNir82Rvb-qescNio7NaM6RmH4Qy-VCklBv0UE9G0F1GHY_4_0EIgZTny9E_4u-tx63YyOarbo_KuZSs5rtnm3zxLiYgE1RnLDS0vR0n5w6WvwtlckrQl-59oWnAeRnZkCGAAw1FikIfYYYVobRzSBf6CfSNb4Xac0MhmqNApnx1iQLjDH-MUnY6HhZM-8LP4bTTggtzwwItS1l_gqOTmzWgkh_Cwhdol0MSnKA8g6rDwHHEZTcVDHnB3OLrl36JutNhrlS33H9HLB3pXjXxy7Rx9s4mdXL55dBdU7l7auq8C6ndu4ZREoRuDiMYI_VcZzETKgXApfq7eCfuqdROo45Ryz2VC5WoK7zIMn0ILvujJyODPzHczHthfcSQua9Ridjdq1Wju5MzQWM91zofXC5ZkfcU1wHqK_FJOci0SUVh6Z3En_aaAqTVWg6KW42NrNpjsV4BHF1hmtBsNcSHF2m8p20dqHtFBTlaOFy-Pe_T3l8Ji6Q4ieBGpjofCtl3l9M9Jks7OHAoq1ETGAB_-fN25hXDzoCDKnXhcA4e33-a4XJQK3SZWSb8zUHR9q7kbjaneHY0dYie795wlnxKzACg28hQNDyWMns0ZvEv0TK0jBbfJWZwtq-0Yy8m0Cf634DVR9nqXo779MuQi-u9zKTEQvTeNgnKPLJj5c7W1fySiz6QWx9wfzyGwR9T5mUBpH9SWz_JO5cq-cqA9YnbvLljPMnmHpQqf1le5RVjxdE74YDIMIW_UOl3yKdqBKea6aTp-BEtpSFIaVkoKbtDmD9eDSI51NQJGUnXO9A6eTo2nYr72WOEo2jeP1FDsazqc21nXupjHs2jjHgTZqr-bN5lcitE8jiQVv5JMZmd1xWZ_d2PhpUwJORGK_SJo-b2T7G25h7o70ToqKhyiWP4tjpPi2vaMflc-d8uWZZqnmQl5LIkHLp7v_QQi3gpgg_J6Rb71k00CLWNWJT9Yd4IldA19Df_2UYH0d1WDN-wp0IaRI_GIgkyNxXWaTVTuwxy9RQaQlCEsm9rGI1bhpw__pnfHX92X9EMBYSCEt0ueFJvklXHV5c1pWJcdOoE6R9gyijLIa6YgoIGss_yUu8oB3FlR8me3IwhwVzac-nCoPqqVCLfvDzd9mDQK9sz4xq0cdqt7AousNdHAwGm9C6o_nR2sze_WfZsDfZHVlqd4bjp8M7lgHXrbcBQyCRz6uxmQD8XW-7lzwfX7Y6tS9cRZ3JbcyDyTmb34oxAjQqZ7LoSkLcpCNH1GaZ34jXYgfyzpH4wDQgyBWuengTb0XTXoc7MNQSkji4TNrzi9IS_yskfrSMFDNR7uMraoYDjNsUvW_rMGe0varf_MEUcwIZYsR3AHgvCTYpxROFEpEuNWHrxKKy6f_u4BwQxg1SDHoNQBfBplbrrAk_loGqmijaks24O9aRbog2uS0rltYz00vP4LhsIwyi2rw2_NboSY1Zj0Hc5ekr7m124-y428sTUrWrL3NtUWL91npAg-Gb5jeqV5BCd89fKOYNIWPTI87qDpyY8rGhaNL23iF5OSY_b6tjgZVFy8qxzA"
+   }
+  },
+  {
+   "name": "assistant_open: a play by a grant with no play record",
+   "ok": {
+    "reject": "op_not_allowed"
+   },
+   "request": {
+    "applied": {
+     "kind": "set",
+     "name": "assistant-applied",
+     "schema": 2,
+     "values": {
+      "982887bc1d545b5d3926e7538c997fb8": {
+       "at": [
+        1789992800000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      },
+      "cccbf13a6a02c308ff66246eb6bef40d": {
+       "at": [
+        1789827200000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+       }
+      }
+     }
+    },
+    "assistant": {
+     "kind": "set",
+     "name": "assistant",
+     "schema": 2,
+     "values": {
+      "dropbox.9c264deea898d78a0a218143b016a672": {
+       "at": [
+        1786544000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+       }
+      }
+     }
+    },
+    "awakeSince": 1789996400000,
+    "device": "a1b2c3d4e5f60718",
+    "grants": {
+     "kind": "set",
+     "name": "assistant-grants",
+     "schema": 2,
+     "values": {
+      "0ad714db3029f1b328e84e1179ecf55e": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "d7047d7faa4c6f77e1919c132bb6bd9f": {
+       "at": [
+        1789136000000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+       }
+      },
+      "fee3c42b428a8786487289d6d6ad544d": {
+       "at": [
+        1789996400000,
+        0,
+        "a1b2c3d4e5f60718"
+       ],
+       "value": {
+        "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+       }
+      }
+     }
+    },
+    "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+    "now": 1790000000000,
+    "op": "assistant_open",
+    "play": {
+     "kind": "set",
+     "name": "assistant-play",
+     "schema": 2,
+     "values": {}
+    },
+    "queue": "tv",
+    "sealed": "3nxUZN4D-iY3SPzWG5IhyQVjAZQeG-DSvsEh8Dc6lZXp0NQwvnpP9tYxBgSVQK9n6_6YQcuFTE02VzjyVFtYltFMCGLc6l_E-YTrV_t04EgnmHqkgYuyE0Od-m_r3PTzv9L7HHZo70gG-7jQUpHYitaAEdixf_FfDi4Xb0dwLaEQGI56u6LCtExTogh0096I8SLwGPIGa5x6EN8KiRufHWi9e2Gs10OjfD-hcPpDVT0wT7lOasRCx4ib3vYKq7MA69XU42007MXeB2Z-UlIgoNnP6z1jajOK9RQG4xURQd5584BPwfXwFavucisUsw3hxClNl22Q1Hoqcl6FAtIdUa-sMYfEy6PA8CmijNyx53UuzooTb2jPAtSzHdSFmW3aPIXzzs2L-XPk9TXsH5niVkN4E7efn2_70kiKeQHqpuv70M1F-qsp4CI1UrqPEkF8xwY9OU0hjj3Q_c5S06u-C5K1Klx4gZsGS4RB5p7L6oAQdoI3rccQgKp8dWJk5z5bgLvXtcJmADu1hIJ09vMBX0go50pZ-OTfnPaQjd-mEbYjF0dWo3S5TA9I0phGLbxHr3CUxojX42eyVvQ3mJqgRbHzpLCv0iNcHaVZ6WidIVcOPXVpgDZy-It5nzbGdtMuuOWwayJ9ggfYfu2YakaKbfH2l1MAdgE7x5N8zGRlTTwCXThup399HVFWnVZ_8UgqRugWm_1vEN6ngF41-EVnfqb7gQOUgtUVk72qsB9c5T414zmZxiDzrGZGnqXWatVh7ij3YobBd-ysV3lZSERnYRB6VfFXDxyrsW6kHkFXaKPZe7h3Q83uj8qjPKvl_X7wwnODDtWJ7193yZLxmzZWDllDTn1YmJAcTSLGMrHo3seglhbn6Cli-UxnsAYhZ8D5BRvAozQvneLMULBnI7VdzWlQiDduVaOpQ45bG2RigCOE1VjQhtfXMRmf49nFqEs6AgLqlo8wpxJMOK4YZMwQtWfM4b0gPmn4OuENv-yjlt3OxJdAMFHn-KRZ8OSzb7lI1qzieekmRV8Ifd75v6rS_meFLHc4ZedAzvD8zXMIMSAwIlNN6SHJCu_yZ_FCn77J5ghHvUulOLKvcEY3KFgFxnD62iUtRSrCGzLjBGS4hm7_v0rKWU2FUqHLGgg0TLQfqe_DYejn8Ew5sxPWbBgVa6lAiJLqxwf4rjQeLRw6G_jvGqGlF7jsNKFSdcNcjOf9APfd1VUk8PHums9PU262pQp2lYFnpi-fRxLIVn24Kw5KYDguku67lNdcsXXJ8elXXXFLJXT5BeCKOf8Ju3RQUmVtE2Br2UrxA0hZ3uFuEpEgICTGabHYV7b5g_qBQCfaLaYdBvMoB_wQkdJ7lb383MhgrtRf_IvrEU4zA7UcFsKyhI-Ioco_u8_4_F1pWDVWWqEb9YcrZnXFWq1cqgHb9O75Leb3guQEuNMf-Ig8dNfca4lkd7A3OU6fpGQWqH_6RGuvfcNgEqr_pyxsWe4kQHbu12uRqJ_fdwj0l_B-835A61C0fmxR-ah8xegFKErcTuBrn1pWVavk21cOmavyf8qIj1udAOkhjyFRI7xXfxEknqPM7RGb5s6XwvuwRrdXATpntE6_JsFFQwruQJgowcqyXyVch9hjuw1yNiT4BiI7Nu0hXvlP8JLY5V2HRSXKNgPLqcCqMcEFtEESQrfM211xK7LQlJYJhP2TTA7nGd2yKDkab7qFb8vlylo9ARX1zabhn8NobijHi2vF15NPTY0jJHuTHIjxZiiTW4zHAuvE6qYho31e_zCRmGu2pNkSzT7f7-Kb-TB51QRvXzFTNjETviCYA4bSN4i_sJQrL88IjzM4fB0S_auUnWuSNLc3ZV0pIpxSxj9djd1IWBuxAPs"
+   }
+  },
+  {"name":"source_outcome: every source answered with releases — live, nothing to caveat","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":12,"answer":{"kind":"live"}}]},"ok":{"result":"live","scope":null,"list":"new","caveat":null,"may_mark_unavailable":false,"actions":[]}},
+  {"name":"source_outcome: every source answered with nothing — the only result that may fade the title","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0,"answer":{"kind":"empty"}}]},"ok":{"result":"confirmed_empty","scope":null,"list":"none","caveat":null,"may_mark_unavailable":true,"actions":[]}},
+  {"name":"source_outcome: an older addon's bare empty list beside an empty answer is still a confirmed empty","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0},{"reply":"answered","streams":0,"answer":{"kind":"empty"}}]},"ok":{"result":"confirmed_empty","scope":null,"list":"none","caveat":null,"may_mark_unavailable":true,"actions":[]}},
+  {"name":"source_outcome: one addon errored and the others were empty — failed, never empty","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"errored"},{"reply":"answered","streams":0,"answer":{"kind":"empty"}}]},"ok":{"result":"failed_retryable","scope":null,"list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: every addon errored — failed and retryable","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"errored"}]},"ok":{"result":"failed_retryable","scope":null,"list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: releases while two sources didn't answer — partial, with the count","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":7,"answer":{"kind":"partial","missing":2}}]},"ok":{"result":"partial","scope":"source","list":"new","caveat":{"stale_since":null,"missing":2,"late":0,"failed_addons":0},"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: releases from one addon while another errored — partial, not live","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":5,"answer":{"kind":"live"}},{"reply":"errored"}]},"ok":{"result":"partial","scope":null,"list":"new","caveat":{"stale_since":null,"missing":0,"late":0,"failed_addons":1},"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: an early answer's late source makes the list partial without naming an impaired dependency","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":4,"answer":{"kind":"partial","late":1}}]},"ok":{"result":"partial","scope":null,"list":"new","caveat":{"stale_since":null,"missing":0,"late":1,"failed_addons":0},"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: a list held through an outage — stale_held, with when it was built","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":9,"answer":{"kind":"stale","outage_built_at":1762480000000},"degraded":"stale_list"}]},"ok":{"result":"stale_held","scope":"source","list":"new","caveat":{"stale_since":1762480000000,"missing":0,"late":0,"failed_addons":0},"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: a stale list rebuilding behind a healthy reply is live","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":9,"answer":{"kind":"stale"}}]},"ok":{"result":"live","scope":null,"list":"new","caveat":null,"may_mark_unavailable":false,"actions":[]}},
+  {"name":"source_outcome: Scout's indexers are down and it found nothing — degraded source discovery","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0,"answer":{"kind":"unknown","missing":3},"degraded":"indexers"}]},"ok":{"result":"degraded","scope":"source","list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: a preparation check failed and nothing came back — source-scoped degradation","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0,"answer":{"kind":"unknown"},"degraded":"cache-check"}]},"ok":{"result":"degraded","scope":"source","list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: a preparation outage beside releases keeps the list live and source-scoped","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":6,"answer":{"kind":"live"},"degraded":"cache-check"}]},"ok":{"result":"live","scope":"source","list":"new","caveat":null,"may_mark_unavailable":false,"actions":[]}},
+  {"name":"source_outcome: the addon timed out — degraded source discovery, not empty","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"timed_out"}]},"ok":{"result":"degraded","scope":"source","list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: an empty answer with a source that didn't answer is never a confirmed empty","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0,"answer":{"kind":"empty","missing":1}}]},"ok":{"result":"degraded","scope":"source","list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: an empty early answer with a late source is not a confirmed empty","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0,"answer":{"kind":"empty","late":1}}]},"ok":{"result":"failed_retryable","scope":null,"list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: an empty stale list speaks for when it was built, not now","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0,"answer":{"kind":"stale"}}]},"ok":{"result":"failed_retryable","scope":null,"list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: a failed refresh keeps the list on screen","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"errored"}],"prior":{"count":14,"caveat":null}},"ok":{"result":"failed_retryable","scope":null,"list":"retained","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: a degraded refresh keeps the list on screen with its own caveat","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0,"answer":{"kind":"unknown","missing":2},"degraded":"indexers"}],"prior":{"count":6,"caveat":{"stale_since":null,"missing":1,"late":0,"failed_addons":0}}},"ok":{"result":"degraded","scope":"source","list":"retained","caveat":{"stale_since":null,"missing":1,"late":0,"failed_addons":0},"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: a successful refresh replaces the list on screen","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":11,"answer":{"kind":"live"}}],"prior":{"count":14,"caveat":{"stale_since":null,"missing":2,"late":0,"failed_addons":0}}},"ok":{"result":"live","scope":null,"list":"new","caveat":null,"may_mark_unavailable":false,"actions":[]}},
+  {"name":"source_outcome: a confirmed empty refresh clears the list on screen","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"answered","streams":0,"answer":{"kind":"empty"}}],"prior":{"count":3}},"ok":{"result":"confirmed_empty","scope":null,"list":"none","caveat":null,"may_mark_unavailable":true,"actions":[]}},
+  {"name":"source_outcome: a prior list with no releases is no list to keep","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"errored"}],"prior":{"count":0}},"ok":{"result":"failed_retryable","scope":null,"list":"none","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: no IMDb id — a data gap, not retryable, never fades","request":{"op":"source_outcome","imdb":"missing"},"ok":{"result":"no_imdb","scope":null,"list":"none","caveat":null,"may_mark_unavailable":false,"actions":[]}},
+  {"name":"source_outcome: the IMDb lookup failed — retryable, and the list on screen stays","request":{"op":"source_outcome","imdb":"lookup_failed","prior":{"count":2,"caveat":null}},"ok":{"result":"failed_retryable","scope":"service","list":"retained","caveat":null,"may_mark_unavailable":false,"actions":["retry"]}},
+  {"name":"source_outcome: a resolved lookup with no replies is refused","request":{"op":"source_outcome","imdb":"resolved","replies":[]},"error":"invalid_request"},
+  {"name":"source_outcome: an unknown reply is refused","request":{"op":"source_outcome","imdb":"resolved","replies":[{"reply":"maybe"}]},"error":"invalid_request"},
+  {"name":"source_wait: under the slow threshold it is loading, and says when that changes","request":{"op":"source_wait","elapsed_ms":4999,"attempt":0,"jitter":0.5},"ok":{"phase":"loading","next_ms":1,"retry_in_ms":null}},
+  {"name":"source_wait: at 5 s it is taking longer, until the deadline","request":{"op":"source_wait","elapsed_ms":5000,"attempt":0,"jitter":0.5},"ok":{"phase":"slow","next_ms":15000,"retry_in_ms":null}},
+  {"name":"source_wait: at 20 s the client stops waiting, and nothing retries by itself","request":{"op":"source_wait","elapsed_ms":20000,"attempt":0,"jitter":0.5},"ok":{"phase":"deadline","next_ms":null,"retry_in_ms":null}},
+  {"name":"source_wait: connectivity coming back runs the one automatic retry, jittered","request":{"op":"source_wait","elapsed_ms":21000,"attempt":0,"online_restored":true,"jitter":0.25},"ok":{"phase":"deadline","next_ms":null,"retry_in_ms":1000}},
+  {"name":"source_wait: connectivity coming back again after that retry runs nothing","request":{"op":"source_wait","elapsed_ms":3000,"attempt":1,"online_restored":true,"jitter":0.25},"ok":{"phase":"loading","next_ms":2000,"retry_in_ms":null}},
+  {"name":"source_wait: a Retry-After sets the earliest retry, spread by the jitter","request":{"op":"source_wait","elapsed_ms":800,"attempt":0,"retry_after_ms":3000,"jitter":0.5},"ok":{"phase":"loading","next_ms":4200,"retry_in_ms":4000}},
+  {"name":"source_wait: a Retry-After of zero still waits the base delay","request":{"op":"source_wait","elapsed_ms":800,"attempt":0,"retry_after_ms":0,"jitter":0},"ok":{"phase":"loading","next_ms":4200,"retry_in_ms":500}},
+  {"name":"source_wait: a Retry-After after the automatic retry runs nothing","request":{"op":"source_wait","elapsed_ms":800,"attempt":1,"retry_after_ms":3000,"jitter":0.5},"ok":{"phase":"loading","next_ms":4200,"retry_in_ms":null}},
+  {"name":"source_wait: a jitter sample outside [0, 1) is refused","request":{"op":"source_wait","elapsed_ms":0,"attempt":0,"jitter":1},"error":"invalid_request"},
+  {"name":"audio_pick: the language already being heard comes before the wanted ones","request":{"op":"audio_pick","tracks":[{"language":"ita","default":true,"channels":6},{"language":"eng","channels":6}],"kept":"en","wanted":["it"]},"ok":{"index":1,"reason":"kept"}},
+  {"name":"audio_pick: the first wanted language a track is in wins","request":{"op":"audio_pick","tracks":[{"language":"rus","default":true},{"language":"eng"},{"language":"fin"}],"wanted":["sv","fi","en"]},"ok":{"index":2,"reason":"wanted"}},
+  {"name":"audio_pick: every spelling of a language compares equal","request":{"op":"audio_pick","tracks":[{"language":"en-US"},{"language":"ces"},{"language":"ger"}],"wanted":["deu"]},"ok":{"index":2,"reason":"wanted"}},
+  {"name":"audio_pick: ISO 639-2 and 639-1 Czech match","request":{"op":"audio_pick","tracks":[{"language":"en"},{"language":"cze"}],"wanted":["cs"]},"ok":{"index":1,"reason":"wanted"}},
+  {"name":"audio_pick: Bokmal, Nynorsk and Norwegian are one language","request":{"op":"audio_pick","tracks":[{"language":"eng","default":true},{"language":"nno"}],"wanted":["no"]},"ok":{"index":1,"reason":"wanted"}},
+  {"name":"audio_pick: a commentary is never picked for its language","request":{"op":"audio_pick","tracks":[{"language":"eng","commentary":true,"channels":6},{"language":"fre","default":true,"channels":6},{"language":"eng","channels":2}],"wanted":["en"]},"ok":{"index":2,"reason":"wanted"}},
+  {"name":"audio_pick: the surround main mix over its default stereo downmix","request":{"op":"audio_pick","tracks":[{"language":"eng","default":true,"channels":2},{"language":"eng","channels":6},{"language":"eng","commentary":true,"channels":8}],"wanted":["en"]},"ok":{"index":1,"reason":"wanted"}},
+  {"name":"audio_pick: Atmos over more channels","request":{"op":"audio_pick","tracks":[{"language":"eng","channels":8},{"language":"eng","channels":6,"atmos":true}],"wanted":["en"]},"ok":{"index":1,"reason":"wanted"}},
+  {"name":"audio_pick: between equal mixes the default-flagged one","request":{"op":"audio_pick","tracks":[{"language":"eng","channels":6},{"language":"eng","channels":6,"default":true}],"wanted":["en"]},"ok":{"index":1,"reason":"wanted"}},
+  {"name":"audio_pick: between equal mixes with no default the first","request":{"op":"audio_pick","tracks":[{"language":"fre"},{"language":"eng","channels":6},{"language":"eng","channels":6}],"wanted":["en"]},"ok":{"index":1,"reason":"wanted"}},
+  {"name":"audio_pick: with no track in a wanted language an unlabelled track beats one labelled with another language","request":{"op":"audio_pick","tracks":[{"language":"ita","default":true,"channels":6},{"language":"und","channels":6}],"wanted":["en"]},"ok":{"index":1,"reason":"unlabelled"}},
+  {"name":"audio_pick: an absent or empty tag is unlabelled too, and among unlabelled tracks the default-flagged one","request":{"op":"audio_pick","tracks":[{"language":"ita","default":true},{"language":""},{"default":true}],"kept":"en","wanted":["fi"]},"ok":{"index":2,"reason":"unlabelled"}},
+  {"name":"audio_pick: an unlabelled commentary never beats a labelled main track","request":{"op":"audio_pick","tracks":[{"language":"ita","default":true},{"commentary":true}],"wanted":["en"]},"ok":{"index":0,"reason":"default"}},
+  {"name":"audio_pick: with nothing unlabelled the default-flagged track of another language","request":{"op":"audio_pick","tracks":[{"language":"rus"},{"language":"fre","default":true}],"wanted":["en"]},"ok":{"index":1,"reason":"default"}},
+  {"name":"audio_pick: with nothing unlabelled or flagged default the first track","request":{"op":"audio_pick","tracks":[{"language":"rus"},{"language":"fre"}],"wanted":["en"]},"ok":{"index":0,"reason":"first"}},
+  {"name":"audio_pick: a language that has only a commentary is not a match","request":{"op":"audio_pick","tracks":[{"language":"eng","commentary":true},{"language":"ita","default":true}],"wanted":["en"]},"ok":{"index":1,"reason":"default"}},
+  {"name":"audio_pick: with no language wanted none is unwanted, so the default-flagged track","request":{"op":"audio_pick","tracks":[{"language":"und"},{"language":"ita","default":true}]},"ok":{"index":1,"reason":"default"}},
+  {"name":"audio_pick: with no language wanted and nothing flagged default the first track","request":{"op":"audio_pick","tracks":[{"language":"ita"},{}],"kept":null,"wanted":[]},"ok":{"index":0,"reason":"first"}},
+  {"name":"audio_pick: an unlabelled kept or wanted language asks for nothing","request":{"op":"audio_pick","tracks":[{"language":"und","default":true},{"language":"eng"}],"kept":"und","wanted":["","en"]},"ok":{"index":1,"reason":"wanted"}},
+  {"name":"audio_pick: only commentaries: the first track","request":{"op":"audio_pick","tracks":[{"commentary":true,"default":true},{"language":"eng","commentary":true}],"wanted":["en"]},"ok":{"index":0,"reason":"first"}},
+  {"name":"audio_pick: no tracks pick nothing","request":{"op":"audio_pick","tracks":[],"wanted":["en"]},"ok":null},
+  {"name":"audio_pick: a request without its tracks is refused","request":{"op":"audio_pick","wanted":["en"]},"error":"invalid_request"},
+  {"name":"subtitle_pick: the file's own track wins an equal-quality tie with a download","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["sv"],"audio":"he","original":"he","embedded":[{"language":"eng"}],"external":[{"language":"en","hash_match":true}]},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: automatic shows the viewer's language","request":{"op":"subtitle_pick","viewer":["sv-SE"],"audio":"he","original":"he","embedded":[{"language":"en"},{"language":"swe"}]},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: automatic falls back to English without a track in the viewer's language","request":{"op":"subtitle_pick","viewer":["sv-SE"],"audio":"he","original":"he","embedded":[{"language":"en"}]},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: automatic with neither the viewer's language nor English waits","request":{"op":"subtitle_pick","viewer":["sv"],"audio":"he","original":"he","embedded":[{"language":"fr"}]},"ok":{"outcome":"pending"}},
+  {"name":"subtitle_pick: the first viewer language decides, and none is English","request":{"op":"subtitle_pick","viewer":[],"audio":"he","original":"he","embedded":[{"language":"sv"},{"language":"en"}]},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: an empty viewer language is skipped","request":{"op":"subtitle_pick","viewer":["","sv"],"audio":"he","original":"he","embedded":[{"language":"en"},{"language":"sv"}]},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: over original audio the full track, never a partial download","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"he","original":"he","embedded":[{"language":"en"}],"external":[{"language":"en","partial":true}]},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: over a dub the partial download beats a full own track","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"en","original":"he","embedded":[{"language":"en"}],"external":[{"language":"en","partial":true}]},"ok":{"outcome":"pick","source":"external","index":0}},
+  {"name":"subtitle_pick: audio in the viewer's own language on a title made in it gets nothing","request":{"op":"subtitle_pick","viewer":["en-US"],"audio":"en","original":"en","embedded":[{"language":"en","forced":true}]},"ok":{"outcome":"pending"}},
+  {"name":"subtitle_pick: a dub in the viewer's language gets its forced track","request":{"op":"subtitle_pick","viewer":["en-US"],"audio":"en","original":"he","embedded":[{"language":"en","forced":true}]},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: a dub in the viewer's language with only a full track gets nothing","request":{"op":"subtitle_pick","viewer":["sv"],"audio":"sv","original":"he","embedded":[{"language":"sv"},{"language":"en"}]},"ok":{"outcome":"pending"}},
+  {"name":"subtitle_pick: untagged audio is heard as the title's original language","request":{"op":"subtitle_pick","viewer":["sv"],"original":"he","embedded":[{"language":"eng"},{"language":"swe"}],"settled":true},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: an empty audio tag is untagged","request":{"op":"subtitle_pick","viewer":["sv"],"audio":"","original":"he","embedded":[{"language":"eng"},{"language":"swe"}],"settled":true},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: und audio is untagged","request":{"op":"subtitle_pick","viewer":["sv"],"audio":"und","original":"he","embedded":[{"language":"eng"},{"language":"swe"}],"settled":true},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: untagged audio of the title's own language, the viewer's, gets nothing","request":{"op":"subtitle_pick","viewer":["sv"],"original":"sv","embedded":[{"language":"sv"},{"language":"en"}],"settled":true},"ok":{"outcome":"pending"}},
+  {"name":"subtitle_pick: untagged audio and no original language gives automatic nothing to judge by","request":{"op":"subtitle_pick","viewer":["sv"],"audio":"und","embedded":[{"language":"en"}]},"ok":{"outcome":"pending"}},
+  {"name":"subtitle_pick: audio in the viewer's own language needs no subtitles","request":{"op":"subtitle_pick","viewer":["sv"],"audio":"swe","original":"he","embedded":[{"language":"eng"},{"language":"swe"}],"settled":true},"ok":{"outcome":"pending"}},
+  {"name":"subtitle_pick: untagged audio is no dub, so the full track over the forced one","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"original":"he","embedded":[{"language":"en","forced":true},{"language":"en"}],"settled":true},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: English audio on a Hebrew title is a dub, so the forced track","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"eng","original":"he","embedded":[{"language":"en","forced":true},{"language":"en"}],"settled":true},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: full over hearing-impaired over commentary","request":{"op":"subtitle_pick","language":"en","explicit":true,"audio":"he","original":"he","embedded":[{"language":"en","commentary":true},{"language":"en","hearing_impaired":true},{"language":"en"}]},"ok":{"outcome":"pick","source":"embedded","index":2}},
+  {"name":"subtitle_pick: a hearing-impaired track over a commentary","request":{"op":"subtitle_pick","language":"en","explicit":true,"audio":"he","original":"he","embedded":[{"language":"en","commentary":true},{"language":"en","hearing_impaired":true}]},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: text over a bitmap track, even one flagged default","request":{"op":"subtitle_pick","language":"en","explicit":true,"audio":"he","original":"he","embedded":[{"language":"en","bitmap":true,"default":true},{"language":"en"}]},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: between equal tracks the default-flagged one, else the first","request":{"op":"subtitle_pick","language":"en","explicit":true,"audio":"he","original":"he","embedded":[{"language":"en"},{"language":"en","default":true},{"language":"en"}]},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: a full download over an own hearing-impaired track","request":{"op":"subtitle_pick","language":"en","explicit":true,"audio":"he","original":"he","embedded":[{"language":"en","hearing_impaired":true}],"external":[{"language":"en"}]},"ok":{"outcome":"pick","source":"external","index":0}},
+  {"name":"subtitle_pick: among downloads a hash match, else the first","request":{"op":"subtitle_pick","language":"en","explicit":true,"audio":"he","original":"he","external":[{"language":"en"},{"language":"en","hash_match":true},{"language":"en","hash_match":true}]},"ok":{"outcome":"pick","source":"external","index":1}},
+  {"name":"subtitle_pick: an explicit language with no match waits for the add-on lookup","request":{"op":"subtitle_pick","language":"fi","explicit":true,"viewer":["en"],"audio":"en","original":"en","embedded":[{"language":"en"}],"settled":false},"ok":{"outcome":"pending"}},
+  {"name":"subtitle_pick: an explicit language is picked from the lookup once it lands","request":{"op":"subtitle_pick","language":"fi","explicit":true,"viewer":["en"],"audio":"en","original":"en","embedded":[{"language":"en"}],"external":[{"language":"fi"}],"settled":true},"ok":{"outcome":"pick","source":"external","index":0}},
+  {"name":"subtitle_pick: a match before the lookup is marked settled is still picked","request":{"op":"subtitle_pick","language":"fi","explicit":true,"viewer":["en"],"audio":"en","original":"en","external":[{"language":"fi"}]},"ok":{"outcome":"pick","source":"external","index":0}},
+  {"name":"subtitle_pick: an explicit language settles once the lookup is final and nothing matches","request":{"op":"subtitle_pick","language":"fi","explicit":true,"viewer":["en"],"audio":"en","original":"en","embedded":[{"language":"en"}],"external":[{"language":"sv"}],"settled":true},"ok":{"outcome":"settled"}},
+  {"name":"subtitle_pick: an explicit Off settles before any track arrives","request":{"op":"subtitle_pick","language":null,"explicit":true,"viewer":["en"],"audio":"he","original":"he","embedded":[{"language":"en"}]},"ok":{"outcome":"settled"}},
+  {"name":"subtitle_pick: automatic never settles","request":{"op":"subtitle_pick","viewer":["sv"],"audio":"he","original":"he","settled":true},"ok":{"outcome":"pending"}},
+  {"name":"subtitle_pick: a download without its language is refused","request":{"op":"subtitle_pick","language":"en","explicit":true,"external":[{"partial":true}]},"error":"invalid_request"},
+  {"name":"subtitle_pick: tracks that are not a list are refused","request":{"op":"subtitle_pick","embedded":{"language":"en"}},"error":"invalid_request"},
+  {"name":"subtitle_pick: an und own track is English and beats an English download","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"en","original":"en","embedded":[{"language":"und"}],"external":[{"language":"en","hash_match":true}],"settled":true,"filename":"Brothers.S01E08.On.the.Road.Again.Again.2160p.Apple.TV+.WEB-DL.DDP.5.1.Atmos.DV.H.265-BlackTV.mkv"},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: an own track with no language tag is English without a file name","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"en","original":"en","embedded":[{}],"external":[{"language":"en"}],"settled":true},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: automatic falls back to an untagged own track as English","request":{"op":"subtitle_pick","viewer":["sv"],"audio":"he","original":"he","embedded":[{"language":""}]},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: a file name naming another language keeps an untagged track from being English","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"de","original":"de","embedded":[{"language":"und"}],"external":[{"language":"en"}],"settled":true,"filename":"Dark.S01E01.GERMAN.1080p.WEB.x264.mkv"},"ok":{"outcome":"pick","source":"external","index":0}},
+  {"name":"subtitle_pick: an untagged track is the one language the file name names","request":{"op":"subtitle_pick","language":"de","explicit":true,"viewer":["de"],"audio":"en","original":"en","embedded":[{"language":"und"}],"external":[{"language":"de"}],"settled":true,"filename":"Dark.S01E01.GERMAN.1080p.WEB.x264.mkv"},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: a file name naming several other languages leaves an untagged track unknown","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"en","original":"en","embedded":[{"language":"und"}],"external":[{"language":"en"}],"settled":true,"filename":"Movie.2020.NORDiC.1080p.WEB-DL.mkv"},"ok":{"outcome":"pick","source":"external","index":0}},
+  {"name":"subtitle_pick: a file name naming English among others keeps an untagged track English","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"it","original":"it","embedded":[{"language":"und"}],"external":[{"language":"en"}],"settled":true,"filename":"Movie.2020.iTA.ENG.1080p.mkv"},"ok":{"outcome":"pick","source":"embedded","index":0}},
+  {"name":"subtitle_pick: an English own track beats an exact-match English download","request":{"op":"subtitle_pick","language":"en","explicit":true,"viewer":["en"],"audio":"en","original":"en","embedded":[{"language":"eng","forced":true},{"language":"eng"},{"language":"chi","default":true}],"external":[{"language":"en","hash_match":true}],"settled":true,"filename":"Brothers.S01E08.2160p.HDR.Master5.mkv"},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: a tagged English track ranks above an untagged one, even a default","request":{"op":"subtitle_pick","language":"en","explicit":true,"audio":"he","original":"he","embedded":[{"language":"und","default":true},{"language":"eng"}]},"ok":{"outcome":"pick","source":"embedded","index":1}},
+  {"name":"subtitle_pick: a file name that is not text is refused","request":{"op":"subtitle_pick","language":"en","explicit":true,"filename":5},"error":"invalid_request"},
+  {"name":"title_state: a watched film reads its status, finished resume and reaction","request":{"op":"title_state","now":10000,"title":{"format":4,"kind":"title","title":{"type":"movie","id":550},"status":{"value":"watched","at":[5000,0,"a1b2c3d4e5f60718"]},"resume":{"value":1,"at":[5000,0,"a1b2c3d4e5f60718"],"viewing":0},"reaction":{"value":"love","at":[6000,0,"a1b2c3d4e5f60718"]},"watch":{"plays":{"0":5000},"cleared":null},"addedAt":1000}},"ok":{"addedAt":1000,"deleted":null,"dismissed":null,"episodesReset":null,"reaction":{"at":[6000,0,"a1b2c3d4e5f60718"],"value":"love"},"resume":{"at":[5000,0,"a1b2c3d4e5f60718"],"value":1,"viewing":0},"status":{"at":[5000,0,"a1b2c3d4e5f60718"],"value":"watched"},"watchedAt":null}},
+  {"name":"title_state: a film in progress keeps its resume point; a dismissal and a deletion read with their times","request":{"op":"title_state","now":10000,"title":{"format":4,"kind":"title","title":{"type":"movie","id":680},"status":{"value":"inProgress","at":[4000,0,"a1b2c3d4e5f60718"]},"resume":{"value":0.4,"at":[4000,0,"a1b2c3d4e5f60718"],"viewing":0,"seconds":2000},"dismissed":{"value":true,"at":[4500,0,"a1b2c3d4e5f60718"]},"deleted":{"value":true,"at":[4600,0,"a1b2c3d4e5f60718"]},"addedAt":3000}},"ok":{"addedAt":3000,"deleted":{"at":[4600,0,"a1b2c3d4e5f60718"],"value":true},"dismissed":{"at":[4500,0,"a1b2c3d4e5f60718"],"value":true},"episodesReset":null,"reaction":null,"resume":{"at":[4000,0,"a1b2c3d4e5f60718"],"seconds":2000,"value":0.4,"viewing":0},"status":{"at":[4000,0,"a1b2c3d4e5f60718"],"value":"inProgress"},"watchedAt":null}},
+  {"name":"title_state: a series reset reads as its stamp","request":{"op":"title_state","now":10000,"title":{"format":4,"kind":"title","title":{"type":"tv","id":1399},"status":{"value":"watched","at":[2000,0,"a1b2c3d4e5f60718"]},"episodesReset":[3000,0,"a1b2c3d4e5f60718"],"addedAt":1000}},"ok":{"addedAt":1000,"deleted":null,"dismissed":null,"episodesReset":[3000,0,"a1b2c3d4e5f60718"],"reaction":null,"resume":null,"status":{"at":[2000,0,"a1b2c3d4e5f60718"],"value":"watched"},"watchedAt":null}},
+  {"name":"title_state: a stamp more than a day ahead is read as timeless","request":{"op":"title_state","now":10000,"title":{"format":4,"kind":"title","title":{"type":"movie","id":551},"status":{"value":"watchlist","at":[172810000,0,"a1b2c3d4e5f60718"]},"addedAt":1000}},"ok":{"addedAt":1000,"deleted":null,"dismissed":null,"episodesReset":null,"reaction":null,"resume":null,"status":{"at":[0,0,""],"value":"watchlist"},"watchedAt":null}},
+  {"name":"title_state: a document that is no title is refused","request":{"op":"title_state","now":10000,"title":{"format":4,"kind":"title"}},"error":"identity"},
+  {"name":"lease: the holder within a minute sends under its epoch","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"a1b2c3d4e5f60718","epoch":3,"elapsed":30000}},"ok":{"action":"send","epoch":3}},
+  {"name":"lease: the holder past a minute renews","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"a1b2c3d4e5f60718","epoch":3,"elapsed":70000}},"ok":{"action":"renew","epoch":3}},
+  {"name":"lease: the holder at two minutes has lost it","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"a1b2c3d4e5f60718","epoch":3,"elapsed":120000}},"ok":{"action":"stop","reason":"expired"}},
+  {"name":"lease: the holder whose clock went backwards has lost it","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"a1b2c3d4e5f60718","epoch":3,"elapsed":1000,"clock_backwards":true}},"ok":{"action":"stop","reason":"expired"}},
+  {"name":"lease: another holder is watched before it is taken","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"b1b2c3d4e5f60718","epoch":3,"observed":599999}},"ok":{"action":"wait","reason":"observation"}},
+  {"name":"lease: another holder silent for ten minutes is taken past the greatest epoch seen","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"b1b2c3d4e5f60718","epoch":3,"observed":600000,"greatest_epoch":7}},"ok":{"action":"take","epoch":8}},
+  {"name":"lease: no holder in an old generation is taken at once","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"","epoch":3}},"ok":{"action":"take","epoch":4}},
+  {"name":"lease: no holder in a fresh generation is watched first","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"","epoch":0,"fresh_generation":true}},"ok":{"action":"wait","reason":"observation"}},
+  {"name":"lease: a generation change stops the holder","request":{"op":"lease","input":{"device":"a1b2c3d4e5f60718","holder":"a1b2c3d4e5f60718","epoch":3,"elapsed":1000,"generation_changed":true}},"ok":{"action":"stop","reason":"generation_changed"}},
+  {"name":"lease: the local placeholder device never holds it","request":{"op":"lease","input":{"device":"local","holder":"","epoch":0}},"error":"invalid_device"}
+ ]
+}

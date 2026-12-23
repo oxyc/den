@@ -1,0 +1,62 @@
+{
+ "streams": [
+  {
+   "name": "Den Scout",
+   "title": "Series.S01E01.ITA.1080p.WEB-DL.DDP2.0.H.264-GROUP.mkv",
+   "url": "https://example.invalid/stream",
+   "attributes": {
+    "resolution": "1080p",
+    "source": "webdl",
+    "codec": "h264",
+    "hdr": false,
+    "dolbyVision": false,
+    "hdrFormat": null,
+    "audio": "EAC3",
+    "audioCodec": "eac3",
+    "audioChannels": "2.0",
+    "atmos": false,
+    "hardcodedSubs": false,
+    "threeD": false,
+    "sizeBytes": 2909840343,
+    "cached": true,
+    "audioLanguages": [
+     "it"
+    ],
+    "probed": true,
+    "label": "1080p \u2022 WEB-DL \u2022 2.7 GB"
+   },
+   "behaviorHints": {
+    "bingeGroup": "den-scout-tt1846197",
+    "notWebReady": false
+   }
+  },
+  {
+   "name": "Den Scout",
+   "title": "Series S01E01.mkv",
+   "url": "https://example.invalid/stream",
+   "attributes": {
+    "resolution": null,
+    "source": null,
+    "codec": "h264",
+    "hdr": false,
+    "dolbyVision": false,
+    "hdrFormat": null,
+    "audio": null,
+    "audioCodec": null,
+    "audioChannels": "2.0",
+    "atmos": false,
+    "hardcodedSubs": false,
+    "threeD": false,
+    "sizeBytes": 517744886,
+    "cached": true,
+    "untaggedAudioTracks": 1,
+    "probed": true,
+    "label": "494 MB"
+   },
+   "behaviorHints": {
+    "bingeGroup": "den-scout-tt1846197",
+    "notWebReady": false
+   }
+  }
+ ]
+}

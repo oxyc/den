@@ -1,0 +1,9 @@
+{
+  "Items": [
+    { "Id": "item1", "Name": "Fight Club", "ProductionYear": 1999, "Type": "Movie",
+      "MediaSources": [ { "Container": "mkv", "MediaStreams": [ { "Type": "Video", "Codec": "hevc" }, { "Type": "Audio", "Codec": "dts" } ] } ] },
+    { "Id": "item2", "Name": "The Matrix", "ProductionYear": 1999, "Type": "Movie",
+      "MediaSources": [ { "Container": "mp4", "MediaStreams": [ { "Type": "Video", "Codec": "h264" } ] } ] }
+  ],
+  "TotalRecordCount": 2
+}

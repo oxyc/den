@@ -1,0 +1,17 @@
+	@reel_media {
+		method GET HEAD OPTIONS
+		path_regexp reel_media ^/reel/m/s/[A-Za-z0-9_-]{40,1000}[A-Za-z0-9_-]{0,1000}[A-Za-z0-9_-]{0,48}$
+	}
+	handle @reel_media {
+		uri strip_prefix /reel
+		reverse_proxy 127.0.0.1:8092
+	}
+
+	@reel_segment {
+		method GET HEAD OPTIONS
+		path /reel/m/s/seg
+	}
+	handle @reel_segment {
+		uri strip_prefix /reel
+		reverse_proxy 127.0.0.1:8092
+	}

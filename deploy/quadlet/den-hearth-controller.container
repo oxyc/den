@@ -1,0 +1,32 @@
+# den-hearth-controller — optional Apple TV Companion wake sidecar for den-hearth.
+# It has no TCP listener. Discovery and Companion traffic require the host network; its only local API is the
+# mode-0600 Unix socket in /run/den-controller, shared with den-hearth. Pairing credentials stay in /state and are
+# never mounted into Hearth.
+[Unit]
+Description=den-hearth Apple TV wake controller
+After=network-online.target
+Wants=network-online.target
+# den-hearth-controller-setup writes this only after a successful enrollment, so a fresh box does not crash-loop.
+ConditionPathExists=/var/lib/den/apple-tv-controller/enabled
+
+[Container]
+Image=ghcr.io/oxyc/den-hearth-controller:latest
+ContainerName=den-hearth-controller
+LogDriver=journald
+Network=host
+User=65532:65532
+EnvironmentFile=/etc/den/env/den-hearth-controller.env
+Volume=/var/lib/den/apple-tv-controller:/state
+Volume=/run/den-controller:/run/den-controller
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+PidsLimit=64
+PodmanArgs=--memory=128m --stop-timeout=25 --no-healthcheck
+
+[Service]
+Restart=always
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

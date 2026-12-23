@@ -1,0 +1,1298 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "the source digest answers under its neutral name across native and web bindings",
+      "request": {
+        "op": "profiles_snapshot_digest",
+        "kind": "source",
+        "input": {
+          "libraryId": "0123456789abcdef0123456789abcdef",
+          "generation": 7,
+          "base": 2,
+          "wireMin": 4,
+          "rows": [
+            {
+              "k": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "seq": 2,
+              "v": "sealed-β"
+            },
+            {
+              "k": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "seq": 1,
+              "v": "sealed-a"
+            }
+          ]
+        }
+      },
+      "ok": "768265809617d97f163f9bfe9bc4be81855bfa4d24888f29877aa91e54c28ee8"
+    },
+    {
+      "name": "the profile-library head answers under its neutral name across native and web bindings",
+      "request": {
+        "op": "profiles_snapshot_digest",
+        "kind": "owner",
+        "input": {
+          "libraryId": "fedcba9876543210fedcba9876543210",
+          "base": 2,
+          "wireMin": 4,
+          "rows": [
+            {
+              "k": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "seq": 2,
+              "v": "sealed-β"
+            },
+            {
+              "k": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "seq": 1,
+              "v": "sealed-a"
+            }
+          ]
+        }
+      },
+      "ok": "8d91158e1f4928a0df53257d027014537dd3f3c058c7dcb65b70483214fbe8e5"
+    },
+    {
+      "name": "the neutral snapshot digest refuses the retired staged kind",
+      "request": {
+        "op": "profiles_snapshot_digest",
+        "kind": "staged",
+        "input": {
+          "rows": [
+            {
+              "k": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "v": "sealed-a"
+            }
+          ]
+        }
+      },
+      "error": "invalid_migration_digest_kind"
+    },
+    {
+      "name": "legacy pg13 becomes numeric age 13",
+      "request": {
+        "op": "profile_policy_normalize_legacy",
+        "legacy": "pg13"
+      },
+      "ok": {
+        "maximumAge": 13,
+        "unknownRatings": "allow"
+      }
+    },
+    {
+      "name": "explicit approval wins before an unknown blocked rating",
+      "request": {
+        "op": "profile_policy_allows",
+        "policy": {
+          "maximumAge": 10,
+          "unknownRatings": "block",
+          "futurePolicyFlag": true
+        },
+        "minimumAge": null,
+        "explicitApproval": true
+      },
+      "ok": true
+    },
+    {
+      "name": "opposite policy movements are incomparable",
+      "request": {
+        "op": "profile_policy_relation",
+        "a": {
+          "maximumAge": 10,
+          "unknownRatings": "allow"
+        },
+        "b": {
+          "maximumAge": 13,
+          "unknownRatings": "block"
+        }
+      },
+      "ok": "incomparable"
+    },
+    {
+      "name": "a stale allow cannot resurrect after a newer approval tombstone",
+      "request": {
+        "op": "kid_title_approvals_merge",
+        "logicalName": "kid-title-approvals:11112222333344445555666677778888",
+        "directory": {
+          "format": 4,
+          "kind": "profiles",
+          "schema": 1,
+          "owner": "00112233445566778899aabbccddeeff",
+          "profiles": {
+            "00112233445566778899aabbccddeeff": {
+              "id": "00112233445566778899aabbccddeeff",
+              "role": "owner",
+              "display": {
+                "value": {
+                  "name": "Owner"
+                },
+                "at": [
+                  1,
+                  0,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "library": {
+                "value": {
+                  "keyVersion": 1,
+                  "key": "ERERERERERERERERERERERERERERERERERERERERERE="
+                },
+                "at": [
+                  1,
+                  1,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "policy": {
+                "value": {
+                  "maximumAge": null,
+                  "unknownRatings": "allow"
+                },
+                "at": [
+                  1,
+                  2,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "deleted": {
+                "value": false,
+                "at": [
+                  1,
+                  3,
+                  "a1b2c3d4e5f60718"
+                ]
+              }
+            },
+            "11112222333344445555666677778888": {
+              "id": "11112222333344445555666677778888",
+              "role": "kid",
+              "display": {
+                "value": {
+                  "name": "Kid"
+                },
+                "at": [
+                  2,
+                  0,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "library": {
+                "value": {
+                  "keyVersion": 1,
+                  "key": "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI="
+                },
+                "at": [
+                  2,
+                  1,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "policy": {
+                "value": {
+                  "maximumAge": 10,
+                  "unknownRatings": "block"
+                },
+                "at": [
+                  2,
+                  2,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "deleted": {
+                "value": false,
+                "at": [
+                  2,
+                  3,
+                  "a1b2c3d4e5f60718"
+                ]
+              }
+            }
+          }
+        },
+        "a": {
+          "format": 4,
+          "kind": "kid-title-approvals",
+          "schema": 1,
+          "kid": "11112222333344445555666677778888",
+          "approvals": {
+            "movie:550": {
+              "value": "tombstone",
+              "at": [
+                20,
+                0,
+                "a1b2c3d4e5f60718"
+              ],
+              "futureEntryFact": "kept"
+            }
+          },
+          "futureDocumentFact": "new"
+        },
+        "b": {
+          "format": 4,
+          "kind": "kid-title-approvals",
+          "schema": 1,
+          "kid": "11112222333344445555666677778888",
+          "approvals": {
+            "movie:550": {
+              "value": "allow",
+              "at": [
+                10,
+                0,
+                "0f1e2d3c4b5a6978"
+              ],
+              "futureEntryFact": "stale"
+            }
+          },
+          "futureDocumentFact": "old"
+        }
+      },
+      "ok": {
+        "format": 4,
+        "kind": "kid-title-approvals",
+        "schema": 1,
+        "kid": "11112222333344445555666677778888",
+        "approvals": {
+          "movie:550": {
+            "value": "tombstone",
+            "at": [
+              20,
+              0,
+              "a1b2c3d4e5f60718"
+            ],
+            "futureEntryFact": "kept"
+          }
+        },
+        "futureDocumentFact": "new"
+      }
+    },
+    {
+      "name": "household write refuses a title document",
+      "request": {
+        "op": "profile_household_write",
+        "row": {
+          "name": "title:movie:550"
+        }
+      },
+      "ok": {
+        "effect": "refuse"
+      }
+    },
+    {
+      "name": "household write refuses a profile's follows",
+      "request": {
+        "op": "profile_household_write",
+        "row": {
+          "name": "set:follows"
+        }
+      },
+      "ok": {
+        "effect": "refuse"
+      }
+    },
+    {
+      "name": "household write refuses a profile's update marks",
+      "request": {
+        "op": "profile_household_write",
+        "row": {
+          "name": "set:updates"
+        }
+      },
+      "ok": {
+        "effect": "refuse"
+      }
+    },
+    {
+      "name": "household write allows a household row",
+      "request": {
+        "op": "profile_household_write",
+        "row": {
+          "name": "set:download-lease"
+        }
+      },
+      "ok": {
+        "effect": "allow"
+      }
+    },
+    {
+      "name": "household write refuses prefs whole, services and region included",
+      "request": {
+        "op": "profile_household_write",
+        "row": {
+          "name": "set:prefs",
+          "values": {
+            "den.watchRegion": {
+              "value": {
+                "string": "FI"
+              },
+              "at": [
+                1,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            },
+            "den.myServicePicks": {
+              "value": {
+                "strings": [
+                  "8@FI"
+                ]
+              },
+              "at": [
+                2,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            },
+            "den.hideWatched": {
+              "value": {
+                "bool": true
+              },
+              "at": [
+                3,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            }
+          }
+        }
+      },
+      "ok": {
+        "effect": "refuse"
+      }
+    },
+    {
+      "name": "seed gives a profile the household preferences it lacks, stamps untouched",
+      "request": {
+        "op": "profiles_seed_preferences",
+        "input": {
+          "household": {
+            "den.watchRegion": {
+              "value": {
+                "string": "FI"
+              },
+              "at": [
+                10,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            },
+            "den.myServicePicks": {
+              "value": {
+                "strings": [
+                  "8@FI"
+                ]
+              },
+              "at": [
+                11,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            },
+            "den.maturityCeiling": {
+              "value": {
+                "string": "pg13"
+              },
+              "at": [
+                12,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            }
+          },
+          "profile": {
+            "den.watchRegion": {
+              "value": null,
+              "at": [
+                20,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            }
+          }
+        }
+      },
+      "ok": {
+        "values": {
+          "den.myServicePicks": {
+            "value": {
+              "strings": [
+                "8@FI"
+              ]
+            },
+            "at": [
+              11,
+              0,
+              "a1b2c3d4e5f60718"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "browser-local conversion partitions preferences without interpreting stamped values",
+      "request": {
+        "op": "profiles_partition_preferences",
+        "values": {
+          "future.preference": {
+            "value": {"future": "kept"},
+            "at": [1, 0, "a1b2c3d4e5f60718"],
+            "futureStampedMember": "kept"
+          },
+          "den.maturityCeiling": {
+            "value": {"string": "pg13"},
+            "at": [2, 0, "a1b2c3d4e5f60718"]
+          }
+        }
+      },
+      "ok": {
+        "household": {},
+        "owner": {
+          "future.preference": {
+            "value": {"future": "kept"},
+            "at": [1, 0, "a1b2c3d4e5f60718"],
+            "futureStampedMember": "kept"
+          }
+        },
+        "ownerMaturity": {
+          "value": {"string": "pg13"},
+          "at": [2, 0, "a1b2c3d4e5f60718"]
+        }
+      }
+    },
+    {
+      "name": "seed refuses non-object preferences",
+      "request": {
+        "op": "profiles_seed_preferences",
+        "input": {
+          "household": [],
+          "profile": null
+        }
+      },
+      "error": "invalid_preferences"
+    },
+    {
+      "name": "household write drops simkl from keys",
+      "request": {
+        "op": "profile_household_write",
+        "row": {
+          "name": "set:keys",
+          "values": {
+            "simkl": {
+              "value": {
+                "string": "token"
+              },
+              "at": [
+                1,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            },
+            "tmdb": {
+              "value": {
+                "string": "k"
+              },
+              "at": [
+                2,
+                0,
+                "a1b2c3d4e5f60718"
+              ]
+            }
+          }
+        }
+      },
+      "ok": {
+        "effect": "restrict",
+        "values": {
+          "tmdb": {
+            "value": {
+              "string": "k"
+            },
+            "at": [
+              2,
+              0,
+              "a1b2c3d4e5f60718"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "household write needs values for prefs",
+      "request": {
+        "op": "profile_household_write",
+        "row": {
+          "name": "set:prefs"
+        }
+      },
+      "error": "invalid_household_write"
+    },
+    {
+      "name": "household audit removes and rewrites in input order",
+      "request": {
+        "op": "profile_household_audit",
+        "rows": [
+          {
+            "name": "title:movie:550"
+          },
+          {
+            "name": "profiles"
+          },
+          {
+            "name": "set:keys",
+            "values": {
+              "simkl": {
+                "value": {
+                  "string": "token"
+                },
+                "at": [
+                  1,
+                  0,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "tmdb": {
+                "value": {
+                  "string": "k"
+                },
+                "at": [
+                  2,
+                  0,
+                  "a1b2c3d4e5f60718"
+                ]
+              }
+            }
+          },
+          {
+            "name": "set:trackers"
+          },
+          {
+            "name": "set:prefs",
+            "values": {
+              "den.watchRegion": {
+                "value": {
+                  "string": "FI"
+                },
+                "at": [
+                  1,
+                  0,
+                  "a1b2c3d4e5f60718"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "ok": {
+        "remove": [
+          "title:movie:550",
+          "set:trackers",
+          "set:prefs"
+        ],
+        "rewrite": [
+          {
+            "name": "set:keys",
+            "values": {
+              "tmdb": {
+                "value": {
+                  "string": "k"
+                },
+                "at": [
+                  2,
+                  0,
+                  "a1b2c3d4e5f60718"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "household audit refuses a repeated row name",
+      "request": {
+        "op": "profile_household_audit",
+        "rows": [
+          {
+            "name": "profiles"
+          },
+          {
+            "name": "profiles"
+          }
+        ]
+      },
+      "error": "invalid_household_write"
+    },
+    {
+      "name": "reset planner is bound to the committed directory and names pending profiles",
+      "request": {
+        "op": "profiles_reset_next",
+        "input": {
+          "directory": {
+            "format": 4,
+            "kind": "profiles",
+            "schema": 1,
+            "owner": "00112233445566778899aabbccddeeff",
+            "migration": {
+              "version": 1,
+              "attempt": "0123456789abcdef0123456789abcdef",
+              "source": {
+                "generation": 7,
+                "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+              },
+              "backup": {
+                "id": "backup-7",
+                "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+              },
+              "ownerProfile": "00112233445566778899aabbccddeeff",
+              "ownerHead": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+            },
+            "profiles": {
+              "00112233445566778899aabbccddeeff": {
+                "id": "00112233445566778899aabbccddeeff",
+                "role": "owner",
+                "display": {
+                  "value": {
+                    "name": "Owner"
+                  },
+                  "at": [
+                    1,
+                    0,
+                    "a1b2c3d4e5f60718"
+                  ]
+                },
+                "library": {
+                  "value": {
+                    "keyVersion": 1,
+                    "key": "ERERERERERERERERERERERERERERERERERERERERERE="
+                  },
+                  "at": [
+                    1,
+                    1,
+                    "a1b2c3d4e5f60718"
+                  ]
+                },
+                "policy": {
+                  "value": {
+                    "maximumAge": null,
+                    "unknownRatings": "allow"
+                  },
+                  "at": [
+                    1,
+                    2,
+                    "a1b2c3d4e5f60718"
+                  ]
+                },
+                "deleted": {
+                  "value": false,
+                  "at": [
+                    1,
+                    3,
+                    "a1b2c3d4e5f60718"
+                  ]
+                }
+              },
+              "11112222333344445555666677778888": {
+                "id": "11112222333344445555666677778888",
+                "role": "kid",
+                "display": {
+                  "value": {
+                    "name": "Kid"
+                  },
+                  "at": [
+                    2,
+                    0,
+                    "a1b2c3d4e5f60718"
+                  ]
+                },
+                "library": {
+                  "value": {
+                    "keyVersion": 1,
+                    "key": "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI="
+                  },
+                  "at": [
+                    2,
+                    1,
+                    "a1b2c3d4e5f60718"
+                  ]
+                },
+                "policy": {
+                  "value": {
+                    "maximumAge": 10,
+                    "unknownRatings": "block"
+                  },
+                  "at": [
+                    2,
+                    2,
+                    "a1b2c3d4e5f60718"
+                  ]
+                },
+                "deleted": {
+                  "value": false,
+                  "at": [
+                    2,
+                    3,
+                    "a1b2c3d4e5f60718"
+                  ]
+                }
+              }
+            }
+          },
+          "fence": {
+            "generation": 14,
+            "head": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+          },
+          "householdCommitted": false,
+          "oldHouseholdRetired": false,
+          "profiles": [
+            {
+              "profile": "00112233445566778899aabbccddeeff",
+              "oldKey": "ERERERERERERERERERERERERERERERERERERERERERE=",
+              "newKey": "REREREREREREREREREREREREREREREREREREREREREQ=",
+              "oldVersion": 1,
+              "newVersion": 2,
+              "copiedHead": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+              "verified": true,
+              "oldRetired": false
+            },
+            {
+              "profile": "11112222333344445555666677778888",
+              "oldKey": "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI=",
+              "newKey": "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=",
+              "oldVersion": 1,
+              "newVersion": 2,
+              "copiedHead": null,
+              "verified": false,
+              "oldRetired": false
+            }
+          ]
+        }
+      },
+      "ok": {
+        "effect": "move-live-profiles",
+        "profiles": [
+          "11112222333344445555666677778888"
+        ]
+      }
+    }
+  ],
+  "migrationBase": {
+    "format": 4,
+    "kind": "profiles",
+    "schema": 1,
+    "owner": "00112233445566778899aabbccddeeff",
+    "migration": {
+      "version": 1,
+      "attempt": "0123456789abcdef0123456789abcdef",
+      "source": {
+        "generation": 7,
+        "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "backup": {
+        "id": "backup-7",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "ownerProfile": "00112233445566778899aabbccddeeff",
+      "ownerHead": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "profiles": {
+      "00112233445566778899aabbccddeeff": {
+        "id": "00112233445566778899aabbccddeeff",
+        "role": "owner",
+        "display": {
+          "value": {
+            "name": "Cindy",
+            "avatar": "fox"
+          },
+          "at": [
+            1800000000000,
+            0,
+            "a1b2c3d4e5f60718"
+          ]
+        },
+        "library": {
+          "value": {
+            "keyVersion": 1,
+            "key": "ERERERERERERERERERERERERERERERERERERERERERE="
+          },
+          "at": [
+            1800000000000,
+            1,
+            "a1b2c3d4e5f60718"
+          ]
+        },
+        "policy": {
+          "value": {
+            "maximumAge": null,
+            "unknownRatings": "allow",
+            "futurePolicyFlag": true
+          },
+          "at": [
+            1800000000000,
+            2,
+            "a1b2c3d4e5f60718"
+          ]
+        },
+        "deleted": {
+          "value": false,
+          "at": [
+            1800000000000,
+            3,
+            "a1b2c3d4e5f60718"
+          ]
+        }
+      },
+      "11112222333344445555666677778888": {
+        "id": "11112222333344445555666677778888",
+        "role": "kid",
+        "display": {
+          "value": {
+            "name": "Mina",
+            "avatar": "owl"
+          },
+          "at": [
+            1800000001000,
+            0,
+            "a1b2c3d4e5f60718"
+          ]
+        },
+        "library": {
+          "value": {
+            "keyVersion": 1,
+            "key": "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI="
+          },
+          "at": [
+            1800000001000,
+            1,
+            "a1b2c3d4e5f60718"
+          ]
+        },
+        "policy": {
+          "value": {
+            "maximumAge": 10,
+            "unknownRatings": "block"
+          },
+          "at": [
+            1800000001000,
+            2,
+            "a1b2c3d4e5f60718"
+          ]
+        },
+        "deleted": {
+          "value": false,
+          "at": [
+            1800000001000,
+            3,
+            "a1b2c3d4e5f60718"
+          ]
+        }
+      },
+      "9999aaaabbbbccccddddeeeeffff0000": {
+        "id": "9999aaaabbbbccccddddeeeeffff0000",
+        "role": "kid",
+        "display": {
+          "value": {
+            "name": "Leo"
+          },
+          "at": [
+            1800000002000,
+            0,
+            "0f1e2d3c4b5a6978"
+          ]
+        },
+        "library": {
+          "value": {
+            "keyVersion": 1,
+            "key": "MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzM="
+          },
+          "at": [
+            1800000002000,
+            1,
+            "0f1e2d3c4b5a6978"
+          ]
+        },
+        "policy": {
+          "value": {
+            "maximumAge": 16,
+            "unknownRatings": "block"
+          },
+          "at": [
+            1800000002000,
+            2,
+            "0f1e2d3c4b5a6978"
+          ]
+        },
+        "deleted": {
+          "value": false,
+          "at": [
+            1800000002000,
+            3,
+            "0f1e2d3c4b5a6978"
+          ]
+        }
+      }
+    }
+  },
+  "initialDirectoryConstructorCases": [
+    {
+      "name": "the first stored directory derives every Owner identity binding and preserves extensions",
+      "expect": {
+        "directory": {
+          "format": 4,
+          "kind": "profiles",
+          "schema": 1,
+          "owner": "00112233445566778899aabbccddeeff",
+          "migration": {
+            "version": 1,
+            "attempt": "0123456789abcdef0123456789abcdef",
+            "source": {
+              "generation": 7,
+              "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "backup": {
+              "id": "backup-7",
+              "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            },
+            "ownerProfile": "00112233445566778899aabbccddeeff",
+            "ownerHead": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          },
+          "profiles": {
+            "00112233445566778899aabbccddeeff": {
+              "id": "00112233445566778899aabbccddeeff",
+              "role": "owner",
+              "display": {
+                "value": {
+                  "name": "Cindy",
+                  "avatar": "fox",
+                  "futureDisplayFact": {
+                    "kept": true
+                  },
+                  "futureNumbers": [
+                    1.0,
+                    -0.0,
+                    1E-7,
+                    0.000001,
+                    1E+20,
+                    1E+21,
+                    333333333.33333329,
+                    1E+30,
+                    4.5,
+                    0.002,
+                    1E-27
+                  ]
+                },
+                "at": [
+                  1800000000000,
+                  0,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "library": {
+                "value": {
+                  "keyVersion": 1,
+                  "key": "ERERERERERERERERERERERERERERERERERERERERERE="
+                },
+                "at": [
+                  1800000000000,
+                  1,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "policy": {
+                "value": {
+                  "maximumAge": 13,
+                  "unknownRatings": "allow",
+                  "futurePolicyFact": [
+                    "kept"
+                  ]
+                },
+                "at": [
+                  1800000000000,
+                  2,
+                  "a1b2c3d4e5f60718"
+                ]
+              },
+              "deleted": {
+                "value": false,
+                "at": [
+                  1800000000000,
+                  3,
+                  "a1b2c3d4e5f60718"
+                ]
+              }
+            }
+          }
+        },
+        "jcs": "eyJmb3JtYXQiOjQsImtpbmQiOiJwcm9maWxlcyIsIm1pZ3JhdGlvbiI6eyJhdHRlbXB0IjoiMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYiLCJiYWNrdXAiOnsiZGlnZXN0IjoiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYiIsImlkIjoiYmFja3VwLTcifSwib3duZXJIZWFkIjoiY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjYyIsIm93bmVyUHJvZmlsZSI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIiwic291cmNlIjp7ImdlbmVyYXRpb24iOjcsImhlYWQiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhIn0sInZlcnNpb24iOjF9LCJvd25lciI6IjAwMTEyMjMzNDQ1NTY2Nzc4ODk5YWFiYmNjZGRlZWZmIiwicHJvZmlsZXMiOnsiMDAxMTIyMzM0NDU1NjY3Nzg4OTlhYWJiY2NkZGVlZmYiOnsiZGVsZXRlZCI6eyJhdCI6WzE4MDAwMDAwMDAwMDAsMywiYTFiMmMzZDRlNWY2MDcxOCJdLCJ2YWx1ZSI6ZmFsc2V9LCJkaXNwbGF5Ijp7ImF0IjpbMTgwMDAwMDAwMDAwMCwwLCJhMWIyYzNkNGU1ZjYwNzE4Il0sInZhbHVlIjp7ImF2YXRhciI6ImZveCIsImZ1dHVyZURpc3BsYXlGYWN0Ijp7ImtlcHQiOnRydWV9LCJmdXR1cmVOdW1iZXJzIjpbMSwwLDFlLTcsMC4wMDAwMDEsMTAwMDAwMDAwMDAwMDAwMDAwMDAwLDFlKzIxLDMzMzMzMzMzMy4zMzMzMzMzLDFlKzMwLDQuNSwwLjAwMiwxZS0yN10sIm5hbWUiOiJDaW5keSJ9fSwiaWQiOiIwMDExMjIzMzQ0NTU2Njc3ODg5OWFhYmJjY2RkZWVmZiIsImxpYnJhcnkiOnsiYXQiOlsxODAwMDAwMDAwMDAwLDEsImExYjJjM2Q0ZTVmNjA3MTgiXSwidmFsdWUiOnsia2V5IjoiRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRVJFUkVSRT0iLCJrZXlWZXJzaW9uIjoxfX0sInBvbGljeSI6eyJhdCI6WzE4MDAwMDAwMDAwMDAsMiwiYTFiMmMzZDRlNWY2MDcxOCJdLCJ2YWx1ZSI6eyJmdXR1cmVQb2xpY3lGYWN0IjpbImtlcHQiXSwibWF4aW11bUFnZSI6MTMsInVua25vd25SYXRpbmdzIjoiYWxsb3cifX0sInJvbGUiOiJvd25lciJ9fSwic2NoZW1hIjoxfQ",
+        "plaintext": "AKVTyY7bMAz9F16rCSwvsROgh6ILeioGc-hl0AMt0x7BK2RrFgzy7yWtTAcomiZA6IMhgXx8j3x6hXp0PS6wTxW0dqhgD5Mba9vRDAp62zhc7DjA_hVwWaifOBUiHSdpts2LHZamovrvM1eWaFo_SVllG5qlqrwyGNUKvwB9k8NBwfg0kPtOKPfmyoAj3G3QLzojreM4SdI0y7bbPC-K3Q6xLI2pKqJadM6jd4ZEZ0NcexxWruAhkMIrQ0Q-kptXWP2m-DJufxbJ7M6my6aoo4WqsGvY3-sieg-VKEBdxiapUsrqbZTrAn4xOew866-xm4npVXaeOnw5gRH9F4NLHnFBUVePzyyg9ot39CVAfkOzSE5L4sHFeWkXMn74vuQZSTtuoekmV9Fm7aiVjv4RnPMh1ip5i83xL_dJpNJNtgLEghXnzHDAXgzxmV_ICxwORydesIPOlg7dqXnoM_NoiSvh693F30duyUU_3x3DXKexs-YUhfgMhTDh2xUirOA-rICTeny2ve8_NZyp2R9-aAf25x2_gqGZxf1dNz6t83Lj-qKCe-ViNg_UozD8DQ"
+      }
+    },
+    {
+      "name": "constructor input has no ambient extension surface",
+      "mutations": [
+        {
+          "path": "/future",
+          "value": true
+        }
+      ],
+      "error": "invalid_directory_constructor"
+    },
+    {
+      "name": "caller cannot supply directory JCS",
+      "mutations": [
+        {
+          "path": "/jcs",
+          "value": "caller-selected"
+        }
+      ],
+      "error": "invalid_directory_constructor"
+    },
+    {
+      "name": "caller cannot supply directory plaintext",
+      "mutations": [
+        {
+          "path": "/plaintext",
+          "value": "caller-selected"
+        }
+      ],
+      "error": "invalid_directory_constructor"
+    },
+    {
+      "name": "Owner constructor input has exact members",
+      "mutations": [
+        {
+          "path": "/owner/future",
+          "value": true
+        }
+      ],
+      "error": "invalid_directory_constructor"
+    },
+    {
+      "name": "Owner id is canonical",
+      "mutations": [
+        {
+          "path": "/owner/id",
+          "value": "not-an-id"
+        }
+      ],
+      "error": "invalid_profile"
+    },
+    {
+      "name": "Owner key is canonical padded base64 of 32 bytes",
+      "mutations": [
+        {
+          "path": "/owner/libraryKey",
+          "value": "c2hvcnQ="
+        }
+      ],
+      "error": "invalid_library_key"
+    },
+    {
+      "name": "display stamp is valid",
+      "mutations": [
+        {
+          "path": "/owner/display/at",
+          "value": [
+            true,
+            0,
+            "a1b2c3d4e5f60718"
+          ]
+        }
+      ],
+      "error": "invalid_stamp"
+    },
+    {
+      "name": "library stamp is valid",
+      "mutations": [
+        {
+          "path": "/owner/libraryAt",
+          "value": [
+            1,
+            -1,
+            "a1b2c3d4e5f60718"
+          ]
+        }
+      ],
+      "error": "invalid_stamp"
+    },
+    {
+      "name": "policy stamp is valid",
+      "mutations": [
+        {
+          "path": "/owner/policy/at",
+          "value": [
+            1,
+            0,
+            "not-a-device"
+          ]
+        }
+      ],
+      "error": "invalid_stamp"
+    },
+    {
+      "name": "deletion stamp is valid",
+      "mutations": [
+        {
+          "path": "/owner/deletedAt",
+          "value": [
+            9007199254740992,
+            0,
+            "a1b2c3d4e5f60718"
+          ]
+        }
+      ],
+      "error": "invalid_stamp"
+    },
+    {
+      "name": "Owner display is validated before storage",
+      "mutations": [
+        {
+          "path": "/owner/display/value/name",
+          "value": ""
+        }
+      ],
+      "error": "invalid_display"
+    },
+    {
+      "name": "Owner policy is validated before storage",
+      "mutations": [
+        {
+          "path": "/owner/policy/value/maximumAge",
+          "value": 19
+        }
+      ],
+      "error": "invalid_policy"
+    },
+    {
+      "name": "migration attempt is canonical",
+      "mutations": [
+        {
+          "path": "/attempt",
+          "value": "not-an-attempt"
+        }
+      ],
+      "error": "invalid_migration"
+    },
+    {
+      "name": "source generation is an exact safe integer",
+      "mutations": [
+        {
+          "path": "/source/generation",
+          "value": true
+        }
+      ],
+      "error": "invalid_migration"
+    },
+    {
+      "name": "source head is canonical",
+      "mutations": [
+        {
+          "path": "/source/head",
+          "value": "bad"
+        }
+      ],
+      "error": "invalid_migration"
+    },
+    {
+      "name": "backup provider evidence is complete",
+      "mutations": [
+        {
+          "path": "/backup/id",
+          "value": ""
+        }
+      ],
+      "error": "invalid_migration"
+    },
+    {
+      "name": "backup digest is canonical",
+      "mutations": [
+        {
+          "path": "/backup/digest",
+          "value": "bad"
+        }
+      ],
+      "error": "invalid_migration"
+    },
+    {
+      "name": "Owner destination head is canonical",
+      "mutations": [
+        {
+          "path": "/ownerHead",
+          "value": "bad"
+        }
+      ],
+      "error": "invalid_migration"
+    },
+    {
+      "name": "missing Owner constructor material is rejected",
+      "remove": "/owner/policy",
+      "error": "invalid_directory_constructor"
+    }
+  ],
+  "initialDirectoryConstructorInput": {
+    "attempt": "0123456789abcdef0123456789abcdef",
+    "source": {
+      "generation": 7,
+      "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "backup": {
+      "id": "backup-7",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "owner": {
+      "id": "00112233445566778899aabbccddeeff",
+      "display": {
+        "value": {
+          "name": "Cindy",
+          "avatar": "fox",
+          "futureDisplayFact": {
+            "kept": true
+          },
+          "futureNumbers": [
+            1.0,
+            -0.0,
+            1E-7,
+            0.000001,
+            1E+20,
+            1E+21,
+            333333333.33333329,
+            1E+30,
+            4.5,
+            0.002,
+            1E-27
+          ]
+        },
+        "at": [
+          1800000000000,
+          0,
+          "a1b2c3d4e5f60718"
+        ]
+      },
+      "libraryKey": "ERERERERERERERERERERERERERERERERERERERERERE=",
+      "libraryAt": [
+        1800000000000,
+        1,
+        "a1b2c3d4e5f60718"
+      ],
+      "policy": {
+        "value": {
+          "maximumAge": 13,
+          "unknownRatings": "allow",
+          "futurePolicyFact": [
+            "kept"
+          ]
+        },
+        "at": [
+          1800000000000,
+          2,
+          "a1b2c3d4e5f60718"
+        ]
+      },
+      "deletedAt": [
+        1800000000000,
+        3,
+        "a1b2c3d4e5f60718"
+      ]
+    },
+    "ownerHead": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "denSpecInitialDirectoryConstructorHead": "bb7a3e44f5dc72523b7bc4faf1a724d3e0e7004d"
+}

@@ -1,0 +1,46 @@
+# Home-network TLS in front of den-remux, on the LAN address only (see deploy/public/Caddyfile.lan). Always on, unlike
+# the public listener: a phone on home Wi-Fi has no other way in. Host networking is intentional, as for the public
+# proxy: den-remux is already bound on host loopback/LAN :8095. Provisioning creates the marker file below only when
+# DEN_LAN_HOST and DEN_LAN are set, so an unconfigured box runs nothing, and never binds an address it was not given.
+[Unit]
+Description=den home-network TLS listener
+After=network-online.target den-hearth.service
+Wants=network-online.target
+# Not PartOf or Requires den-hearth: Caddy proxies to host :8095, den-hearth.socket's, which stays open while
+# den-hearth is replaced, so a den-hearth restart (den-update) needs nothing from this unit. As PartOf it was restarted
+# with every one, adding its own refusal window on :8449 for a phone on home Wi-Fi.
+ConditionPathExists=/etc/den/lan-proxy.enabled
+ConditionPathExists=/etc/den/public-cert/fullchain.pem
+ConditionPathExists=/etc/den/public-cert/key.pem
+
+[Container]
+Image=docker.io/library/caddy@sha256:de23def33b17fb5d1290b0f6c2add1d70780e52341896c00a4c8a2a2fe9d355e
+ContainerName=den-lan-proxy
+Network=host
+LogDriver=journald
+EnvironmentFile=/etc/den/env/den-lan-proxy.env
+Volume=/etc/den/public/Caddyfile.lan:/etc/caddy/Caddyfile:ro
+Volume=/etc/den/public/access-log.caddy:/etc/caddy/access-log.caddy:ro
+# The public listener's reel routes (public_reel_rollout.sh). A file mount keeps the inode it started with, so the
+# rollout records the desired digest, restarts this unit whenever it replaces the file, and proves both Reel state and
+# the Remux catch-all before clearing its durable gate.
+Volume=/etc/den/public/reel.caddy:/etc/caddy/reel.caddy:ro
+Volume=/etc/den/public-cert:/cert:ro
+ReadOnly=true
+Tmpfs=/data:size=16m,mode=0700
+Tmpfs=/config:size=4m,mode=0700
+NoNewPrivileges=true
+DropCapability=ALL
+# Kept although :8449 is unprivileged: the image's /usr/bin/caddy carries the file capability cap_net_bind_service=ep,
+# and exec of a file with permitted+effective capabilities fails with EPERM when the bounding set lacks them. Without
+# this the container dies at exec ("exec container process `/usr/bin/caddy`: Operation not permitted"), whatever port it binds.
+AddCapability=NET_BIND_SERVICE
+PidsLimit=32
+PodmanArgs=--memory=64m --stop-timeout=10
+
+[Service]
+Restart=always
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

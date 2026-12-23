@@ -1,0 +1,6 @@
+{ "id": 550, "results": [
+  { "name": "Teaser", "key": "teaserKEY", "site": "YouTube", "type": "Teaser", "official": false },
+  { "name": "Official Trailer", "key": "officialTRAILER", "site": "YouTube", "type": "Trailer", "official": true },
+  { "name": "Fan Trailer", "key": "fanTRAILER", "site": "YouTube", "type": "Trailer", "official": false },
+  { "name": "Vimeo clip", "key": "vimeoKEY", "site": "Vimeo", "type": "Trailer", "official": true }
+] }

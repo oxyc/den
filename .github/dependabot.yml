@@ -1,0 +1,28 @@
+# Supply-chain updates (CC-17).
+#
+# Grouped and weekly on purpose: this is a solo repo, and a PR per patch bump is noise that gets
+# ignored — which is worse than no automation, because it trains you to skip the one that matters.
+# Security updates are exempt from grouping so they arrive on their own and stand out.
+version: 2
+updates:
+  # The CI workflows pin actions by major tag; this keeps them current.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+
+  # AetherEngine is the one dependency where an update is never routine: it is the media engine, it
+  # ships several times a day, and Den pins it by revision. Dependabot raises the PR; the human
+  # decides, because a bump needs device playback testing that CI cannot do.
+  - package-ecosystem: swift
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps"

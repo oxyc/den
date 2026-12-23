@@ -1,0 +1,10 @@
+{
+  "datasetVersion": "2026-07-01",
+  "taxonomyVersion": "t01",
+  "embeddingModel": "bge-m3",
+  "dims": 1024,
+  "count": 60000,
+  "labels":  { "url": "https://cdn.example/labels-t01.json",   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa11", "bytes": 10485760 },
+  "vectors": { "url": "https://cdn.example/vectors-bge-m3.bin", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb22", "bytes": 62914560 },
+  "signature": "ed25519:deadbeef"
+}

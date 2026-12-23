@@ -1,0 +1,51 @@
+# SwiftLint — strict, sensible defaults (M0-05). `make verify` runs the checksummed version pinned by
+# scripts/swiftlint.sh. Existing findings live in .swiftlint-baseline.json; every new warning is an error.
+included:
+  - Sources
+  - Tests
+  - App
+
+excluded:
+  - .build
+  - App/DerivedData
+  - Tests/DenKitTests/Fixtures
+
+disabled_rules:
+  - todo                          # backlog references (V2-xx) are intentional
+  - trailing_comma                # Swift multiline trailing commas are idiomatic
+  - static_over_final_class       # URLProtocol overrides MUST be `class func`, not static
+  - optional_data_string_conversion  # String(decoding:as:) is the modern, correct API
+
+opt_in_rules:
+  - empty_count
+  - explicit_init
+  - first_where
+  - sorted_first_last
+  - closure_spacing
+  - redundant_nil_coalescing
+  # force_unwrapping intentionally NOT enabled: tests legitimately force-unwrap
+  # fixtures/URLs, and `URLComponents.url!` after building is a safe idiom.
+
+line_length:
+  warning: 160
+  error: 200
+  ignores_comments: true
+  ignores_urls: true
+
+nesting:
+  type_level: 3                   # namespace enums with nested wire DTOs + their CodingKeys
+
+type_body_length:
+  warning: 350
+  error: 500
+
+file_length:
+  warning: 500
+  error: 800
+
+identifier_name:
+  min_length: 1                   # single-char closure/scope locals are idiomatic Swift
+  excluded: [id]
+
+force_cast: error
+force_try: error

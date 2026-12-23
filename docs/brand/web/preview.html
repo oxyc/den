@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Every web icon `make icon` writes to this folder, at the sizes it is used, on light and dark browser chrome. -->
+<meta charset="utf-8" />
+<title>Den web icons</title>
+<style>
+  body { margin: 0; padding: 24px; font: 14px/1.4 -apple-system, system-ui, sans-serif; }
+  h2 { margin: 28px 0 8px; font-size: 16px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .tab { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; }
+  .light { background: #f1f3f4; color: #202124; }
+  .dark { background: #202124; color: #e8eaed; }
+  img.home { border-radius: 22%; }
+</style>
+<h1>Den web icons</h1>
+
+<h2>Browser tab: the n (favicon.svg follows the viewer's colour scheme)</h2>
+<div class="row">
+  <div class="tab light">
+    <img src="favicon-light.svg" width="16" height="16" /><img src="favicon-light.svg" width="32" height="32" />
+    <img src="favicon-16-light.png" /><img src="favicon-32-light.png" /><img src="favicon-48-light.png" />
+    <span>light</span>
+  </div>
+  <div class="tab dark">
+    <img src="favicon-dark.svg" width="16" height="16" /><img src="favicon-dark.svg" width="32" height="32" />
+    <img src="favicon-16.png" /><img src="favicon-32.png" /><img src="favicon-48.png" />
+    <span>dark</span>
+  </div>
+  <div class="tab light"><img src="favicon.svg" width="32" height="32" /><span>adaptive, on light</span></div>
+  <div class="tab dark"><img src="favicon.svg" width="32" height="32" /><span>adaptive, on dark</span></div>
+</div>
+
+<h2>Home screen and installed app: the wordmark</h2>
+<div class="row">
+  <figure><img class="home" src="apple-touch-icon.png" width="90" height="90" /><figcaption>apple-touch-icon (iOS rounds it)</figcaption></figure>
+  <figure><img src="icon-192.png" width="96" height="96" /><figcaption>icon-192</figcaption></figure>
+  <figure><img src="icon-512.png" width="160" height="160" /><figcaption>icon-512</figcaption></figure>
+  <figure><img src="icon-maskable-512.png" width="160" height="160" style="border-radius: 50%" /><figcaption>maskable, cropped to a circle</figcaption></figure>
+</div>

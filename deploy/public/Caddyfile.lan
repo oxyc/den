@@ -1,0 +1,31 @@
+{
+	admin off
+	auto_https off
+	servers {
+		protocols h1 h2
+	}
+}
+
+# TLS for browsers on the home network, in front of den-remux, using the same wildcard certificate as the public
+# listener. It is NOT access control: den-remux is already on 0.0.0.0:8095 over plain http, so any LAN device can
+# reach the whole remux API today. What this adds is the certificate an https page needs to play from it (a page on
+# https cannot load plain http), and, on home Wi-Fi, a way in that does not depend on the router looping the public
+# address back, which it does not do. Bound to the LAN address only, never all interfaces, so it does not also answer
+# on the podman bridges or the tailnet.
+#
+# den-reel's signed trailer media takes the same way in, for the same reason: at home the public listener is out of
+# reach, and den-edge then hands the page this origin (`lanBase`) instead. The routes are the public listener's own
+# fragment, the file the rollout publishes and withdraws, so this listener serves trailer media exactly when that
+# one does. Empty, it adds nothing and every request is den-remux's as before.
+:8449 {
+	bind {$DEN_LAN}
+	tls /cert/fullchain.pem /cert/key.pem
+	header -Server
+	# Anonymized access log, the same as the public Caddyfile's: whether a device's media requests arrived and
+	# what they got, not who sent them. Addresses keep only their network; ids and signatures in the URI become `~`.
+	import /etc/caddy/access-log.caddy
+	import /etc/caddy/reel.caddy
+	handle {
+		reverse_proxy 127.0.0.1:8095
+	}
+}

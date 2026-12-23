@@ -1,0 +1,15 @@
+// Copy this file to `Signing.xcconfig` (gitignored) and fill in your own signing identity.
+//   cp App/Config/Signing.example.xcconfig App/Config/Signing.xcconfig
+//
+// The Apple team that signs every target: your Personal Team or paid team id (Xcode ▸ Settings ▸ Accounts).
+// Empty builds for the simulator only.
+DEN_DEVELOPMENT_TEAM =
+// The app's bundle identifier. Extensions append to it (.topshelf, .liveactivity, .widgets, .share), the App
+// Groups default to group.<it>, and the Keychain is keyed on it: once a device has data under an identifier, keep
+// it, or the next install starts with an empty Keychain.
+DEN_BUNDLE_IDENTIFIER = com.example.den
+// The paired devices `make tv`, `make phone` and `make ipad` install on (`make tv-devices` lists them). There is no
+// default; TV_DEVICE= etc. on the command line or in the environment win over these.
+DEN_TV_DEVICE =
+DEN_PHONE_DEVICE =
+DEN_IPAD_DEVICE =

@@ -1,0 +1,1825 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A59400000000000000000001 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A59400000000000000000002 /* ShareViewController.swift */; };
+        A51000000000000000000001 /* TopShelfContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51000000000000000000002 /* TopShelfContract.swift */; };
+		000000000000000000000B9 /* DenKit in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000B8 /* DenKit */; };
+		000000000000000000000C6 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000C4 /* Nuke */; };
+		000000000000000000000C7 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000C5 /* NukeUI */; };
+		000000000000000000000E2 /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000E1 /* AetherEngine */; };
+		00000000000000000000100 /* DenLibraryClient in Frameworks */ = {isa = PBXBuildFile; productRef = 00000000000000000000101 /* DenLibraryClient */; };
+		100000000000000000000001 /* DenKit in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000B8 /* DenKit */; };
+		100000000000000000000002 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000C4 /* Nuke */; };
+		100000000000000000000003 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000C5 /* NukeUI */; };
+		100000000000000000000004 /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000E1 /* AetherEngine */; };
+		100000000000000000000005 /* DenTopShelf.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 000000000000000000000F3 /* DenTopShelf.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		100000000000000000000011 /* DenLibraryClient in Frameworks */ = {isa = PBXBuildFile; productRef = 00000000000000000000101 /* DenLibraryClient */; };
+		200000000000000000000001 /* DenKit in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000B8 /* DenKit */; };
+		200000000000000000000002 /* DenLibraryClient in Frameworks */ = {isa = PBXBuildFile; productRef = 00000000000000000000101 /* DenLibraryClient */; };
+		200000000000000000000010 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000C5 /* NukeUI */; };
+		200000000000000000000011 /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000E1 /* AetherEngine */; };
+		200000000000000000000012 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000C4 /* Nuke */; };
+		500000000000000000000003 /* DenKit in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000B8 /* DenKit */; };
+		700000000000000000000001 /* DenKit in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000B8 /* DenKit */; };
+		700000000000000000000002 /* DenLibraryClient in Frameworks */ = {isa = PBXBuildFile; productRef = 00000000000000000000101 /* DenLibraryClient */; };
+		700000000000000000000010 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000C5 /* NukeUI */; };
+		700000000000000000000011 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000C4 /* Nuke */; };
+		700000000000000000000012 /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000E1 /* AetherEngine */; };
+		700000000000000000000013 /* DenMobileWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 500000000000000000000002 /* DenMobileWidgets.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		700000000000000000000014 /* DenShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 600000000000000000000002 /* DenShareExtension.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		800000000000000000000001 /* DenMobileLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 800000000000000000000002 /* DenMobileLiveActivity.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		800000000000000000000003 /* DenKit in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000B8 /* DenKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		000000000000000000000BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000A4;
+			remoteInfo = Den;
+		};
+		000000000000000000000D7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000A4;
+			remoteInfo = Den;
+		};
+		100000000000000000000010 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 000000000000000000000F9;
+			remoteInfo = DenTopShelf;
+		};
+		300000000000000000000010 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 200000000000000000000008;
+			remoteInfo = DenMobile;
+		};
+		300000000000000000000011 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 200000000000000000000008;
+			remoteInfo = DenMobile;
+		};
+		700000000000000000000015 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 50000000000000000000000A;
+			remoteInfo = DenMobileWidgets;
+		};
+		700000000000000000000016 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 60000000000000000000000A;
+			remoteInfo = DenShareExtension;
+		};
+		800000000000000000000004 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 000000000000000000000A1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 80000000000000000000000A;
+			remoteInfo = DenMobileLiveActivity;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		10000000000000000000000A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				100000000000000000000005 /* DenTopShelf.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		700000000000000000000017 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				700000000000000000000013 /* DenMobileWidgets.appex in Embed Foundation Extensions */,
+				700000000000000000000014 /* DenShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		800000000000000000000007 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				800000000000000000000001 /* DenMobileLiveActivity.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A59400000000000000000002 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DenShareExtension/ShareViewController.swift; sourceTree = SOURCE_ROOT; };
+        A51000000000000000000002 /* TopShelfContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Den/SystemIntegration/TopShelfContract.swift; sourceTree = SOURCE_ROOT; };
+		000000000000000000000A5 /* Den.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Den.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000A7 /* DenUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DenUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000C0 /* Den.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Den.xcconfig; sourceTree = "<group>"; };
+		000000000000000000000C1 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
+		000000000000000000000D1 /* DenLogicTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DenLogicTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000F3 /* DenTopShelf.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DenTopShelf.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		100000000000000000000006 /* Den.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Den.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000000000000000000003 /* Den.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Den.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		300000000000000000000001 /* DenMobileTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DenMobileTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		300000000000000000000002 /* DenMobileUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DenMobileUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		500000000000000000000002 /* DenMobileWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DenMobileWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		600000000000000000000002 /* DenShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DenShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		700000000000000000000003 /* Den.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Den.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		800000000000000000000002 /* DenMobileLiveActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DenMobileLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		000000000000000000000AC /* Den */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Den;
+			sourceTree = "<group>";
+		};
+		000000000000000000000AD /* DenUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenUITests;
+			sourceTree = "<group>";
+		};
+		000000000000000000000D2 /* DenLogicTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenLogicTests;
+			sourceTree = "<group>";
+		};
+		000000000000000000000F4 /* DenTopShelf */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenTopShelf;
+			sourceTree = "<group>";
+		};
+		200000000000000000000004 /* DenMobile */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenMobile;
+			sourceTree = "<group>";
+		};
+		300000000000000000000003 /* DenMobileTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenMobileTests;
+			sourceTree = "<group>";
+		};
+		300000000000000000000004 /* DenMobileUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenMobileUITests;
+			sourceTree = "<group>";
+		};
+		400000000000000000000001 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		500000000000000000000005 /* DenMobileWidgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenMobileWidgets;
+			sourceTree = "<group>";
+		};
+		600000000000000000000005 /* DenShareExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenShareExtension;
+			sourceTree = "<group>";
+		};
+		800000000000000000000005 /* DenMobileLiveActivity */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = DenMobileLiveActivity;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000A9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000B9 /* DenKit in Frameworks */,
+				00000000000000000000100 /* DenLibraryClient in Frameworks */,
+				000000000000000000000C6 /* Nuke in Frameworks */,
+				000000000000000000000C7 /* NukeUI in Frameworks */,
+				000000000000000000000E2 /* AetherEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000B0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000D4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000F5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		100000000000000000000007 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000001 /* DenKit in Frameworks */,
+				100000000000000000000011 /* DenLibraryClient in Frameworks */,
+				100000000000000000000002 /* Nuke in Frameworks */,
+				100000000000000000000003 /* NukeUI in Frameworks */,
+				100000000000000000000004 /* AetherEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		200000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				200000000000000000000001 /* DenKit in Frameworks */,
+				200000000000000000000002 /* DenLibraryClient in Frameworks */,
+				200000000000000000000010 /* NukeUI in Frameworks */,
+				200000000000000000000012 /* Nuke in Frameworks */,
+				200000000000000000000011 /* AetherEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		300000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		300000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		500000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				500000000000000000000003 /* DenKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		600000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		700000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				700000000000000000000001 /* DenKit in Frameworks */,
+				700000000000000000000002 /* DenLibraryClient in Frameworks */,
+				700000000000000000000010 /* NukeUI in Frameworks */,
+				700000000000000000000011 /* Nuke in Frameworks */,
+				700000000000000000000012 /* AetherEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		800000000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				800000000000000000000003 /* DenKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000A2 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000C2 /* Config */,
+				000000000000000000000AC /* Den */,
+				200000000000000000000004 /* DenMobile */,
+				300000000000000000000003 /* DenMobileTests */,
+				300000000000000000000004 /* DenMobileUITests */,
+				000000000000000000000AD /* DenUITests */,
+				000000000000000000000D2 /* DenLogicTests */,
+				000000000000000000000F4 /* DenTopShelf */,
+				400000000000000000000001 /* Shared */,
+				500000000000000000000005 /* DenMobileWidgets */,
+				600000000000000000000005 /* DenShareExtension */,
+				800000000000000000000005 /* DenMobileLiveActivity */,
+				000000000000000000000A3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000A3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000A5 /* Den.app */,
+				000000000000000000000A7 /* DenUITests.xctest */,
+				000000000000000000000D1 /* DenLogicTests.xctest */,
+				000000000000000000000F3 /* DenTopShelf.appex */,
+				100000000000000000000006 /* Den.app */,
+				200000000000000000000003 /* Den.app */,
+				300000000000000000000001 /* DenMobileTests.xctest */,
+				300000000000000000000002 /* DenMobileUITests.xctest */,
+				500000000000000000000002 /* DenMobileWidgets.appex */,
+				600000000000000000000002 /* DenShareExtension.appex */,
+				700000000000000000000003 /* Den.app */,
+				800000000000000000000002 /* DenMobileLiveActivity.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000C2 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000C0 /* Den.xcconfig */,
+				000000000000000000000C1 /* Secrets.example.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000A4 /* Den */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000AF /* Build configuration list for PBXNativeTarget "Den" */;
+			buildPhases = (
+				000000000000000000000A8 /* Sources */,
+				000000000000000000000A9 /* Frameworks */,
+				000000000000000000000AA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000AC /* Den */,
+				400000000000000000000001 /* Shared */,
+			);
+			name = Den;
+			packageProductDependencies = (
+				000000000000000000000B8 /* DenKit */,
+				00000000000000000000101 /* DenLibraryClient */,
+				000000000000000000000C4 /* Nuke */,
+				000000000000000000000C5 /* NukeUI */,
+				000000000000000000000E1 /* AetherEngine */,
+			);
+			productName = Den;
+			productReference = 000000000000000000000A5 /* Den.app */;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000A6 /* DenUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000B1 /* Build configuration list for PBXNativeTarget "DenUITests" */;
+			buildPhases = (
+				000000000000000000000AB /* Sources */,
+				000000000000000000000B0 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000BB /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000AD /* DenUITests */,
+			);
+			name = DenUITests;
+			packageProductDependencies = (
+			);
+			productName = DenUITests;
+			productReference = 000000000000000000000A7 /* DenUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		000000000000000000000D3 /* DenLogicTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000D8 /* Build configuration list for PBXNativeTarget "DenLogicTests" */;
+			buildPhases = (
+				000000000000000000000D5 /* Sources */,
+				000000000000000000000D4 /* Frameworks */,
+				A51077000000000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				000000000000000000000D6 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000D2 /* DenLogicTests */,
+			);
+			name = DenLogicTests;
+			packageProductDependencies = (
+			);
+			productName = DenLogicTests;
+			productReference = 000000000000000000000D1 /* DenLogicTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		000000000000000000000F9 /* DenTopShelf */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000FD /* Build configuration list for PBXNativeTarget "DenTopShelf" */;
+			buildPhases = (
+				000000000000000000000F6 /* Sources */,
+				000000000000000000000F5 /* Frameworks */,
+				000000000000000000000F7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000F4 /* DenTopShelf */,
+			);
+			name = DenTopShelf;
+			packageProductDependencies = (
+			);
+			productName = DenTopShelf;
+			productReference = 000000000000000000000F3 /* DenTopShelf.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		10000000000000000000000B /* DenPaid */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10000000000000000000000F /* Build configuration list for PBXNativeTarget "DenPaid" */;
+			buildPhases = (
+				100000000000000000000008 /* Sources */,
+				100000000000000000000007 /* Frameworks */,
+				100000000000000000000009 /* Resources */,
+				10000000000000000000000A /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				10000000000000000000000C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				000000000000000000000AC /* Den */,
+				400000000000000000000001 /* Shared */,
+			);
+			name = DenPaid;
+			packageProductDependencies = (
+				000000000000000000000B8 /* DenKit */,
+				00000000000000000000101 /* DenLibraryClient */,
+				000000000000000000000C4 /* Nuke */,
+				000000000000000000000C5 /* NukeUI */,
+				000000000000000000000E1 /* AetherEngine */,
+			);
+			productName = Den;
+			productReference = 100000000000000000000006 /* Den.app */;
+			productType = "com.apple.product-type.application";
+		};
+		200000000000000000000008 /* DenMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 20000000000000000000000B /* Build configuration list for PBXNativeTarget "DenMobile" */;
+			buildPhases = (
+				200000000000000000000006 /* Sources */,
+				200000000000000000000005 /* Frameworks */,
+				200000000000000000000007 /* Resources */,
+				800000000000000000000007 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				800000000000000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				200000000000000000000004 /* DenMobile */,
+				400000000000000000000001 /* Shared */,
+			);
+			name = DenMobile;
+			packageProductDependencies = (
+				000000000000000000000B8 /* DenKit */,
+				00000000000000000000101 /* DenLibraryClient */,
+				000000000000000000000C4 /* Nuke */,
+				000000000000000000000C5 /* NukeUI */,
+				000000000000000000000E1 /* AetherEngine */,
+			);
+			productName = Den;
+			productReference = 200000000000000000000003 /* Den.app */;
+			productType = "com.apple.product-type.application";
+		};
+		300000000000000000000007 /* DenMobileTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 300000000000000000000015 /* Build configuration list for PBXNativeTarget "DenMobileTests" */;
+			buildPhases = (
+				300000000000000000000009 /* Sources */,
+				300000000000000000000005 /* Frameworks */,
+				A51900000000000000000004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				300000000000000000000012 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				300000000000000000000003 /* DenMobileTests */,
+			);
+			name = DenMobileTests;
+			packageProductDependencies = (
+			);
+			productName = DenMobileTests;
+			productReference = 300000000000000000000001 /* DenMobileTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		300000000000000000000008 /* DenMobileUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 300000000000000000000016 /* Build configuration list for PBXNativeTarget "DenMobileUITests" */;
+			buildPhases = (
+				30000000000000000000000A /* Sources */,
+				300000000000000000000006 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				300000000000000000000013 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				300000000000000000000004 /* DenMobileUITests */,
+			);
+			name = DenMobileUITests;
+			packageProductDependencies = (
+			);
+			productName = DenMobileUITests;
+			productReference = 300000000000000000000002 /* DenMobileUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		50000000000000000000000A /* DenMobileWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 50000000000000000000000B /* Build configuration list for PBXNativeTarget "DenMobileWidgets" */;
+			buildPhases = (
+				50000000000000000000000C /* Sources */,
+				500000000000000000000006 /* Frameworks */,
+				50000000000000000000000D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				500000000000000000000005 /* DenMobileWidgets */,
+			);
+			name = DenMobileWidgets;
+			packageProductDependencies = (
+				000000000000000000000B8 /* DenKit */,
+			);
+			productName = DenMobileWidgets;
+			productReference = 500000000000000000000002 /* DenMobileWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		60000000000000000000000A /* DenShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 60000000000000000000000B /* Build configuration list for PBXNativeTarget "DenShareExtension" */;
+			buildPhases = (
+				60000000000000000000000C /* Sources */,
+				600000000000000000000006 /* Frameworks */,
+				60000000000000000000000D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				600000000000000000000005 /* DenShareExtension */,
+			);
+			name = DenShareExtension;
+			packageProductDependencies = (
+			);
+			productName = DenShareExtension;
+			productReference = 600000000000000000000002 /* DenShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		700000000000000000000008 /* DenMobilePaid */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 70000000000000000000000B /* Build configuration list for PBXNativeTarget "DenMobilePaid" */;
+			buildPhases = (
+				700000000000000000000006 /* Sources */,
+				700000000000000000000005 /* Frameworks */,
+				700000000000000000000007 /* Resources */,
+				700000000000000000000017 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				700000000000000000000018 /* PBXTargetDependency */,
+				700000000000000000000019 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				200000000000000000000004 /* DenMobile */,
+				400000000000000000000001 /* Shared */,
+			);
+			name = DenMobilePaid;
+			packageProductDependencies = (
+				000000000000000000000B8 /* DenKit */,
+				00000000000000000000101 /* DenLibraryClient */,
+				000000000000000000000C4 /* Nuke */,
+				000000000000000000000C5 /* NukeUI */,
+				000000000000000000000E1 /* AetherEngine */,
+			);
+			productName = Den;
+			productReference = 700000000000000000000003 /* Den.app */;
+			productType = "com.apple.product-type.application";
+		};
+		80000000000000000000000A /* DenMobileLiveActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 80000000000000000000000B /* Build configuration list for PBXNativeTarget "DenMobileLiveActivity" */;
+			buildPhases = (
+				80000000000000000000000C /* Sources */,
+				800000000000000000000006 /* Frameworks */,
+				80000000000000000000000D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				800000000000000000000005 /* DenMobileLiveActivity */,
+			);
+			name = DenMobileLiveActivity;
+			packageProductDependencies = (
+				000000000000000000000B8 /* DenKit */,
+			);
+			productName = DenMobileLiveActivity;
+			productReference = 800000000000000000000002 /* DenMobileLiveActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000A1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					000000000000000000000A4 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					000000000000000000000A6 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 000000000000000000000A4;
+					};
+					000000000000000000000D3 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 000000000000000000000A4;
+					};
+					000000000000000000000F9 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					10000000000000000000000B = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					200000000000000000000008 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					300000000000000000000007 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 200000000000000000000008;
+					};
+					300000000000000000000008 = {
+						CreatedOnToolsVersion = 27.0;
+						TestTargetID = 200000000000000000000008;
+					};
+					50000000000000000000000A = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					60000000000000000000000A = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					700000000000000000000008 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					80000000000000000000000A = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000AE /* Build configuration list for PBXProject "Den" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000A2;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				000000000000000000000B7 /* XCLocalSwiftPackageReference ".." */,
+				000000000000000000000C3 /* XCRemoteSwiftPackageReference "Nuke" */,
+				000000000000000000000E0 /* XCRemoteSwiftPackageReference "AetherEngine" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 000000000000000000000A3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000A4 /* Den */,
+				000000000000000000000F9 /* DenTopShelf */,
+				10000000000000000000000B /* DenPaid */,
+				200000000000000000000008 /* DenMobile */,
+				700000000000000000000008 /* DenMobilePaid */,
+				50000000000000000000000A /* DenMobileWidgets */,
+				60000000000000000000000A /* DenShareExtension */,
+				80000000000000000000000A /* DenMobileLiveActivity */,
+				300000000000000000000007 /* DenMobileTests */,
+				300000000000000000000008 /* DenMobileUITests */,
+				000000000000000000000A6 /* DenUITests */,
+				000000000000000000000D3 /* DenLogicTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000AA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000F7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		100000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		200000000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A51900000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A51077000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		50000000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60000000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		700000000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		80000000000000000000000D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000A8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000AB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000D5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000F6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+                A51000000000000000000001 /* TopShelfContract.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		100000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		200000000000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		300000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A59400000000000000000001 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		30000000000000000000000A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		50000000000000000000000C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60000000000000000000000C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		700000000000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		80000000000000000000000C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000000BB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000A4 /* Den */;
+			targetProxy = 000000000000000000000BC /* PBXContainerItemProxy */;
+		};
+		000000000000000000000D6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000A4 /* Den */;
+			targetProxy = 000000000000000000000D7 /* PBXContainerItemProxy */;
+		};
+		10000000000000000000000C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 000000000000000000000F9 /* DenTopShelf */;
+			targetProxy = 100000000000000000000010 /* PBXContainerItemProxy */;
+		};
+		300000000000000000000012 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 200000000000000000000008 /* DenMobile */;
+			targetProxy = 300000000000000000000010 /* PBXContainerItemProxy */;
+		};
+		300000000000000000000013 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 200000000000000000000008 /* DenMobile */;
+			targetProxy = 300000000000000000000011 /* PBXContainerItemProxy */;
+		};
+		700000000000000000000018 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 50000000000000000000000A /* DenMobileWidgets */;
+			targetProxy = 700000000000000000000015 /* PBXContainerItemProxy */;
+		};
+		700000000000000000000019 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 60000000000000000000000A /* DenShareExtension */;
+			targetProxy = 700000000000000000000016 /* PBXContainerItemProxy */;
+		};
+		800000000000000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 80000000000000000000000A /* DenMobileLiveActivity */;
+			targetProxy = 800000000000000000000004 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = appletvos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000B3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_ASSET_SYMBOLS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				SDKROOT = appletvos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		000000000000000000000B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				CODE_SIGN_ENTITLEMENTS = "$(DEN_CODE_SIGN_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Den-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		000000000000000000000B5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				CODE_SIGN_ENTITLEMENTS = "$(DEN_CODE_SIGN_ENTITLEMENTS)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Den-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		000000000000000000000B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = Den;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000B7C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)UITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = Den;
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		000000000000000000000D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEN_PREFIX_MAPPING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)LogicTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Den.app/Den";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEN_PREFIX_MAPPING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)LogicTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Den.app/Den";
+				TVOS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		000000000000000000000FB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/DenTopShelf.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEN_APP_GROUP = "$(DEN_PAID_APP_GROUP)";
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/DenTopShelf-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER).topshelf";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		000000000000000000000FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Config/DenTopShelf.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEN_APP_GROUP = "$(DEN_PAID_APP_GROUP)";
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/DenTopShelf-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER).topshelf";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		10000000000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				CODE_SIGN_ENTITLEMENTS = Den/DenPaid.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEN_APP_GROUP = "$(DEN_PAID_APP_GROUP)";
+				DEN_SHAREPLAY_ENABLED = YES;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Den-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Den;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		10000000000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "App Icon & Top Shelf Image";
+				CODE_SIGN_ENTITLEMENTS = Den/DenPaid.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEN_APP_GROUP = "$(DEN_PAID_APP_GROUP)";
+				DEN_SHAREPLAY_ENABLED = YES;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Den-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Den;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		200000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Den/Den.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "DenMobile-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Den;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Den;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		20000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Den/Den.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "DenMobile-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Den;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Den;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		300000000000000000000017 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEN_PREFIX_MAPPING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)MobileTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Den.app/Den";
+			};
+			name = Debug;
+		};
+		300000000000000000000018 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEN_PREFIX_MAPPING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)MobileTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Den.app/Den";
+			};
+			name = Release;
+		};
+		300000000000000000000019 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)MobileUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DenMobile;
+			};
+			name = Debug;
+		};
+		30000000000000000000001A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)MobileUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DenMobile;
+			};
+			name = Release;
+		};
+		50000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/DenMobileWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/DenMobileWidgets-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		50000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/DenMobileWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/DenMobileWidgets-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		60000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/DenShareExtension-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER).share";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		60000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/DenShareExtension-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER).share";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		700000000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DenMobile/DenMobile.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEN_SHAREPLAY_ENABLED = YES;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "DenMobile-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Den;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Den;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		70000000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = DenMobile/DenMobile.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEN_SHAREPLAY_ENABLED = YES;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				ENABLE_PREVIEWS = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "DenMobile-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Den;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIBackgroundModes = audio;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER)";
+				PRODUCT_NAME = Den;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		80000000000000000000000E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/DenMobileLiveActivity-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER).liveactivity";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		80000000000000000000000F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000C0 /* Den.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1533;
+				DEVELOPMENT_TEAM = "$(DEN_DEVELOPMENT_TEAM)";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/DenMobileLiveActivity-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(DEN_BUNDLE_IDENTIFIER).liveactivity";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000AE /* Build configuration list for PBXProject "Den" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000B2 /* Debug */,
+				000000000000000000000B3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000AF /* Build configuration list for PBXNativeTarget "Den" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000B4 /* Debug */,
+				000000000000000000000B5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000B1 /* Build configuration list for PBXNativeTarget "DenUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000B6 /* Debug */,
+				000000000000000000000B7C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000D8 /* Build configuration list for PBXNativeTarget "DenLogicTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000D9 /* Debug */,
+				000000000000000000000DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000FD /* Build configuration list for PBXNativeTarget "DenTopShelf" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000FB /* Debug */,
+				000000000000000000000FC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		10000000000000000000000F /* Build configuration list for PBXNativeTarget "DenPaid" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				10000000000000000000000D /* Debug */,
+				10000000000000000000000E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		20000000000000000000000B /* Build configuration list for PBXNativeTarget "DenMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				200000000000000000000009 /* Debug */,
+				20000000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		300000000000000000000015 /* Build configuration list for PBXNativeTarget "DenMobileTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				300000000000000000000017 /* Debug */,
+				300000000000000000000018 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		300000000000000000000016 /* Build configuration list for PBXNativeTarget "DenMobileUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				300000000000000000000019 /* Debug */,
+				30000000000000000000001A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		50000000000000000000000B /* Build configuration list for PBXNativeTarget "DenMobileWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50000000000000000000000E /* Debug */,
+				50000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		60000000000000000000000B /* Build configuration list for PBXNativeTarget "DenShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				60000000000000000000000E /* Debug */,
+				60000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		70000000000000000000000B /* Build configuration list for PBXNativeTarget "DenMobilePaid" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000009 /* Debug */,
+				70000000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		80000000000000000000000B /* Build configuration list for PBXNativeTarget "DenMobileLiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				80000000000000000000000E /* Debug */,
+				80000000000000000000000F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		000000000000000000000B7 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		000000000000000000000C3 /* XCRemoteSwiftPackageReference "Nuke" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kean/Nuke.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.8.0;
+			};
+		};
+		000000000000000000000E0 /* XCRemoteSwiftPackageReference "AetherEngine" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/superuser404notfound/AetherEngine.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.81.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		000000000000000000000B8 /* DenKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DenKit;
+		};
+		000000000000000000000C4 /* Nuke */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000C3 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = Nuke;
+		};
+		000000000000000000000C5 /* NukeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000C3 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeUI;
+		};
+		000000000000000000000E1 /* AetherEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000E0 /* XCRemoteSwiftPackageReference "AetherEngine" */;
+			productName = AetherEngine;
+		};
+		00000000000000000000101 /* DenLibraryClient */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DenLibraryClient;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 000000000000000000000A1 /* Project object */;
+}

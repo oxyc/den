@@ -1,0 +1,15 @@
+{
+  "id": 550,
+  "imdb_id": "tt0137523",
+  "title": "Fight Club",
+  "overview": "Synthetic overview text for the fixture of movie 550.",
+  "tagline": "Synthetic tagline",
+  "poster_path": "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
+  "backdrop_path": "/hZkgoQYus5vegHoetLkCJzb17zJ.jpg",
+  "vote_average": 8.438,
+  "release_date": "1999-10-15",
+  "genres": [{ "id": 18, "name": "Drama" }],
+  "runtime": 139,
+  "status": "Released",
+  "homepage": ""
+}

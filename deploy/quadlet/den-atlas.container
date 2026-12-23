@@ -1,0 +1,49 @@
+# den-atlas — dataset addon. Serves the derived feature store atlas-data (kept current by the
+# atlas-dataset-sync timer) at host :8081. read-only rootfs; reaches den-embed by name on den.network.
+# The dataset lives at /var/lib/den/atlas-data (absolute — Quadlet system units have no working dir);
+# provision-podman.sh + the sync timer both point at that path.
+[Unit]
+Description=den-atlas (dataset)
+
+[Container]
+Image=ghcr.io/oxyc/den-atlas:latest
+ContainerName=den-atlas
+LogDriver=journald
+Network=den.network
+PublishPort=8081:8080
+EnvironmentFile=/etc/den/env/den-atlas.env
+Volume=/var/lib/den/atlas-data:/app/data:ro
+# The JustWatch catalog rows, kept across restarts so a deploy doesn't send every row back to JustWatch.
+# Writable despite the read-only rootfs; chowned to the image's nonroot UID (65532) in provision-podman.sh.
+# Unwritable ⇒ den-atlas reports it and keeps the rows in memory.
+Volume=/var/lib/den/atlas-cache:/cache
+Environment=CACHE_DIR=/cache
+ReadOnly=true
+NoNewPrivileges=true
+DropCapability=ALL
+PidsLimit=128
+# This unit deliberately carries no auto-update label. Updates go through `den-update`
+# (deploy/den-update.sh), which proves a new image serves before pinning its digest in
+# <unit>.container.d/10-digest.conf. Podman's own updater pulls `:latest` and restarts with no
+# verification and nothing to roll back to, and would fight that pin.
+# den-atlas bounds its OWN drain (DRAIN_GRACE, 8s) and exits; this is headroom, not a prerequisite —
+# the drain is deliberately sized to fit under podman's default 10s, because a new image reaches the
+# box through den-update while this file only lands when someone re-runs the provisioner.
+# It was 90s, sized for a slow blob download, which was wrong: the app had no deadline of its own
+# then, so one client sending half a request head could hold shutdown for the full 90s, making
+# restart downtime a function of what an arbitrary client did with a TCP socket.
+# A ceiling, not an expectation: an idle server exits in ~14ms.
+# 1g: headroom over what atlas holds with every index, the facts and their people, and the rail facets
+# loaded, for a load or a recommend burst. It was 512m, sized before the rail facets existed; that blob is
+# ~50 MB on disk and parses into far more as owned Strings, and 0.43.0 OOM-killed in a restart loop at a
+# 513 MB peak. Still a ceiling that catches runaway growth — a new data file should be measured, not
+# absorbed, and this one was not until it killed the service.
+PodmanArgs=--memory=1g --stop-timeout=25
+
+[Service]
+Restart=always
+# Above podman's 25s, or systemd's own stop timeout fires first and the container's is never reached.
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

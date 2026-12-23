@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="plate"><rect width="64" height="64" rx="14"/></clipPath>
+    <linearGradient id="light" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffc46b" stop-opacity="1"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#plate)">
+    <rect width="64" height="64" fill="#17191b"/>
+    <path d="M16.2 64V33.5A15.8 15.8 0 0 1 47.8 33.5V64Z" fill="url(#light)"/>
+    <path d="M4.9 64V33.5A27.1 27.1 0 0 1 59.1 33.5V64ZM16.2 64V33.5A15.8 15.8 0 0 1 47.8 33.5V64Z" fill="#f2efe9" fill-rule="evenodd"/>
+  </g>
+</svg>

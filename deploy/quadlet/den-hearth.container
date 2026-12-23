@@ -1,0 +1,60 @@
+# den-hearth — Scout (streams), Reel (trailers), Subtitles and Remux (HLS remux + GPU transcode) in one process
+# (oxyc/den-hearth). It is the only unit that serves them (the separate den-scout, den-reel, den-subtitles and den-remux
+# units are gone) and each keeps its own host port: :8080 Scout, :8092 Reel, :8093 Subtitles, :8095 Remux. :8090 is the
+# same four under /scout, /reel, /subs and /remux, with a combined /health. Those host ports are den-hearth.socket's.
+# deploy/README.md "den-hearth".
+#
+# Same shape as the units it replaces: read-only rootfs, no capabilities, no-new-privileges, uid 65532. Reel's deno
+# cache and Subtitles' sync scratch live under $HOME, a tmpfs; /tmp is podman's read-only-mode tmpfs; the four services'
+# state goes to /cache/{scout,reel,subs,remux}, one host dir (/var/lib/den/hearth-cache, owned by 65532). Its env file is
+# den-hearth.env (render-env.sh): the four services' own keys under SCOUT_/REEL_/SUBS_/REMUX_, and
+# nothing of atlas or den-edge. The GPU is a drop-in provision-podman.sh writes only where /dev/dri exists.
+[Unit]
+Description=den-hearth (streams, trailers, subtitles and browser playback)
+# Its host ports are den-hearth.socket's, which must exist before the container starts, or it would start with
+# nothing to hand it.
+Requires=den-hearth.socket
+After=den-hearth.socket
+
+[Container]
+Image=ghcr.io/oxyc/den-hearth:latest
+ContainerName=den-hearth
+LogDriver=journald
+Network=den.network
+# The names the four services were reached by on den.network: den-edge reaches Remux by name (http://den-remux:8095,
+# render-env.sh REMUX_RELAY, so that its address stays a trusted hop).
+NetworkAlias=den-scout
+NetworkAlias=den-reel
+NetworkAlias=den-subtitles
+NetworkAlias=den-remux
+# No PublishPort: the host ports (the four services' and the prefixed listener's) are den-hearth.socket's, kept open
+# while this container is replaced, so a restart queues connections instead of refusing them.
+EnvironmentFile=/etc/den/env/den-hearth.env
+Volume=/var/lib/den/hearth-cache:/cache
+# The optional wake controller exposes only this mode-0600 UDS. Its /state pairing credentials are deliberately not
+# shared with Hearth.
+Volume=/run/den-controller:/run/den-controller
+ReadOnly=true
+# U chowns the tmpfs to the container's user (podman takes no uid= here).
+Tmpfs=/home/nonroot:rw,size=64m,mode=0700,U
+NoNewPrivileges=true
+DropCapability=ALL
+# Scout 256, Reel 512 (three yt-dlp + deno + ffmpeg downloads), Subtitles 256 and Remux 128 (MAX_ACTIVE_REMUXES ffmpegs
+# and their threads) added up to 1152, rounded to 1280. A fork loop still hits it.
+PidsLimit=1280
+# No auto-update label: updates go through `den-update` (deploy/den-update.sh), which proves a new image serves before
+# pinning its digest. --stop-timeout is headroom over hearth's own 8s drain.
+# 2304m: the four services' separate limits added up (scout 256m, reel 1g, subtitles 512m, remux 512m). One cgroup shares
+# them, so they do not have to peak together; a cap, not a reservation. Reel's measured peak is ~203 MiB per download (three
+# at once), and a transcode's ffmpeg holds the GPU driver and its surfaces.
+# --no-healthcheck: the image ships a 5-minute HEALTHCHECK; no addon here runs a continuous one, because it keeps an
+# idle box awake. den-update proves health when it matters.
+PodmanArgs=--memory=2304m --stop-timeout=25 --no-healthcheck
+
+[Service]
+Restart=always
+# Above podman's 25s, or systemd's own stop timeout fires first and the container's is never reached.
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target

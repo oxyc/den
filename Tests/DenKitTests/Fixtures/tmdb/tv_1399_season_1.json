@@ -1,0 +1,8 @@
+{
+  "id": 3624,
+  "season_number": 1,
+  "episodes": [
+    { "id": 63056, "episode_number": 1, "season_number": 1, "name": "Winter Is Coming", "overview": "Synthetic overview text for episode 1.", "still_path": "/wrGWeW4WKxnaeA8sxJb2T9KCY0B.jpg", "air_date": "2011-04-17", "runtime": 62, "vote_average": 8.1 },
+    { "id": 63057, "episode_number": 2, "season_number": 1, "name": "The Kingsroad", "overview": "Synthetic overview text for episode 2.", "still_path": "/oKbHa9hjQjkFqih7DsHsCJh4S7L.jpg", "air_date": "2011-04-24", "runtime": 56, "vote_average": 7.9 }
+  ]
+}

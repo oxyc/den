@@ -1,0 +1,10 @@
+# Shared network for the Den stack. netavark + aardvark-dns give name-based DNS on it,
+# so den-atlas reaches den-embed by container name (http://den-embed:8080) — exactly like
+# Compose's default network did. Quadlet turns this into den-network.service; the container
+# units that reference `Network=den.network` pull it in automatically.
+[Network]
+NetworkName=den
+# Fixed because den-edge's address is a trusted hop at den-remux. Pinning only that container leaves the
+# rest available to netavark while keeping an image restart from silently changing the trust boundary.
+Subnet=10.89.0.0/24
+Gateway=10.89.0.1

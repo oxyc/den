@@ -1,0 +1,1164 @@
+{
+ "note": "assistant_open cases for the TV queue copied from den-spec vectors/assistant-v1.json (den-spec 1d4bbf9), each with its exact answer",
+ "cases": {
+  "a film played on the TV": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789996400000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "queue": "tv",
+   "sealed": "WgQasd5ex0nRvT0hYg5xK_oy8KWNW1S9h_feHmWcaar0YLf-FTqkwc_EousfGXWN0r5FFi_5I-Edi_JxMjVSLlZ2vvNrDwUyBKMGmFZAAEhBTQ_HD5hJ_4qBsdh9qGj4ZSEClgwcfN0Sf1k1KlfVGxMTVzIaVvs0tW5MAIoMOXmFnm0kxd8kOxbX8RNjrxGipn2v1xbd6P2kq_jMINp7CppdYcrGZzh0m78x9nsO3QDJkJoHwkiMfxm78oOTtn3HDEQa114aaebHSCv6RhgbGQj5CL8TYsDLzPnUt1BcunHNce8Yj-PEq1_M2f7GEg-ZwOtq13kWk3kdpFCrgHyg4rIPOHHbCwtmJ0DPG0Zrip5_-HF-Y2zoXjpxmedwRwlVRClpth6REaBXK-MUurgcqwmRFrWfk9ajFadAKrk7nJMEpabVIYI8FzZ68cG9Zg-JBAewwAR-R-fdjxQKmeZS7kWCeip2Kn89KTLb9h0t1I8MgiYFL56LjQLZF7YARqLHv6z9rhbnUuJOVXQx9IVduqgx95NRMgfUj6bNLp8IILBMhFQ4flNQoPoCItTAud7P_Qd8anEvr7aB6XV7MpiFjHFf1mkyOR7wcbXImFJMOneebYw8O1D3980jbzfbOvmHczNyMXwLhPFdA0U2-Yq6udGhvxRtM3XRmNk-T9kZ74zaa_MIyR3tN-JNkowfJGCWryr1j6jEoIeuof5oozWpXZicffdnXoQFwHZrKgk9XmgK_Mydr0svughKv0lz8uHRUQkgbCxEHVqlvAbGv_uHt7ai0J0alV4KJmVyYAGA1st5WiDVcIhr_25a01-IMa7wl0DbnderzK8n_H4M5Gqh85PkLYKwTbEXhrloXfpbTCZNV7haixZzgug4YBKM2hS__GBWD9OTaZtp_MGX8j92XkhLkr21Yyv1tCRijtWWy9yDrMNhisAlN-G5EeHigf7GS4naSye_nLzY7WsvYGyx47m5VcLrAwq4DA7kv1VvLEcVQ7eeZtVOFmcsPGtwJcUJej0DVAlAEMM9Ae_VXdL03Omr0GRo0ax5n77tpHmJVpgx_XNqrLcKw9o4sJlDiSX_ktnG7A3IbYdDsNROVYwF2695YcADoDIdMSj1lhY6dBSnL9vSnA6vcqY-M7_phfO4ChXjhW6SsEZ1bJAVh4L9GC7oCsTZobXz32R4AVbz9WJVHf4BZI6eJbhz-VoDE4AZZbxjttF8WoLx1y7_TSMFuPoOq1I4RegTv67hSzcPtfDgJ0OoaEnYMiqz_Rqse3b7HjiVul1Uj7Y1zZmsehRd5XL_PIqVfV84FAed139G3ySKNCWYHrwJ6eYiu_UtETGroSzItusG-ZFFzPEkaJNeupWm--Ey0dE_9AtnrwfPTWTH6B5rZCOPOCoaCR4lgN3BxVuix_APCJU-HGDaJJewKgI7nVuoJx9NBw96e8u9dlIV6bhB7wEhU7y6-4VwgCazfg-pV90QO7jcLTDLal9MOa2R3-nRZ1y-jOXOc2v2Nq93sjmxQ3HeDfGiNBnR1HED0cL7j1VWHJuHFLtKeFSOQoi2kiN8U52lte9Acu1GLrFchqX9tuE518T5w5WhQ1ohUi1ZB2UKKRUO8tLWSU-tCJIXfsp46IXBxIL8Hn2oGRwMA8DGaS2d35UOngSgiQB89AkQbQtNROS5FbIRr8RrYMz5n0R--O1Hs5nNtLcGihX1V42TdV9jcoPqqBXb3EMAJn-0Nog1O0Bat-Dt-Dj6QzotlmGkQ1KabbFAp4AqH_sMhEVzS_rihXDFvORUjiSXI_mpUVKyf89tIgmXvc7wl_B03g8M8obJ1OVjjFGWm-Ciy6xg3fL41dKqlPCFLF3n5A9-DQgy058_21s3PpAxZmc",
+   "ok": {
+    "accept": {
+     "args": {
+      "title": {
+       "id": 550,
+       "type": "movie"
+      }
+     },
+     "at": 1789999990000,
+     "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+     "id": "107c3e7a7ecd1378edde305f069e7a0f",
+     "op": "play",
+     "setting": "107c3e7a7ecd1378edde305f069e7a0f",
+     "stamp": [
+      1789999990000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"applied\":1790000000000,\"at\":1789999990000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+     }
+    }
+   }
+  },
+  "a series played where it stands on the TV": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789996400000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "queue": "tv",
+   "sealed": "G5qh27QzebnBq_VfifCOVTi_Mn6QyDU479j3n3BPKUA2kEA8Nhgmm2Kc_axnmF55Hpeaxzo7ML0ROdem4HOjsGgocTf4VWg76Cjlx2gfdkRdF03gIaYI65ORKKzqE5xxS7skLnrs8cpKI5yG1pV_AASwxGRjafyFjKkSP2JRPOBPdrH_TRwqF2fYlDZdDbqMDDKchgnnQG4Tb_WcB8Eb701DLzpyyWYGJSfkFyUyAIWJVEA9gmwbNusHklWRfFaNAZ_rhSzw77TLbQHA-7rkgLdxKwP9IXW6oWfji0wekMoNOCEM6fmfsE3tFSzW7mgZ0gc3befNeP4l5PaOuwnEQj3d0LA_4N_UB6_a4HWamX6Skm4C57_nLuYw4Mn78-MmQPnYRsDajJQT22OJiZyQZHN_S5ByXzG0vZZ98EVSewOTa7W6XGI87RrhB9WHIF9DSbqJhuOacpIVJfSqBkWjAkM1IZ4QU6Pl6ZA9y7XsK5xfo-mfn4xmZnaJrt5Tt7Vr8Ym9z8m3GVk7MomfTn9EICGqSGkzkHNqMiNkrKu9_CBgiEpiUUX1bP5B91RDe8rOclvhZ-8tyhaqVvyjPkz1YoQSpS2rw9giwSVFsQurdZHjPDJu8pTk_tf_pXe63xZqK-xB9bkqlyN8mKPky22UveBA5BJO4jI3vTJUKxi-ATWQ5KNeTOtUS0xIJpD4oXQ4tk6M_mW9G5lkj4kKHi-BLoUX_oShHByKTSxEJupRuiUQu9wBavalUWZxOw8YXKDzEIEULgTwlF9uUEfEFkBhH5jNfNlBG2xcqLWogdM4k9BTQYoYZ4StOHovBXFjo1bQyfX2PAlorDyscysPnomW492TZKJnZ4DISlTDAswMYJ43LZzHmA1rkk1SaCyp8GxFe6XwMNmUpp6NukkIhRWpjb7NrAomkZHLo5h1vgr4bNmkjF8C8YQjaxwM8rNUDiqi9Bexf2aVRD0I_f31Ojow4PMfUUqwiAei1Of4NhJwbnbC3GtQza102v2bRKvULFr1jBMeO2_YHs9Lb8zQaRNuR6pzjVSsyT_f6EFNeNV4uoPf7dKdt9OceBN45b2aBiP1b9JFM_CNkKNPBwLEU9EY0RE-mevIUzkWrOZBHS2_EXWtT74w1bSU-5_7AgtqwAJ8mDp_0rDvSmkYxSyToZpwJSKUoqW3-_IwxhIRF6XaLLC5aLzJ_4unyPYOYXg8WglufKh-V1_OlpF3LJZCWJnSrragqJs6wKhpuafbT9qVATsSAlim-NL0Ig4hhz5ghydFhKgYafJzJYrG4v0UfC52fUt_zqZwBzJCM08rN6i4-PXAll5aR27VtD85vGbskcsfYYfdF3MrgsPZgtOzTiJZzEx8hH7YsySgVcYX_e5UzND4MsBQu1qkv2l2cZDJlnCADAL8pjUAXKT0PXJXtINtbA4QUVXomW2RlT_Ox18AJUxw66coq7bNREtK0UsvaNOn8VP32eZvVwKXfGrSKXxJDqVCdqZb1CNP5PFPa5APUyfbOmxae7X7RYXF2nfGUPJ0d73at2_ssXhHGfoSOfJuJYr5Ky4ed2zxB85Xt8mMX_4BFBjs8tZa3XRoFkcJ_Cq4aPP7nJlFHW6XpkKbw-_J3wnVkS4HZHEQQcPJXTdi9TcUaFACJ5bdLtqbLCzcjSgKFtCRrtNZ0nOvNaKgSwWh91-s0j7YGe46T3wCqHO2KovHruaq17oH6jD4QRb7bQxR1yf7Vs7uJeRZgAeKA1GTQBnSYrXKQVCmA2Z-RWMoKLyNMcmFYMrUyr-J1riGONb8W67ys03auG-WgJdwuqZSISZ3OGqo3n7SR55YWCyU46pM3SCWCVp55JwFM0gYrI_B7RXx2Y1yecCPfJDdbeMs",
+   "ok": {
+    "accept": {
+     "args": {
+      "title": {
+       "id": 1399,
+       "type": "tv"
+      }
+     },
+     "at": 1789999990000,
+     "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+     "id": "8b45daabe0e240ae8be0104bdfab8649",
+     "op": "play",
+     "setting": "8b45daabe0e240ae8be0104bdfab8649",
+     "stamp": [
+      1789999990000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"applied\":1790000000000,\"at\":1789999990000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+     }
+    }
+   }
+  },
+  "an episode played on the TV": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789996400000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "queue": "tv",
+   "sealed": "Gh7sa-4jKqFHkxO4td3ROh7P2Qf6TJ1wdwQgshT37I-XbilYmK7bqzIcMnBNEIgP4YkbsGfGs3kJ2qaykkFidkgjHZEUe-Y8hb-sN4K5HBzmjj-OGxTXIohb8Mj27JEHxBnT8dHRScLY2CFGx1-svnECNNuiAiW-wE5bcl6B5-J-f3wiVixzsB7jewSbGdCB_WI4X9zvcgNp741u7Tji3s-ZF96nroYV5PdLKgpmKDoWHjXiY2Zu6YPioWaxrXdVbL5zlQSSQ9NjhMljcQrRbIuPSK_QH2mCv6CpU0VRcVvpIE5FRqfqy5sJMZimxO0gkbLFMKr6B7CPyZl-pyztoj4DJ02WgDE5cPdRq22wXrPtOFtMvkFaAeGpwF3kqjPI4I9MOsWVd-kJl62JHRWk3J67pEJZavCbXhl1Wmu6lB_jdLLV0nBjMOa3iN91ODmUFRt2HvqwRHXnO0X0WLgN8DFvlJtBGAvrPODChEr0UXdB2ni6GY_fBAfS87S9xNt6cactUb-O0dNavxfHMmVF_DOTp9XsRSAt4_StDkoAbR3BQV2Wndav87GLUXee-UF7SNrJcvrGjH1USBLXeBaHksJt818VtOrAPJxUFggiCvSLKwPmlfwRnoY_j5EWf-5mMcXZHiKtfdebDP1rL8ZwY3ystu4rSo7mN8R_zM2DvntjHpgK4Npg230S61xGnu-F_xc4OS-lbD3jflLt04Qe-WLtIsYKc3r8OgVRFsqzluO69ay9T3ol16PYppOE1LwaakRlCXIpLm74NQCWRLClyeQuT79kDj1DZj03E2W0yPDpeLTi64K211G4sgPx8BhOn-qfJlIccwJjBltuvN3bOM_RA69SoElbTh__tJZdHk-C-wPKDFvHhlxhL_3RJfaNWp-FBg5DbjStTizpmiop2SlOrMnTzy3xAz7PlgghMoeow-yDaBIQrsmNvy958axMOZ0FYxlwefiYsod5JdAxG5O2c1VzyCft5KmipOP7GCeYOdfYj9a_EDrwUXBvO_kPLm8v8T8lwwI57sYIQjxQWRTaD6HAvlTAQrD8OB6boXo_gXYqrWnlElonSROmCTsQT-TPKF_2TjxHNqi7JHVLxMllE9BkdC-e2AVps1CxOy6sIQfRBo7JwTZQkF5FXBFOMrvpeJqaUdtEp8vmFlYhITsRmdUK7jPNcncRo7ZgmAKV9kJ-78bXRsty3E-bi-XwZiyJDUwg3r9j6NaI6CRGUE3oXigPTDUEsxJTfxah3FIlfUyNn3RkzxpHke86jf5CNTEA-pFZZERZKKl8Q87DnoTD14syaBIbbTVXNDhB6j-72cbn7nZjyufV2-cm9c_Wt5O9t2SOlQOt4ECcXYnTAjjQuoZpAucJQFnlKE6aAKKBhgVr3TlT4C0pfydBZKs-Jl9FXPJdmGimKo82NlRLtW2Nvdp7IshTeoNxfb0qQ8SVFJHr1PRc-QMakQabKk1f5Flne4VbTI1c8GmU4yLOAapeUNoHI9x3sonriDuXynwh85gSwThhGwLvCNa3xCN1EQYKufVgPMvsPE_AnjZ4giW0kajmk5BrgyYnGBxoeVk_Q1wLCmIh9XL4WrkjXTc2IJh8YsecKnSfBJNg_pK0TcRRQH-cd6kuVOAyDpfvioj5WcvKhSZexGzV2d0ppBCBh_sJBbNowT8eMeSPQYxsvk5rGLtfQ4SgeJjnn2draIBznSdBPKKUhnv-yjj9IQJ-bGgM7yEsjodxCqMeCHvIBQEFoGkPue5kr90N6DcaAGO7qSxgl7_tDkeVB6mPhEfOgckYN9AVeG5FJkd5diiDx2xRJm4PnNM54-biDMNuQkG7z44jJOc6IIJjE9jbtOawchqUe6trGz9A8gqMcGMep4kF_OLnqHAC-WCp-3QWAnNtcgPuy5k",
+   "ok": {
+    "accept": {
+     "args": {
+      "episode": 2,
+      "season": 1,
+      "title": {
+       "id": 1399,
+       "type": "tv"
+      }
+     },
+     "at": 1789999990000,
+     "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+     "id": "6713a8b33cad6b3901ffd1777962892c",
+     "op": "play",
+     "setting": "6713a8b33cad6b3901ffd1777962892c",
+     "stamp": [
+      1789999990000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"applied\":1790000000000,\"at\":1789999990000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+     }
+    }
+   }
+  },
+  "a trailer played on the TV": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789996400000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "queue": "tv",
+   "sealed": "AiudT05OGSvFyNuP37ef97WtQ-jNhk9fRIEoXxu0rS6_IbaL7nbzRkjzbdirJiNSrkcsdNjMyh9tMDDYNpf7NtnzRUnkQw5nCTvQ2MqShw8l50P9A3hvoX3H5dYd1Cfdpe1KX5vAxmbH445SPbX6TSFGBFUhJzxoiDXVB5jiwn7swcBpmsmoak4BFN0VD9GtcJ5m7Kg5da4orX4IYLm9MUI6vYmv0H3E5vUEOrFmkcnc3a-YXu9FuuSuPdzMtnOmmPUknTflxp8cokKolg3c7XgNTxPKg_g0am0yRrGuPUJRFxkORQTjWg2keMcEe6JTHHmqD__hxWWiDsH2fzNerIlgZoydyfBXGMPDZIZMznkFfsFyqlK-Z8j4m2bTJG7kRJ4CYA21vhzRxW6grLNYMeWWXiEywLnjebcbcjwf0xTg-AX5NMbD0cNA5wAKOA4dcoeaFAr_SnNEQ6m43Y6eb-0_DwmR-7PKUh6ulmTsGBvUHqGFWybH8Ii0NUnBsfPMuBNuLmHKl3LmStKaehLt5cbmefNFbj1D_SZrolwTadHXOKSfIhUzxw04PEMWnCiRpXPbltvR5Q4Z8rObH8NoXkYBNk6i_Ps32F9Jp-kIMMgR3d9bjI6k_bTEyereeaJhH-iUmB4Am2CJBJOl44XpRNO1ynNAmNccClci0KEKT9wieYNaIcbnJRndJSHIlRBRxbp8owDGVv90bXzfEGs_rbJ_qTt3DoWpgpKKTRsxkKlcCxWK40ndXSHmnZ7xVRciMGaqZU07L-UumEj-Nxaq54ICeEe-BR4HN8J07JfJ3iBiNNOIY51e7qAiFvGHVl9m1btlrESLOrK9FLQZVRxI9xlUpKPhtuPIkGGHpKX_MmvBmdUTWv8cjM3c9zFpKDlg5hFE1GWzwusx8PTMv5dpwTBdwb6FQTiWlupUOobIuXANSpdCMa3f6nHoXiFFMM58YoPlSj-G4IL8EJbIIxx5OamVSyxXpiM1mIuhi2ppN4Yh4fFiI-mbL3u0CQMQhov40qAXD0GtaUyGAB5NV594akacuvem771-JqALHdEFnuOV7VqXgJtK-hJhdBH0mv7ScsiYBGedBCdxSU-aLAr0wwa05L23Qpx_qgQIQBtNQVruDPSxvBT5qeFM9SArNLYvhCfXohcNNSZbycSmn2c8f5EMtDTEkGxc0MY-mE8qaEFVKSdTClvvDpWgYXOlzPxpPm6x87eOXtzpx3ea3i_YDcNsC4P2rewpXNnX-3Jq_gkY5IowX0cIctQkYkbxOmFB8eSbX94h5HXFSjMZwcpDMj5mb81MSBDBXABa6OYy2e-V4ih_cM7H1nX_jjfgswwCE71ju7iZzJSJC83qKBVgAjhmw4_AK2-BM3IvHOptN4XdMXfTKnT1QW5MoNAwAdHTs8GwDTbw-zsZpWTPfwaFGP9Qu20k0qW7k2D8BoxA-BP8uY06k_bHFm6FMHur2SbIKTWgEdHmtgqxwHzZHRh2S_vjQb4j15TucZuygtZR0igdyZSMWFGJOcs3VjV4xp8BVbh8Pqb8P_KugVrHfrFRDu3RKdmW0kRkTag9ZltQZ3tvhDLk2hXxGd2rfZCs9zKTFWnTwbpnDx56WNAlTiCPD_imxIJwxcQ9pWxziXopA2lMVM1X8J7-D368136Sm8Nxxh1LpcplzVuj1vwVkSJxeyKx5MYa9dnmIVnSK80VdHz35ihxAAJUyKSOGTGuQb8AaqZrMQL9RqM0UV2sLweGJc94pQ7XUgLUgMk7R9JAO3Ery-9EGtgE0S6lXF0B9xT_Sf6uHUxuWc6Nuz3bKVw82x_z37-L8xxHUyHyHPjyvYzk-egInATCUhYCMd_JFVWLFiEJSQm0m4RQN_Yxpeo41TjW1IfEJsO0Fg",
+   "ok": {
+    "accept": {
+     "args": {
+      "title": {
+       "id": 550,
+       "type": "movie"
+      }
+     },
+     "at": 1789999990000,
+     "grant": "d7047d7faa4c6f77e1919c132bb6bd9f",
+     "id": "07a2d72847e9c3d565818cad7a85bf6d",
+     "op": "play_trailer",
+     "setting": "07a2d72847e9c3d565818cad7a85bf6d",
+     "stamp": [
+      1789999990000,
+      0,
+      "a1b2c3d4e5f60718"
+     ],
+     "value": {
+      "string": "{\"applied\":1790000000000,\"at\":1789999990000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+     }
+    }
+   }
+  },
+  "a play more than 120 s old": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789996400000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "queue": "tv",
+   "sealed": "JNFXkRlI7F7G9XIDerTrNobR06NIjBNHOAn9Ry-VL7a3hxPys0qQE9_u-UqNKDn0waG5SEbgq0Mm6qlFKX4W-6ZUVr3t_3_r4j5sg3Vv59G32U6KoC7-oHxbqIFCbSeVr8cb7VXkwL41qFG1G4cQri5CXCNxRoxpi-v3PwINGvLYiNKDoc15fua3MrzhqqFeeSGoK-T4m1YNz6qXS5xWw1PMIJiaNpYUbglpndCS3DYBfX8eFI02czjiuGqV0cSenOsgphxxkLjLkwLZ5kFgtpXnKqW_y9LmvuF1C7EwuxCSmIvmhSB3mc5G2G67mrSXXoVsZDLI305JbKMh20cAk05nNf55TMhiL0QVrZKqotcYH2-fwB-ETzbPz5fIkBrIGy7FWRhD3OQ7wvqvpepxBEPw3Ydm2ge_egmSumCTCtCN1SXTxnyLCp7zKX6XPcSJBTE7C65CN70XT3AUoY953cVqkl-uSKjfGbYco_gxNKVDEA3p-8QJtTxd_NvDvzMlIEu-j4T_WXGKLGzfphI_VXbmKD9zgGmk1QC0SZZPo-ocu6cNe_vG3t52alCIIXjgZrQUh9uq-ezEpS8GIPJGQmJO25zFyqqeigdqybtcWtPY6hr69fxpSN89H70oknTFyi35bAWAQ3b8ia0m0tMoTLu3DJA-pqBfMUC7ZacWeMLxViRgJimHcv9WWncPLnK8TNuV6MZXyTXxjojmahXIKy36_ruFbJiDgAEtPJdSvcKBsLDVIF5jSZn8a5k6Jqsg7sx2WvuFEuOmHFX5-l3WBrKYB_NJy0D7Nl4E0OLB4NSd80Td_QGilKXJyG7TrABcdCi7SCrVLqBi4Q3k5VGyCl4_oMghXuo1JtSkVsJ1JMzeMDyy6rcvQ60rOsE9usdOi2cR9nF2T0YS90LEaFACfmUGLiud2r4Dw95_VVfdn2HcpFcbQURc4noqE5FbHfbjWDbZYDQUukTv3dbxzsXpLkJ3t44EYtU-Qh3BtxXDLOUxPsgvYcHD2dScNmUg_xQiA5YYA0jrx5r9BZ5My7J9qvU4K_Pcwici0TO2nJNlwJTMSAq_ZU3k03s8dP7uhSLCBjybTwsehEX9zvjvOYmxerrJTVnmmg2nWyc30H5sUn4C_ZIlRGTq_95s5pbAtev54dCOn9o6T-2q89cGRKX78MEz38vGdaiVgBBFRNvZqNihlXrQaj8Ur_g0kPcgLlf_l9B_ubJr7CZh4_rq51YTHVcEcdlQ0gB-2qk69cWnKX-IzhXdc4YuCaUIL9UjbBwDUVtJd2NGmlJA75haQll-LPIDnhIslxlUZy1DUwKXojUnM3_eY_I8OeCy0ss-USzibdp1pD13Zrm84jzNN2aezXDpge4vFI6lgj83k7PlYL3N-ILtDn_vJ6QEX7BfEC528rlMO3WodHilmYK3n90tBSbIwfm1NXTxlenKfYGSzOdiutWnego6ky282ZGgHPP06kYgX5PRHXmH6OyQ18cpFaM_8CDE5fG7LL47s0_MnTvAeZkHVzmZh7BVu73b5y4Ws4H_bTLbsZ0s0-euBdBfXmFn7Q8iYYcjvKR26wg5uQ5NgMG1RstuLkYxe2l2-piMDAMr_4VRqf7Ai6WaWqRiMh4lTTqE0PAmN8FWqWcclCAusFQhSn68O5sBana9rHvd9zkPue7QP2rpjdtWnlPoakQ5OItmBU_SVjOULVejatKw5K6m6NH8kAq6q-G2BVB8OfRp-8x4xsUI6z67ou69YV_O_b5s_KjLYe32iXO1h44qk7JMv6LQZRsEVv2LDkJs_zpglRUTSyF400CkA6fe2ArzoFYEAdPJdLBMRUE087xUlZYcoSTPxvD8-SuL-SoXQqdhf11LN8GLNWNmESUQwN0",
+   "ok": {
+    "reject": "stale"
+   }
+  },
+  "a play made while the TV slept": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789999980000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "queue": "tv",
+   "sealed": "CJOJNUqgXcHk9D3KH8qiR-DfCJc_46yVKGDPjUdPMBb2-02aGR4pCdTlydaE8xdSyIRi7Yog8mi2wE-a-3ailG8cN4oNx1ya9A8-6zvYy6uEIc4ONr9wq4adJxcYD3fMmFl44VUKfH0m6Nc69yiBNZolrtmQAwDCpW4tDN-gCaB32GBr76KigcSkTuflfGz9ODGI81FI25lttbUZixfJRJkzeJ7RSodTugDhT23xj-Mwkg6nJJaOb3SoN0Iv3JhB4XgFU695BNo4NwOcIG2KaXQq-3r_7I_Ozxd0p6RKwzQGkdi8cE6u37qNir82Rvb-qescNio7NaM6RmH4Qy-VCklBv0UE9G0F1GHY_4_0EIgZTny9E_4u-tx63YyOarbo_KuZSs5rtnm3zxLiYgE1RnLDS0vR0n5w6WvwtlckrQl-59oWnAeRnZkCGAAw1FikIfYYYVobRzSBf6CfSNb4Xac0MhmqNApnx1iQLjDH-MUnY6HhZM-8LP4bTTggtzwwItS1l_gqOTmzWgkh_Cwhdol0MSnKA8g6rDwHHEZTcVDHnB3OLrl36JutNhrlS33H9HLB3pXjXxy7Rx9s4mdXL55dBdU7l7auq8C6ndu4ZREoRuDiMYI_VcZzETKgXApfq7eCfuqdROo45Ryz2VC5WoK7zIMn0ILvujJyODPzHczHthfcSQua9Ridjdq1Wju5MzQWM91zofXC5ZkfcU1wHqK_FJOci0SUVh6Z3En_aaAqTVWg6KW42NrNpjsV4BHF1hmtBsNcSHF2m8p20dqHtFBTlaOFy-Pe_T3l8Ji6Q4ieBGpjofCtl3l9M9Jks7OHAoq1ETGAB_-fN25hXDzoCDKnXhcA4e33-a4XJQK3SZWSb8zUHR9q7kbjaneHY0dYie795wlnxKzACg28hQNDyWMns0ZvEv0TK0jBbfJWZwtq-0Yy8m0Cf634DVR9nqXo779MuQi-u9zKTEQvTeNgnKPLJj5c7W1fySiz6QWx9wfzyGwR9T5mUBpH9SWz_JO5cq-cqA9YnbvLljPMnmHpQqf1le5RVjxdE74YDIMIW_UOl3yKdqBKea6aTp-BEtpSFIaVkoKbtDmD9eDSI51NQJGUnXO9A6eTo2nYr72WOEo2jeP1FDsazqc21nXupjHs2jjHgTZqr-bN5lcitE8jiQVv5JMZmd1xWZ_d2PhpUwJORGK_SJo-b2T7G25h7o70ToqKhyiWP4tjpPi2vaMflc-d8uWZZqnmQl5LIkHLp7v_QQi3gpgg_J6Rb71k00CLWNWJT9Yd4IldA19Df_2UYH0d1WDN-wp0IaRI_GIgkyNxXWaTVTuwxy9RQaQlCEsm9rGI1bhpw__pnfHX92X9EMBYSCEt0ueFJvklXHV5c1pWJcdOoE6R9gyijLIa6YgoIGss_yUu8oB3FlR8me3IwhwVzac-nCoPqqVCLfvDzd9mDQK9sz4xq0cdqt7AousNdHAwGm9C6o_nR2sze_WfZsDfZHVlqd4bjp8M7lgHXrbcBQyCRz6uxmQD8XW-7lzwfX7Y6tS9cRZ3JbcyDyTmb34oxAjQqZ7LoSkLcpCNH1GaZ34jXYgfyzpH4wDQgyBWuengTb0XTXoc7MNQSkji4TNrzi9IS_yskfrSMFDNR7uMraoYDjNsUvW_rMGe0varf_MEUcwIZYsR3AHgvCTYpxROFEpEuNWHrxKKy6f_u4BwQxg1SDHoNQBfBplbrrAk_loGqmijaks24O9aRbog2uS0rltYz00vP4LhsIwyi2rw2_NboSY1Zj0Hc5ekr7m124-y428sTUrWrL3NtUWL91npAg-Gb5jeqV5BCd89fKOYNIWPTI87qDpyY8rGhaNL23iF5OSY_b6tjgZVFy8qxzA",
+   "ok": {
+    "reject": "stale"
+   }
+  },
+  "a play moved into the library's queue": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "sealed": "yVGLmQLDUNk_cPbrvh_tVnqex2_63HUJiK_QDBPXMqth6MZKNvviEMIu2cFXStqVKco8TxHED2Zuzw7zvAIAXjLTsNZ94CuaN3DLA_Ybjq3hrvP7I3TlxJBMZY0Aft8cliFexSPUOIBc1f7WHRtwLHCpup3UvcOUAA-E3_BhcuP5P0q0viuccqGCiBPTf6q4wHrVIpUrcYPAy1kmyGCyv75WSD-ft_rU-KjoLU0HtRXVBrbkphiWdLedyI3RZL3GH5cvbq9ud8EjQFypHLbkPyl3BgILlPc9FXxLkrVMkJzoMU_RacXjJjx0p-djIfUwbrezzYIndHjo0p1GQlJT9CkDYX2g6p-C13JmmB4qy1es0i4zew9JN6uP8TVSWbBWPL9QlJI4-1_QPPb98m63tygXoKZzIWqdlpjr4DB3PHlpm60BYw1e65KnKFXd_8pbwW_DFqSNron7sFgWn5tGkUtq6tO574s7Or1MWTqzXGQTsIaUNf1IlmQNe5HXiFFwWkpfMsStWmHhY0eN6cWjabJX0vqD7yVEBZuMMUB6rfh3FaLlM1xTNuE2WR8Fj3SQl4nxZbB7zKdJN4miJ0bB2LPuemeENA5-wnEsByhdme-3ZmxK_b-31jh33rjP_g19X1mpiJ3DbcE__hXENMgb5AMKZMv5ypr-vOK8xSCZba7X2MMFuMVgoL1Pa0OmiBB3C1lyf1UEDNhzj5cDXinCNlP1hIt3rv7-Q7_N-F13KceH-_7qwJg6aCF6epLr5-RE4OYo7X9-lGcNclacS6ufspJXxkB8Yjd3GhpRpmaeMG_E4IAnp0IcOXQ8DLGkqricS4mm2sUwNguOcvoM-0XEo2EL4YiqYq_1ayK208U4NMySC2jMR3WAi5A9XzngW_jMRux26JTuaDt876CFSbK-2hWYfV3-P3tTP5x7y-DEzCLQmgfCCROK-qwfBzVPF_MP35uyNkM0FURjzcpt3SegwKZRVAD6xbnqvedmavpTAjU0dBtplEMR-Yh-dtk7VtSEdIiy4PWXLw2U6rb587G57GU9rAkRTxlNzxcCcOsUrmFGZ3gQtgnEexdar2EDAWV6gQFFRyCi_gczhM_Puaj3aUketmWlPO8q8RtmeLwzYRw9XPDqS6ADRWlspGjguQiVtCf9AeeMmp-qlPqP_093pY_wjBsSFCeIv_TPvoHZO5eLwSTs14fbk6jUB9EdfHIKe-wuLlwYvkd8vGdnezmfJ2tU-zPnhAhT7Axk9klAf9hGFzPOow1w5KijTmrM_Abfc0Mt_uSwm4-yPVl2trrmc88fYSbAvS0boUoz-sK127AkI5c0e2hYM8sjN4pKb_8WnwR1Xb9zDi0XaZ7hwK9SR3ZJrJfAgDE1t4-hEKjD5dO4b5uN76oYQCRG8pA7JhxyE3IJTVSCX-pyk-dVY1bX0qh9TtRHMGdWPyWQj4dTu_x8uIWBQeKVnMWjHr2qbrykp-ag0AmSm-qpPV2ByYHIb3US548PKdbVBIIFOgYc59parc7hxG1u8hC2Zh64N9Sgk1Kv-OralNQ7ZXz8vDrF6B7n9NdyAMAEEWpReeB1xp-4qPAlUde1uytWt9MwrowDzlALXvC-aJzv3GLgETjfMf81lK9m_Sr5z0ewYJWkx422QdQsRTPyESZ-cKKYb6QVH96WEEq83BcQv0Zd1nnxShC24dYKFWK6RfbNoV3ziqf_tDONdIiogVnIVsD4jmFVO_yCpDmwV8__j3zuJwLYkXh05steLMi4FwMWS4Bf8mj-kCHR73edTK8LUQUQhRuNzsGSsj9QoNkpu3ZtJHoLC_2GjsvGxQyxj49AR5Gs2eCxgytd_BtsjpXBDJDt2ATQVgah9FSFq38T_4za4VsFPWU",
+   "ok": {
+    "reject": "wrong_queue"
+   }
+  },
+  "a library op moved into the TV's queue": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789996400000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "queue": "tv",
+   "sealed": "u1aU18BHs_QYWVWPsyKyOUgh0put0GQ6Bae8yOX5qApMaiFjOzSCD--5-_E-cDSdIYuCujG-YQMqPa9AM27Owb-guEwv2OO11IoczaQnhBvV_xlRvaMgpKXNB-xK8o2MjeZzolBhWSsYDtlvNyVRZxJGgtiCk__f1xeafsP-h41ZVP3xJ2yTilZV4hWw2MJLfVbsi_hm0q7fu4uUhJsJAjr_Qsu4c39LYTQQXMgh_Ej-fKQR9zAnZyvQ7-jKYS3TNgErG7NAB-daDDBj4q4148UkjhGluWpW227Vx4_W5HjEOrhr2sOtc5NTlHBjcVlQW-I_gmkhotk06xhiRxUZbOsJkhen-JHVZbJBqnRQS4YYhOeeh23v6ROphjZZ0EUE-SOE-bqoCT9VPemC7fjP1ZwuVaKvhrl_6_oARenYVqDlzKcgEZmUMzIM2wihhwzZT_npjwDGaED9la6xYy95pcV-hSeQeLvKbi1Vwe3GDh_lzHFaANQJntRkrVCLEgvOP5wHlCWcj7asxAi671wXCX-lLgnUHN1RxF1vX5QeCM3ud75sU4ar8sMT65QTsaXGhS8dcpAgtMwr_eRMYLKKvB-S1YGRIygyNI9cjf-VSdzLGzksfUl9J5LdD3aY9OqythFnOYQQlJcPy1qJ6qdTiiff4YJOrjn6PtlW79et8c7-XNtDqDl04b5sPLR2HFBabLvjgfasMVAG9D6VC2RtED0znyFkgoKwRqonfkOWMZEEK-g0oEwCvKqpPhwHGB82S04zA2_pPpLwtah-n4_as64G8W93i0uO9PQ0EGfnGEhfsD2AHkDdx6F6qhLAzg8_vPjPAarOjMKjyeZJLZxOadDJn2ydg8RuglTfUDmfypJ-7HzjOnDB8rHAxgNu_ZVXcAYZSnQryo2eQA9Gwjeos0NeoqbBUdFcEjHr8HWR_9YSCoUyCmed0TY3lQRfTWyZcxPwoE_tsfhVJswZNzekpAxqDYalHtAq6cDbrgQT-0AdNfphmkORBuiKn6cI4g7mua9AB8ld9WxxuUYaLOi_eCrYf-vJ91mNdTdI-VD_GYHoNow-80dAuJXO3Xr36gqVQAsbP_0dRImxBZyqv8G_xoXn-APn7WhZtW0NY_PeN1Z9C5JrsbhcoWu_6OUau17iVUK0pEAzxcFW3abtU3o9NB9q6pkca12WGbdV8YQpr8k17X8YMEA_pfmdyEVwRDOOlXUr_r_P-fD1MYxrk9s4bGuRejTMSkaHiiki2BwZ_-XPmDz5tPQTr7SOAAq5bHixNm8QZKBcHFv7Y_FR1Srggs6LAoNtC_eXGSvNumTJadOvFRU1xCmg8vpDhZd14RrRgASJ1CvNUkp3yc_Z4YRT6SXuFkMvBSniHkS7yOOhr_LgaWcFddbUUo3kNrPvrtHrpwNPDOFrq34tANMOSJiE33eTNWpicJ2U0N7lxmk4bmLAt8kDz5g21hhRRziHKUEQZSPEuioHBBccFo6HFjNnbL2QWNZx-joVb_yQ2B5w7FQwMaau3Uo7tq_fI-kLCLT9DvXBuG73S7kOHaJjMVO5A9ZpiiHnodfLCJEr4_H1l0_AKHC_UfM_s_tW_V1QTx_keHppMGpuPb2YFPLegoYHaIM-_9Jj58NA8eDguOU4bk4KSQsOitezYDhswe2cttiqfBXjkPtlKlpA-iCzqViLK9nY0Nlhn-60RonEdc8Ffxomu4c3CjBVJWGwOGxEduZYLyCELuDJ9Tz0nE-yalVGug5t8fEZqxY80PZz7xkFac6XrjRrLtXw8y85sRkVVd1Tq0ks1sEuxHw2K0nFOVldTzqwn8BrJn8bC76HfFL-Ky0HWn3PZUrTBlmMxuVQ2Nfxos8uVVVvN7g4q5odnbJ4dg0-JDt8T3IWo1o",
+   "ok": {
+    "reject": "wrong_queue"
+   }
+  },
+  "a play by a grant with no play record": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789996400000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {}
+   },
+   "queue": "tv",
+   "sealed": "3nxUZN4D-iY3SPzWG5IhyQVjAZQeG-DSvsEh8Dc6lZXp0NQwvnpP9tYxBgSVQK9n6_6YQcuFTE02VzjyVFtYltFMCGLc6l_E-YTrV_t04EgnmHqkgYuyE0Od-m_r3PTzv9L7HHZo70gG-7jQUpHYitaAEdixf_FfDi4Xb0dwLaEQGI56u6LCtExTogh0096I8SLwGPIGa5x6EN8KiRufHWi9e2Gs10OjfD-hcPpDVT0wT7lOasRCx4ib3vYKq7MA69XU42007MXeB2Z-UlIgoNnP6z1jajOK9RQG4xURQd5584BPwfXwFavucisUsw3hxClNl22Q1Hoqcl6FAtIdUa-sMYfEy6PA8CmijNyx53UuzooTb2jPAtSzHdSFmW3aPIXzzs2L-XPk9TXsH5niVkN4E7efn2_70kiKeQHqpuv70M1F-qsp4CI1UrqPEkF8xwY9OU0hjj3Q_c5S06u-C5K1Klx4gZsGS4RB5p7L6oAQdoI3rccQgKp8dWJk5z5bgLvXtcJmADu1hIJ09vMBX0go50pZ-OTfnPaQjd-mEbYjF0dWo3S5TA9I0phGLbxHr3CUxojX42eyVvQ3mJqgRbHzpLCv0iNcHaVZ6WidIVcOPXVpgDZy-It5nzbGdtMuuOWwayJ9ggfYfu2YakaKbfH2l1MAdgE7x5N8zGRlTTwCXThup399HVFWnVZ_8UgqRugWm_1vEN6ngF41-EVnfqb7gQOUgtUVk72qsB9c5T414zmZxiDzrGZGnqXWatVh7ij3YobBd-ysV3lZSERnYRB6VfFXDxyrsW6kHkFXaKPZe7h3Q83uj8qjPKvl_X7wwnODDtWJ7193yZLxmzZWDllDTn1YmJAcTSLGMrHo3seglhbn6Cli-UxnsAYhZ8D5BRvAozQvneLMULBnI7VdzWlQiDduVaOpQ45bG2RigCOE1VjQhtfXMRmf49nFqEs6AgLqlo8wpxJMOK4YZMwQtWfM4b0gPmn4OuENv-yjlt3OxJdAMFHn-KRZ8OSzb7lI1qzieekmRV8Ifd75v6rS_meFLHc4ZedAzvD8zXMIMSAwIlNN6SHJCu_yZ_FCn77J5ghHvUulOLKvcEY3KFgFxnD62iUtRSrCGzLjBGS4hm7_v0rKWU2FUqHLGgg0TLQfqe_DYejn8Ew5sxPWbBgVa6lAiJLqxwf4rjQeLRw6G_jvGqGlF7jsNKFSdcNcjOf9APfd1VUk8PHums9PU262pQp2lYFnpi-fRxLIVn24Kw5KYDguku67lNdcsXXJ8elXXXFLJXT5BeCKOf8Ju3RQUmVtE2Br2UrxA0hZ3uFuEpEgICTGabHYV7b5g_qBQCfaLaYdBvMoB_wQkdJ7lb383MhgrtRf_IvrEU4zA7UcFsKyhI-Ioco_u8_4_F1pWDVWWqEb9YcrZnXFWq1cqgHb9O75Leb3guQEuNMf-Ig8dNfca4lkd7A3OU6fpGQWqH_6RGuvfcNgEqr_pyxsWe4kQHbu12uRqJ_fdwj0l_B-835A61C0fmxR-ah8xegFKErcTuBrn1pWVavk21cOmavyf8qIj1udAOkhjyFRI7xXfxEknqPM7RGb5s6XwvuwRrdXATpntE6_JsFFQwruQJgowcqyXyVch9hjuw1yNiT4BiI7Nu0hXvlP8JLY5V2HRSXKNgPLqcCqMcEFtEESQrfM211xK7LQlJYJhP2TTA7nGd2yKDkab7qFb8vlylo9ARX1zabhn8NobijHi2vF15NPTY0jJHuTHIjxZiiTW4zHAuvE6qYho31e_zCRmGu2pNkSzT7f7-Kb-TB51QRvXzFTNjETviCYA4bSN4i_sJQrL88IjzM4fB0S_auUnWuSNLc3ZV0pIpxSxj9djd1IWBuxAPs",
+   "ok": {
+    "reject": "op_not_allowed"
+   }
+  },
+  "a play id already applied": {
+   "applied": {
+    "kind": "set",
+    "name": "assistant-applied",
+    "schema": 2,
+    "values": {
+     "982887bc1d545b5d3926e7538c997fb8": {
+      "at": [
+       1789992800000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789992800000,\"at\":1789989200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     },
+     "cccbf13a6a02c308ff66246eb6bef40d": {
+      "at": [
+       1789827200000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"applied\":1789827200000,\"at\":1789827200000,\"grant\":\"d7047d7faa4c6f77e1919c132bb6bd9f\"}"
+      }
+     }
+    }
+   },
+   "assistant": {
+    "kind": "set",
+    "name": "assistant",
+    "schema": 2,
+    "values": {
+     "dropbox.9c264deea898d78a0a218143b016a672": {
+      "at": [
+       1786544000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "IpCMX3-h3Ti7zzcK6fh6wyalHeS6EnLhRPjJfHQbgwo"
+      }
+     }
+    }
+   },
+   "awakeSince": 1789996400000,
+   "device": "a1b2c3d4e5f60718",
+   "grants": {
+    "kind": "set",
+    "name": "assistant-grants",
+    "schema": 2,
+    "values": {
+     "0ad714db3029f1b328e84e1179ecf55e": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"ChatGPT\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"seen\",\"watchlist_add\"],\"pk\":\"_TnKJLgVq12UdAbQ0imPsV7mszV50f0_2cg2e4QKVM4\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":3,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"jftOjtUEDF6Jm8aGfb7qQZsWQBTKy8ED5zIpdrgtmk0\",\"revokedAt\":null,\"v\":1}"
+      }
+     },
+     "fee3c42b428a8786487289d6d6ad544d": {
+      "at": [
+       1789996400000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"cap\":50,\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"ops\":[\"rate\",\"seen\",\"watchlist_add\",\"watchlist_remove\"],\"pk\":\"l2YsPJsOJOLBjjcMzL2nBcAR4PvpUKTr611TcMNJC-0\",\"revokedAt\":1789996400000,\"v\":1}"
+      }
+     }
+    }
+   },
+   "library": "4c1b7a0e9d3f2c8b5a6e1d0f7c3b9a2e",
+   "now": 1790000000000,
+   "play": {
+    "kind": "set",
+    "name": "assistant-play",
+    "schema": 2,
+    "values": {
+     "d7047d7faa4c6f77e1919c132bb6bd9f": {
+      "at": [
+       1789136000000,
+       0,
+       "a1b2c3d4e5f60718"
+      ],
+      "value": {
+       "string": "{\"client\":\"Claude\",\"createdAt\":1789136000000,\"expiresAt\":1791728000000,\"revokedAt\":null,\"v\":1}"
+      }
+     }
+    }
+   },
+   "queue": "tv",
+   "sealed": "wDS3Sxot-p9WpcrZ7x5A8eOZfAEE-6zQQdMM-EThYYdFWxZ8xZowqTd8MUr9A1GeI206fAHO41kf1sJrl-HPPH72SFS8bL5cU4quLTfsVcAAs0FZIAeAdGJNFIEUerj0qHbGaBKRGI2S1tMich0N-yPlJqeK6T-qchp24_FhzL7r72uKXQanJqYi4QZBIjhI2hBMAXTZlO_17AjQVkbw1gN1SIpjaj8UBYzh7_Jvcr3vJbt-_ubc8dox7Wd-3hR5H78b8xd7EsYNCe8TsnYIkLijR7uiSO32tqow4qax0QVyuu2GXSIaGoZ2kORdBphVR0qCLbAWyNuw9aSWoiTG10FGgorlWfd1Mnpfa775tNgpU_WhnOZTMM4FIExgiiRfBpLSRl1AOuBlZwQHbTU7kDibL_R8kMSdy-0Fs-L6JtmkW8_20K08AdfJFAa2w9QiZsHRrv2INXGqQgcK-cevEXbekZ5HJ19vNujVlfAbqAd0Gu7FqaxZXK4HJ3xruTIfAIytZq-EMffW9ChD2xGLzircAY3ajQKHR9uK8uVhyfrc7Day4QHNsNBVhT2JvsONFJCIzJkD_JrBS13V7ITlqViyI5nnowS_EJp74wEDagKyNGrjA8dyFOSAyuJTV_sgLoghXeiHXnoHBMeIjUCMAnM3X_eA2ctxLvQTpusURfMIitBe_upyJgfhBbwWSkwtlNu9AXcSUZaF-0gouYHYqblbefvS2PYqwYtz7zH9u0mIi7KI3SD6LGGQqbc0vhWnEZXt1iN-mzWKbCcVacYfAufwfdkDKd2WaAfWnjE0PdCHw1zzPXNJHQ4siFSjY2jxFVIdixaORIlcZVhdJyBKmrBjl6FX6Tb5nc-EtIJNLKGktVCp41aQneCnrBzyB0ED2K9KNtDifXNdZsuCIbSZ6zkuTwL26C_D0tkbxbcq5jj5W7tQl3rqubHwxz8xsbDV14_Gk_Vuiab_nBTrSrG0xBrheIXzu8g6hVSG51RPp2rOQnITnEMgmrNn1WjqorLqHx62M2f446At_aTIbPGozMrbl4ALkEnJqi8APjRJojkBL_LTUD8Kib7c0WsXDsjbFp_VQ8C_IlGHWPQuvdON28QA6zM2GAKH7cC0RsaB5L5V5y1IWReGPAiDlVelNfC0nbtDhR0_WO672bS-TmliysjznqQ626tPFtw9fwcqBDqqi1UxLH119bzA3jKCSg-o8MkqMg6BXU8AwrFpLQcPJN5fMfpWkwc_eAHQFSCJSeBNvD8lSQVNvpxGd_XDJv1aAb0i-tNIwnAATajEjLIuQjDgqMgpxPj9p-4trtKyDpzCnaXmmtkic5HOinJeVPnG9Gk7ANOyiDN31h0IkGbiJQsf2kPpCF6mlbcY6COMqK6E_PoPvvmL8rHDh2QN97JwM1pu7N7OBRnNl166kNfWYpqTa3c2g3ZwM_JQMtUI6Vb0ruLtL-BH8A2U7LhbI1MINA2C-brp3pFi3Pfq_cxfO8I05GqWfZAuUDh8FcXAIAI4GvQ5JXPZiKyobhb6yCqDIuq5_vazCTMTIbSvbnJP_UCcnHGKSI_HJGiJrvWz2SaKf0Lou_gI8miaBtLge8MyMFimhnZ2uZI7siAVKpJCdeS1m7dVqlLk22jYUR1zj_voktfxOSKucY_bGmQy2eQ6vM37BfAYIv35x2Bh-UXBcENbtV5kwsLIAa__PPPDfzhefOTvhPowq-3nfiWhBbiJN415jGqnGuQYCc_EjIwMD2Kp4D6Qp_5iu4ZMoqnPYI6tGO6RJQOphnCpUARv4n4zU1Qzp3wtpWojUKgAmbK5Na5hLbWdcuVxzd9NJSSu_VDgR5ngfoHRMFvxl-XodzD48Cv93OYMjKsS2AHC5zwEs00",
+   "ok": {
+    "reject": "replay"
+   }
+  }
+ }
+}

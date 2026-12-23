@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="plate"><rect width="64" height="64" rx="14"/></clipPath>
+    <linearGradient id="plateFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26292d"/>
+      <stop offset="1" stop-color="#0e0f11"/>
+    </linearGradient>
+    <radialGradient id="pool" cx="32" cy="64" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff7e8" stop-opacity="0.45"/>
+      <stop offset="0.76" stop-color="#fff7e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="light" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fffaf0" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fffaf0" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#plate)">
+    <rect width="64" height="64" fill="url(#plateFill)"/>
+    <rect width="64" height="64" fill="url(#pool)"/>
+    <path d="M16.2 64V33.5A15.8 15.8 0 0 1 47.8 33.5V64Z" fill="url(#light)"/>
+    <path d="M4.9 64V33.5A27.1 27.1 0 0 1 59.1 33.5V64ZM16.2 64V33.5A15.8 15.8 0 0 1 47.8 33.5V64Z" fill="#f2efe9" fill-rule="evenodd"/>
+  </g>
+</svg>

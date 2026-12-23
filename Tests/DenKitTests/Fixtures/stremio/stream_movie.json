@@ -1,0 +1,9 @@
+{ "streams": [
+  { "url": "https://cdn.example/abc/movie.mkv",
+    "title": "Addon 4K HDR | 12 GB",
+    "behaviorHints": { "bingeGroup": "tt0137523", "notWebReady": true,
+      "proxyHeaders": { "request": { "headers": { "X-Proxy-Auth": "tok-fake", "User-Agent": "Den" } } },
+      "videoHash": "8e245d9679d31e12", "videoSize": 12884901888 } },
+  { "url": "https://cdn.example/def/movie.mp4", "name": "DirectCDN", "title": "1080p H.264 | 2 GB" },
+  { "infoHash": "deadbeefcafebabe", "title": "no url — must be dropped" }
+] }

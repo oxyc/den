@@ -1,0 +1,43 @@
+// Den — base build configuration.
+// Pulls developer secrets from a gitignored Secrets.xcconfig (copy from
+// Secrets.example.xcconfig). The optional `#include?` keeps the project buildable
+// without secrets (the harness/UI app needs none); a missing key surfaces at the
+// call site via AppSecrets, not as a cryptic build break.
+// The signing identity. Each developer sets their own in the gitignored Signing.xcconfig (copy from
+// Signing.example.xcconfig); these defaults build for the simulator with no team.
+DEN_BUNDLE_IDENTIFIER = com.example.den
+DEN_DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = $(DEN_BUNDLE_IDENTIFIER)
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1533
+
+// Surfaced into Info.plist → read by AppSecrets at runtime.
+INFOPLIST_KEY_DenTMDBAPIKey = $(DEN_TMDB_API_KEY)
+// Field diagnosis: HOST:PORT of the device log collector (deploy/log-collector.py on your own server). Empty = off
+// (no sink, no requests).
+// Host and port, not a URL: `//` opens a comment in an xcconfig, so a scheme silently truncates to "http:".
+INFOPLIST_KEY_DenRemoteLogHost = $(DEN_REMOTE_LOG_HOST)
+// The Den server (den-edge), read by DenServerConfiguration: HOST[:PORT] each, for the same `//` reason. These are
+// the project's own server; Secrets.xcconfig (included last) overrides them, and setting them empty there builds
+// with no server: nothing is contacted and the app says how to add one. The LAN address is private, so it is
+// set in Secrets.xcconfig only.
+DEN_EDGE_API_HOST = d-api.oxy.fi
+DEN_EDGE_WEB_HOST = d.oxy.fi
+DEN_EDGE_LAN_HOST =
+INFOPLIST_KEY_DenOMDbAPIKey = $(DEN_OMDB_API_KEY)
+// Custom (non-Apple) keys reach the app via the Info.plist file's $(VAR) substitution, not
+// INFOPLIST_KEY_* (which only recognises Apple's allowlisted keys) — see Den-Info.plist.
+// Shared by the paid app targets and their extensions. The normal Den and DenMobile targets have no
+// paid entitlements so `make tv` and `make phone` remain compatible with Personal Team provisioning.
+DEN_PAID_APP_GROUP = group.$(DEN_BUNDLE_IDENTIFIER)
+DEN_APP_GROUP =
+DEN_MOBILE_APP_GROUP = group.$(DEN_BUNDLE_IDENTIFIER)
+// The normal targets are the free-signing builds. DenPaid and DenMobilePaid opt in to paid capabilities.
+DEN_CODE_SIGN_ENTITLEMENTS = Den/Den.entitlements
+DEN_SHAREPLAY_ENABLED = NO
+
+// Keep these last so a personal build can override the signing identity, DEN_APP_GROUP and its credentials
+// without modifying tracked project files. Secrets.xcconfig comes after Signing.xcconfig, so an identifier an
+// older personal setup put there still wins.
+#include? "Signing.xcconfig"
+#include? "Secrets.xcconfig"

@@ -1,0 +1,60 @@
+# Static application security testing (CC-18).
+#
+# Separate from `ci.yml` because CodeQL builds its own database and takes minutes — gating every
+# push on it would make the fast lane slow, and a SAST finding is rarely a "stop the line" event.
+# It runs on pushes to master, on PRs, and weekly so a newly-published rule still finds old code.
+name: CodeQL
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  schedule:
+    # Monday 04:00 UTC — a new rule set should surface without waiting for a commit.
+    - cron: "0 4 * * 1"
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze ${{ matrix.language }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: javascript-typescript
+            runner: ubuntu-latest
+          # Swift analysis needs a real build, so it has to run on macOS with the toolchain.
+          - language: swift
+            runner: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select Xcode 27
+        if: matrix.language == 'swift'
+        run: sudo xcode-select -s /Applications/Xcode_27.app/Contents/Developer
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+
+      # DenKit builds standalone; the tvOS app target needs a simulator SDK and is covered by the
+      # regular CI build, so analysis targets the package.
+      - name: Build DenKit for analysis
+        if: matrix.language == 'swift'
+        # DenCore ships an ARM macOS slice, so compile the package for that target rather than
+        # silently dropping its FFI module on another host triple.
+        run: swift build --triple arm64-apple-macosx15.0
+
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}

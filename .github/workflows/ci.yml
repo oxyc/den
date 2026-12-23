@@ -1,0 +1,162 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+# The macOS jobs run on GitHub's hosted `xcode-27` image (macOS 27, arm64), which carries Xcode 27.0
+# at /Applications/Xcode_27.app and the tvOS 27.0 simulator runtime.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      denkit: ${{ steps.filter.outputs.denkit }}
+      deploy: ${{ steps.filter.outputs.deploy }}
+      app: ${{ steps.filter.outputs.app }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            denkit:
+              - 'Sources/**'
+              - 'Tests/**'
+              - 'Package.swift'
+              - 'Vendor/DenCore/**'
+            app:
+              - '.github/workflows/ci.yml'
+              - 'App/**'
+              - 'Sources/**'
+              - 'Package.swift'
+              - 'Vendor/DenCore/**'
+            deploy:
+              - 'deploy/**'
+              - 'spec/tools/**'
+              - 'scripts/test-deploy.sh'
+
+  secrets-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: No leaked secrets in fixtures / tracked secret files
+        run: bash scripts/check-secrets.sh
+
+  swift:
+    needs: changes
+    if: ${{ needs.changes.outputs.denkit == 'true' }}
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Select Xcode 27
+        run: sudo xcode-select -s /Applications/Xcode_27.app/Contents/Developer
+      - name: Pinned SwiftLint (strict — new warnings are errors)
+        run: scripts/swiftlint.sh
+      - name: DenKit unit/contract/integration tests + coverage gate
+        run: |
+          swift test --enable-code-coverage
+          bash scripts/coverage-gate.sh
+
+  # The dataset sync runs as root under a systemd timer on the deploy host, where a mistake wedges
+  # den-atlas until someone notices. Its suite found real defects twice; unrun, it rots like any
+  # other doc. dash, not bash: /bin/sh on the Debian host is dash, and a bashism that only fails there is
+  # exactly the class this guards.
+  deploy:
+    needs: changes
+    if: ${{ needs.changes.outputs.deploy == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Caddy for the real configuration test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y caddy
+      - name: All deployment and spec-tool contract tests
+        run: bash scripts/test-deploy.sh
+
+  uitest:
+    needs: changes
+    if: ${{ needs.changes.outputs.app == 'true' }}
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - name: Select Xcode 27
+        run: sudo xcode-select -s /Applications/Xcode_27.app/Contents/Developer
+      - name: Install tvOS runtime (idempotent; cold runners lack it)
+        run: xcodebuild -downloadPlatform tvOS
+      - name: Select an available tvOS simulator
+        id: tvos-destination
+        run: |
+          selection="$(xcrun simctl list devices available --json | jq -r '
+            [.devices | to_entries[]
+              | select(.key | startswith("com.apple.CoreSimulator.SimRuntime.tvOS-"))
+              | .key as $runtime_id
+              | ($runtime_id | split(".tvOS-")[1] | split("-") | map(tonumber)) as $version_parts
+              | .value[]
+              | {
+                  runtime_id: $runtime_id,
+                  version_parts: $version_parts,
+                  name,
+                  udid,
+                  preferred: (.name == "Apple TV 4K (3rd generation)")
+                }]
+            | sort_by([.preferred, .version_parts])
+            | last
+            | select(. != null)
+            | [.runtime_id, .name, .udid]
+            | @tsv
+          ')"
+          if [ -z "$selection" ]; then
+            echo 'No available tvOS simulator was found after runtime installation.' >&2
+            exit 1
+          fi
+
+          IFS=$'\t' read -r runtime_id device_name device_id <<< "$selection"
+
+          echo "Using tvOS simulator '$device_name' ($device_id) from $runtime_id"
+          echo "destination=platform=tvOS Simulator,id=$device_id" >> "$GITHUB_OUTPUT"
+      - name: Create the example Secrets (UI tests use --uitesting mock data)
+        run: cp App/Config/Secrets.example.xcconfig App/Config/Secrets.xcconfig
+      - name: XCUITests on the tvOS simulator (coverage via the scheme)
+        run: |
+          xcodebuild test -project App/Den.xcodeproj -scheme Den \
+            -destination '${{ steps.tvos-destination.outputs.destination }}' \
+            -parallel-testing-enabled NO \
+            -resultBundlePath TestResults.xcresult
+      - name: App/view coverage gate (≥60%)
+        run: bash scripts/coverage-gate.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: xcresult
+          path: TestResults.xcresult
+
+  ci-ok:
+    # The single required status check. `always()` so skipped (path-filtered) jobs
+    # don't fail branch protection — we only fail on an actual failure.
+    needs: [changes, secrets-guard, swift, uitest, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify no required job failed
+        run: |
+          results='${{ needs.changes.result }} ${{ needs.secrets-guard.result }} ${{ needs.swift.result }} ${{ needs.uitest.result }} ${{ needs.deploy.result }}'
+          echo "results: $results"
+          for r in $results; do
+            if [ "$r" = "failure" ] || [ "$r" = "cancelled" ]; then
+              echo "a required job failed"; exit 1
+            fi
+          done
+          echo "ci-ok"

@@ -1,0 +1,70 @@
+{
+	admin off
+	auto_https off
+	# Only TCP 443 is forwarded and the nft gate matches TCP alone, so HTTP/3 (UDP) would advertise a port
+	# nothing can reach.
+	servers {
+		protocols h1 h2
+		# Stated rather than inherited, because this path's normal traffic is what a general-purpose web
+		# server's defaults treat as pathological: one segment can be 20 MB, a viewer's link can be 5 Mbit/s,
+		# and a transfer that stalls and resumes is expected rather than a fault.
+		timeouts {
+			# Requests are a GET and a short JSON report. Anything slower than this is not a viewer.
+			read_header 15s
+			read_body 30s
+			# The one that must be generous: 20 MB at a 1 Mbit/s floor is ~160 s of legitimate writing, and
+			# cutting it would turn a slow viewer into a broken one — the failure this whole path keeps
+			# producing. Bounded all the same, so a wedged client cannot hold a connection for ever.
+			write 5m
+			# Keep-alive across a silent gap, so a brief drop costs no TLS handshake. Ten minutes because
+			# den-remux discards the session at SESSION_IDLE_SECS anyway: holding the socket past the thing
+			# it was serving buys nothing.
+			idle 10m
+		}
+	}
+}
+
+:443 {
+	tls /cert/fullchain.pem /cert/key.pem
+	header -Server
+
+	# Anonymized access log, the same as Caddyfile.lan's: whether a device's media requests arrived and what
+	# they got (status, timing, bytes, user agent), not who sent them. Addresses keep only their network, and
+	# the session ids, capabilities and signatures in the URI are replaced with `~`.
+	import /etc/caddy/access-log.caddy
+
+	# Shape and method are rejected here before a request reaches den-remux. den-remux then verifies the
+	# session id/signature before it adds CORS; unknown and forged paths remain indistinguishable empty 404s.
+	@media {
+		method GET HEAD OPTIONS
+		path_regexp ^/remux/s/[A-Za-z0-9_-]{22}/[A-Za-z0-9_-]{22}/(master\.m3u8|media\.m3u8|init\.mp4|seg[0-9]{1,7}\.m4s|sub[0-9]\.(m3u8|vtt)|sub[0-9]_[0-9]{1,7}\.vtt|speed)$
+	}
+	handle @media {
+		reverse_proxy 127.0.0.1:8095
+	}
+
+	# Installed as an empty fragment unless Reel signs every media URL. These are the only Reel routes whose
+	# response bodies may bypass den-edge: native masters and all metadata stay on the web app's name, d.<DEN_PUBLIC>. den-reel validates
+	# the signed blob or segment URL after the prefix is stripped.
+	import /etc/caddy/reel.caddy
+
+	@report {
+		method POST OPTIONS
+		path_regexp ^/remux/s/[A-Za-z0-9_-]{22}/[A-Za-z0-9_-]{22}/report$
+	}
+	handle @report {
+		reverse_proxy 127.0.0.1:8095
+	}
+
+	@end {
+		method DELETE OPTIONS
+		path_regexp ^/remux/s/[A-Za-z0-9_-]{22}/[A-Za-z0-9_-]{22}/?$
+	}
+	handle @end {
+		reverse_proxy 127.0.0.1:8095
+	}
+
+	handle {
+		respond 404
+	}
+}
