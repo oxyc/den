@@ -72,7 +72,7 @@ jobs:
         run: scripts/swiftlint.sh
       - name: DenKit unit/contract/integration tests + coverage gate
         run: |
-          DENKIT_TEST_TIMEOUT_SECONDS=600 bash scripts/test-denkit.sh --enable-code-coverage
+          DENKIT_TEST_TIMEOUT_SECONDS=600 bash scripts/test-denkit.sh --no-parallel --enable-code-coverage
           bash scripts/coverage-gate.sh
 
   # The dataset sync runs as root under a systemd timer on the deploy host, where a mistake wedges
