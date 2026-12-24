@@ -667,6 +667,7 @@ struct PairedLibrarySessionTests {
         await first.paired.library?.addToWatchlist(cached)
         await first.paired.library?.refresh()
         #expect(first.paired.library?.watchlist.map(\.id) == [cached.identifier])
+        await first.paired.scheduledSyncFinished()
         first.paired.deactivate()
 
         edge.setOffline(true)
@@ -760,6 +761,7 @@ struct PairedLibrarySessionTests {
         await first.paired.library?.addToWatchlist(cached)
         await first.paired.library?.refresh()
         #expect(first.paired.library?.watchlist.map(\.id) == [cached.identifier])
+        await first.paired.scheduledSyncFinished()
         first.paired.deactivate()
 
         await gate.arm()
@@ -1755,6 +1757,7 @@ struct PairedLibrarySessionTests {
             series: detail.asItem, coord: EpisodeCoord(season: 1, episode: 1), progress: 0.4,
             seconds: 900, schedulesImmediately: false, in: firstEpisodes, from: firstLibrary
         ))
+        await first.paired.scheduledSyncFinished()
         first.paired.deactivate()
 
         try injectApprovals([], kid: kidID, into: edge)
