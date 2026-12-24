@@ -253,10 +253,12 @@ private final class CacheWarmHold: @unchecked Sendable {
             return !state.entered
         }
         if firstEntry { enteredContinuation.yield(()) }
+        let (hold, holdContinuation) = AsyncStream.makeStream(of: Void.self)
         await withTaskCancellationHandler {
-            try? await Task.sleep(for: .seconds(30))
+            for await _ in hold {}
         } onCancel: {
             state.withLock { $0.cancelled = true }
+            holdContinuation.finish()
         }
         state.withLock { $0.finished = true }
         finishedContinuation.yield(())
