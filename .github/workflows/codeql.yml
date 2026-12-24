@@ -60,8 +60,9 @@ jobs:
       - name: Build DenKit for analysis
         if: matrix.language == 'swift'
         # DenCore ships an ARM macOS slice, so compile the package for that target rather than
-        # silently dropping its FFI module on another host triple.
-        run: swift build --triple arm64-apple-macosx15.0
+        # silently dropping its FFI module on another host triple. Dependencies were already resolved
+        # untraced above; disabling automatic resolution avoids SwiftPM stalling under libtrace.dylib.
+        run: swift build --triple arm64-apple-macosx15.0 --skip-update --disable-automatic-resolution
 
       - uses: github/codeql-action/analyze@v4
         with:
