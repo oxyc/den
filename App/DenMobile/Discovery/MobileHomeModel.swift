@@ -34,18 +34,23 @@ final class MobileLaunchTelemetry {
 
 /// Home's first-content and settled signposts for one load. Movies and Series time their loads in `MobileBrowseView`,
 /// so a browse load opens neither; a refresh with rows already on screen has no first content to wait for.
+@MainActor
 struct HomeLoadSignposts {
+    private let home: Bool
     private var firstContent: Perf.Span?
     private var settled: Perf.Span?
 
     init(home: Bool, showing: Bool) {
+        self.home = home
         firstContent = home && !showing ? Perf.begin("home: first content") : nil
         settled = home ? Perf.begin("home: settled") : nil
     }
 
     /// Content reached the screen, described by `detail`; nil when this step showed none.
     mutating func contentShown(_ detail: String?) {
-        guard let detail, let span = firstContent else { return }
+        guard let detail else { return }
+        if home { ScreenMetrics.completeTransition(for: .home, detail: detail) }
+        guard let span = firstContent else { return }
         Perf.end(span, detail)
         firstContent = nil
     }
@@ -96,7 +101,7 @@ final class MobileHomeModel {
         self.launchTelemetry = launchTelemetry
     }
 
-    private var isLoaded: Bool {
+    var isLoaded: Bool {
         if case .loaded = phase { return true }
         return false
     }

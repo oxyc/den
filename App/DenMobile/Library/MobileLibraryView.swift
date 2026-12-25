@@ -219,6 +219,7 @@ final class MobileLibraryPresentationModel {
         base = built
         publishWindow()
         if let firstContent { Perf.end(firstContent, "immutable presentation published") }
+        ScreenMetrics.completeTransition(for: .watchlist, detail: "published")
         publishReady(true)
         return true
     }

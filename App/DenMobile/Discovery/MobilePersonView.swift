@@ -321,6 +321,7 @@ struct MobilePersonView: View {
             let visible = ContentDiscoveryPreferences.visible(filmography: value.1)
             publish(.loaded(value.0, visible))
             if let span = firstContent { Perf.end(span, "\(visible.count) credit(s)") }
+            ScreenMetrics.completeTransition(for: .person, detail: "\(visible.count) credit(s)")
             firstContent = nil
             return true
         } catch is CancellationError {
@@ -329,6 +330,7 @@ struct MobilePersonView: View {
             guard publicationFence.accepts(publication, activity: presentationActivity) else { return false }
             publish(context.isCurrent(in: state, library: library) ? .failed(DenErrorCopy.cause(of: error)) : .authorityLost)
             if let span = firstContent { Perf.end(span, "failed") }
+            ScreenMetrics.completeTransition(for: .person, detail: "failed")
             firstContent = nil
             if let span = settledSpan { Perf.end(span, "failed") }
             settledSpan = nil

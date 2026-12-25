@@ -578,7 +578,7 @@ struct MobileBrowseView: View {
     private func reportFirstContentIfNeeded(_ source: MobileBrowseFirstContent.Source?) {
         guard let source, firstContentSpan != nil, lifecycle.reportFirstContent(source),
               let firstContentSpan else { return }
-        Perf.end(firstContentSpan, "first \(source.rawValue)")
+        finishFirstContent(firstContentSpan, source: source)
         self.firstContentSpan = nil
         PerformanceAudit.report(
             journey: .navigation, stage: .content,

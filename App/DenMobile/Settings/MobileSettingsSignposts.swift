@@ -39,6 +39,7 @@ private struct MobileSettingsSignposts: ViewModifier {
         FrameHitchMonitor.shared.timeToNextFrame(from: CACurrentMediaTime()) { _ in
             guard let span = firstContent else { return }
             Perf.end(span, "drawn")
+            ScreenMetrics.completeTransition(for: .settings, detail: "drawn")
             firstContent = nil
         }
         settled.map(Perf.discard)

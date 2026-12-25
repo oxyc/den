@@ -122,7 +122,7 @@ final class MobileDetailModel {
             loadedIdentifier = identifier
             loadedClient = clientIdentity
             loadedAuthority = retentionAuthority
-            _ = Perf.end(primary, "primary content")
+            finishPrimary(primary)
             guard let state, let library else { return }
             let request = EnrichmentRequest(
                 bundle: bundle, identifier: identifier, expected: expected,
@@ -140,6 +140,11 @@ final class MobileDetailModel {
     }
 
     // swiftlint:enable cyclomatic_complexity function_body_length
+
+    private func finishPrimary(_ span: Perf.Span) {
+        _ = Perf.end(span, "primary content")
+        ScreenMetrics.completeTransition(for: .title, detail: "primary content")
+    }
 
     func invalidate() {
         cancelTasksAndAdvance()

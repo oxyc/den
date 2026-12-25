@@ -491,7 +491,10 @@ struct MobileHomeView: View {
             atlasHydrationOwner = nil
         }
         .environment(\.renderOwner, renderOwner)
-        .onAppear { RenderCount.homeAppeared(renderOwner) }
+        .onAppear {
+            RenderCount.homeAppeared(renderOwner)
+            signalFirstPaintAndWarmTransition(isWarm: model.isLoaded)
+        }
         .onDisappear {
             RenderCount.homeDisappeared(renderOwner)
             presentationRefreshGate.suspend(lane: "home-discovery", key: discoveryPresentationKey)

@@ -507,7 +507,11 @@ public final class PairedLibrarySession {
     /// True only for a locally sealed, exact-profile presentation opened while fresh control reconciliation runs.
     /// Its runtime is read-only and has no household/control capabilities.
     var optimisticallyRestoredProfile = false
-    var generation: UInt64 = 0
+    var generation: UInt64 = 0 { didSet { resumeFirstPaintWaiters() } }
+    @ObservationIgnored var paintedGeneration: UInt64 = 0
+    @ObservationIgnored var firstPaintWaiters: [CheckedContinuation<Void, Never>] = []
+    /// Safety cap for waiting on first-paint before control reconciliation starts (`notePresentationPainted`).
+    @ObservationIgnored public var firstPaintFallbackDelay: Duration = .milliseconds(120)
     /// Advances whenever Settings authority is published, including an A→B→A profile cycle within one
     /// session/control generation. Equality fences must never accept work admitted by the earlier A authority.
     var settingsAuthorityGeneration: UInt64 = 0
@@ -672,10 +676,10 @@ public final class PairedLibrarySession {
             status = .checkingHousehold
         }
         if openedCachedProfile {
-            // The sealed profile is already authoritative for read-only presentation. Give SwiftUI one quiet
-            // first-content beat before control reconciliation opens episode/log stores and decodes remote rows.
-            // Web and tvOS likewise paint their durable snapshot before authority catches up in the background.
-            do { try await Task.sleep(for: .milliseconds(120)) } catch { return }
+            // The sealed profile is already authoritative for read-only presentation. Wait for the UI's first
+            // painted frame (bounded by `firstPaintFallbackDelay`) before control reconciliation opens episode/log
+            // stores and decodes remote rows.
+            await waitForFirstPaintOrFallback(generation: started)
             guard current(started) else { return }
         }
         let (result, firstObservation) = await synchronizeControl(expected: started)

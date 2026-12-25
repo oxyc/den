@@ -1204,6 +1204,7 @@ final class MobileNativePlayerSession: Identifiable {
             if !reportedFirstFrame {
                 reportedFirstFrame = true
                 if let firstFrameSpan { Perf.end(firstFrameSpan) }
+                ScreenMetrics.completeTransition(for: .player, detail: "first frame")
                 firstFrameSpan = nil
                 log("first frame after \(Perf.since(performanceStarted))ms")
                 samplePlaybackHealth(force: true)
@@ -2458,6 +2459,9 @@ final class MobileNativePlayerSession: Identifiable {
     private func tearDownPlayback() {
         guard !teardownScheduled else { return }
         teardownScheduled = true
+        if firstFrameSpan != nil, ScreenMetrics.activeTransitionRoute == .player {
+            ScreenMetrics.cancelTransition()
+        }
         firstFrameSpan.map(Perf.discard)
         firstFrameSpan = nil
         retireAutoSkip()

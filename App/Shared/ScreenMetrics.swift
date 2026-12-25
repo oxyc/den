@@ -13,6 +13,7 @@ enum ScreenMetrics {
     private static var showing: PerformanceAudit.Route?
     private static var beneath: PerformanceAudit.Route?
     private static var routeSpan: Perf.Span?
+    private static var transitionSpan: (route: PerformanceAudit.Route, span: Perf.Span)?
     private static var since = ContinuousClock.now
     private static let arguments = ProcessInfo.processInfo.arguments
     private static let benchmark = arguments.contains("--uitesting") && arguments.contains("--render-benchmark")
@@ -42,8 +43,38 @@ enum ScreenMetrics {
         if routeSpan == nil, let showing { routeSpan = Perf.begin(signpostName(for: showing)) }
     }
 
+    /// The route currently awaiting its tap-to-first-content transition completion, if any.
+    static var activeTransitionRoute: PerformanceAudit.Route? { transitionSpan?.route }
+
+    /// Starts the tap-to-first-content signpost interval for a route transition, discarding any superseded one.
+    static func beginTransition(to route: PerformanceAudit.Route) {
+        transitionSpan.map { Perf.discard($0.span) }
+        transitionSpan = (route, Perf.begin("route: transition"))
+    }
+
+    /// Ends the in-flight transition interval when `route` publishes or paints its first content.
+    static func completeTransition(for route: PerformanceAudit.Route, detail: String = "") {
+        guard let current = transitionSpan, current.route == route else { return }
+        transitionSpan = nil
+        let suffix = detail.isEmpty ? route.rawValue : "\(route.rawValue) · \(detail)"
+        Perf.end(current.span, suffix)
+    }
+
+    /// Discards any in-flight transition interval without logging it.
+    static func cancelTransition() {
+        transitionSpan.map { Perf.discard($0.span) }
+        transitionSpan = nil
+    }
+
     static func enter(_ route: PerformanceAudit.Route) {
         guard route != showing else { return }
+        if transitionSpan == nil, route == .title || route == .person || route == .player {
+            beginTransition(to: route)
+        } else if transitionSpan?.route == route, route == .search {
+            FrameHitchMonitor.shared.timeToNextFrame(from: CACurrentMediaTime()) { _ in
+                completeTransition(for: .search, detail: "drawn")
+            }
+        }
         if journey != nil {
             if !journeyStarted, route.rawValue == journeyFrom {
                 _ = FrameHitchMonitor.shared.drain()
@@ -80,6 +111,7 @@ enum ScreenMetrics {
         logVisit(drawn, stalls: PerformanceAudit.flushStalls(drawn: drawn))
         routeSpan.map(Perf.discard)
         routeSpan = nil
+        cancelTransition()
     }
 
     /// Static names keep route intervals privacy-safe and make them searchable in Instruments exports.

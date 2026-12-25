@@ -22,7 +22,12 @@ struct MobileSearchRoute: Equatable {
 @Observable
 final class MobileRouter {
     var compactSelection: MobileSection = .home {
-        didSet { retainedSections.insert(compactSelection) }
+        didSet {
+            retainedSections.insert(compactSelection)
+            if compactSelection != oldValue {
+                ScreenMetrics.beginTransition(to: compactSelection.performanceRoute)
+            }
+        }
     }
     /// Build the six primary tab roots with the shell. `TabView` keeps their NavigationStacks dormant until
     /// selected, but SwiftUI pays the generic/view metadata cost before the first tap instead of inside its
@@ -148,6 +153,7 @@ final class MobileRouter {
     func showDetail(_ item: MediaItem) {
         let section = Self.detailSection(for: compactSelection)
         if section != compactSelection { compactSelection = section }
+        ScreenMetrics.beginTransition(to: .title)
         detailPeople[section] = nil
         detailItems[section] = item
     }
@@ -162,6 +168,7 @@ final class MobileRouter {
     func showPerson(_ id: TMDBID) {
         let section = Self.detailSection(for: compactSelection)
         if section != compactSelection { compactSelection = section }
+        ScreenMetrics.beginTransition(to: .person)
         detailItems[section] = nil
         detailPeople[section] = id
     }
