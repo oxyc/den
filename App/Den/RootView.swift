@@ -1083,7 +1083,8 @@ struct RootView: View { // swiftlint:disable:this type_body_length
                        streamBingeGroups: route.streamBingeGroups, playResults: route.results,
                        addonVideo: route.addonVideo, addonIsLive: route.addonIsLive,
                        addonSubtitles: route.addonSubtitles,
-                       firstSourceIsViewers: route.firstSourceIsViewers)
+                       firstSourceIsViewers: route.firstSourceIsViewers,
+                       expectedRuntime: route.expectedRuntime)
                 .environment(model)
                 .environment(router)
         }

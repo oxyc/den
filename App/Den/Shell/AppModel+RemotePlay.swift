@@ -58,7 +58,8 @@ extension AppModel {
                              hearthPlaybackSources: ordered.hearthPlaybackSourceMap,
                              hearthPlaybackReadiness: ordered.hearthPlaybackReadinessMap,
                              streamBingeGroups: ordered.streamBingeGroupMap,
-                             firstSourceIsViewers: chosen != nil)
+                             firstSourceIsViewers: chosen != nil,
+                             expectedRuntime: PlayRoute.runtimeSeconds(minutes: detail?.runtime))
         }
         guard let resolved = await decision.resolved({ () async -> [RankedStream] in
             guard config.permitsPlayback(generation: generation) else { return [] }
@@ -83,7 +84,8 @@ extension AppModel {
                          streamMetadata: playable.streamMetadataMap,
                          hearthPlaybackSources: playable.hearthPlaybackSourceMap,
                          hearthPlaybackReadiness: playable.hearthPlaybackReadinessMap,
-                         firstSourceIsViewers: MovieReleaseMemory.standard.chosenStream(for: id) != nil)
+                         firstSourceIsViewers: MovieReleaseMemory.standard.chosenStream(for: id) != nil,
+                         expectedRuntime: PlayRoute.runtimeSeconds(minutes: detail?.runtime))
     }
 
     private func retainedDecision(_ retained: ProfilePolicyDecision?,

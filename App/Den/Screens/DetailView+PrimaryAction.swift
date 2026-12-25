@@ -53,7 +53,8 @@ extension DetailView {
                               hearthPlaybackSources: playable.hearthPlaybackSourceMap,
                               hearthPlaybackReadiness: playable.hearthPlaybackReadinessMap,
                               firstSourceIsViewers: MovieReleaseMemory.standard.chosenStream(
-                                  for: bundle.detail.identifier) != nil))
+                                  for: bundle.detail.identifier) != nil,
+                              expectedRuntime: PlayRoute.runtimeSeconds(minutes: bundle.detail.runtime)))
         return true
     }
 

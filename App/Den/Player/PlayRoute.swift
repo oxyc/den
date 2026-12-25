@@ -65,6 +65,14 @@ struct PlayRoute: Identifiable {
     /// The first candidate is the viewer's own: picked from the source list, or the release last played for this title.
     /// The player never moves off it because of its audio language; every other first candidate is an automatic pick.
     var firstSourceIsViewers = false
+    /// Known title or episode runtime in seconds, so `PlaybackSession.firstPick()` can size bitrates against a
+    /// proven link rate before candidate 0 opens instead of waiting for the asynchronous metadata task.
+    var expectedRuntime: TimeInterval?
+
+    static func runtimeSeconds(minutes: Int?) -> TimeInterval? {
+        guard let minutes, minutes > 0 else { return nil }
+        return TimeInterval(minutes * 60)
+    }
 
     var logID: String { traceID ?? String(id.uuidString.prefix(8)) }
 

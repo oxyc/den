@@ -330,7 +330,8 @@ struct SeasonEpisodeList: View {
                               hearthPlaybackSources: ordered.hearthPlaybackSourceMap,
                               hearthPlaybackReadiness: ordered.hearthPlaybackReadinessMap,
                               streamBingeGroups: ordered.streamBingeGroupMap,
-                              firstSourceIsViewers: chosen != nil)
+                              firstSourceIsViewers: chosen != nil,
+                              expectedRuntime: PlayRoute.runtimeSeconds(minutes: episode.runtime))
         DenLog.shared.notice(.player, "play[\(traceID)] handing route to router: candidates=\(candidates.count) "
                              + "resume=\(Int(startAt))s")
         router.play(route)

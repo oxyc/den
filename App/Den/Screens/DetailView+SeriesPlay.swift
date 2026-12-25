@@ -82,6 +82,7 @@ extension DetailView {
                               hearthPlaybackSources: ordered.hearthPlaybackSourceMap,
                               hearthPlaybackReadiness: ordered.hearthPlaybackReadinessMap,
                               streamBingeGroups: ordered.streamBingeGroupMap,
-                              firstSourceIsViewers: chosen != nil))
+                              firstSourceIsViewers: chosen != nil,
+                              expectedRuntime: PlayRoute.runtimeSeconds(minutes: detail.runtime)))
     }
 }

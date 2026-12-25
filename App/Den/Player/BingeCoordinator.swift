@@ -219,6 +219,7 @@ final class BingeCoordinator {
             hearthPlaybackSources: ordered.hearthPlaybackSourceMap,
             hearthPlaybackReadiness: ordered.hearthPlaybackReadinessMap,
             hearthContinuityID: hearthContinuityID,
-            streamBingeGroups: ordered.streamBingeGroupMap))
+            streamBingeGroups: ordered.streamBingeGroupMap,
+            expectedRuntime: PlayRoute.runtimeSeconds(minutes: next.runtime)))
     }
 }

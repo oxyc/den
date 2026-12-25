@@ -103,6 +103,8 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
     var addonSubtitles: [HearthReadSubtitleTrack] = []
     /// `PlayRoute.firstSourceIsViewers`.
     var firstSourceIsViewers = false
+    /// `PlayRoute.expectedRuntime`.
+    var expectedRuntime: TimeInterval?
 
     private var effectiveHearthContinuityID: String? {
         guard seasonNumber != nil, !hearthPlaybackSources.isEmpty else { return nil }
@@ -347,6 +349,7 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
                                                       for: $0, season: seasonNumber, episode: episodeNumber)
                                               })
                 model = playerModel
+                if let expectedRuntime { playerModel.expectedRuntime = expectedRuntime }
                 if firstSourceIsViewers { playerModel.playbackSession.viewerChosen = [0] }
                 playerModel.refreshResyncLocalization(locale: locale)
                 if let routeID, let mediaID {
