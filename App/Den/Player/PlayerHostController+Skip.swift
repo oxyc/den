@@ -1,18 +1,21 @@
 import DenKit
 import UIKit
 
-/// A single native glass tvOS skip action. Playback interaction is the implicit "keep watching" action,
-/// so this never presents two competing choices over the picture.
+/// A single native glass tvOS skip action. When auto-skip is counting down, pressing the button cancels
+/// the skip ("Keep Watching") instead of skipping immediately; playback controls also cancel it.
 @MainActor
 final class SkipOverlay: UIView {
     private let button = UIButton(type: .system)
     private var currentLabel: String?
     private var currentCountdown: Int?
+    private var currentCancelMode = false
     private var currentLocaleIdentifier: String?
     private var actionHandler: (() -> Void)?
     var cancelHandler: (() -> Void)?
     var isPresented: Bool { !isHidden && actionHandler != nil }
     var focusTarget: UIView { button }
+    var displayedTitle: String? { button.configuration?.title }
+    var displayedSubtitle: String? { button.configuration?.subtitle }
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -58,25 +61,29 @@ final class SkipOverlay: UIView {
         guard let label, onSkip != nil else {
             currentLabel = nil
             currentCountdown = nil
+            currentCancelMode = false
             currentLocaleIdentifier = nil
             isHidden = true
             return false
         }
-        updateButtonIfNeeded(label: label, countdown: countdown, locale: locale)
+        let cancelMode = countdown != nil && onCancel != nil
+        updateButtonIfNeeded(label: label, countdown: countdown, cancelMode: cancelMode, locale: locale)
         isHidden = false
         return !wasPresented
     }
 
-    private func updateButtonIfNeeded(label: String, countdown: Int?, locale: Locale) {
+    private func updateButtonIfNeeded(label: String, countdown: Int?, cancelMode: Bool, locale: Locale) {
         guard label != currentLabel || countdown != currentCountdown
+                || cancelMode != currentCancelMode
                 || locale.identifier != currentLocaleIdentifier else { return }
         currentLabel = label
         currentCountdown = countdown
+        currentCancelMode = cancelMode
         currentLocaleIdentifier = locale.identifier
         var configuration = UIButton.Configuration.glass()
-        configuration.title = label
+        configuration.title = cancelMode ? SkipControlLocalization.keepWatching(locale: locale) : label
         configuration.subtitle = countdown.map { SkipControlLocalization.countdown($0, locale: locale) }
-        configuration.image = UIImage(systemName: "forward.end.fill")
+        configuration.image = UIImage(systemName: cancelMode ? "xmark" : "forward.end.fill")
         configuration.imagePadding = 14
         configuration.baseForegroundColor = .white
         configuration.contentInsets = NSDirectionalEdgeInsets(top: countdown == nil ? 18 : 12,
@@ -86,7 +93,9 @@ final class SkipOverlay: UIView {
         button.configuration = configuration
         if let countdown {
             button.accessibilityValue = SkipControlLocalization.automaticValue(countdown, locale: locale)
-            button.accessibilityHint = SkipControlLocalization.automaticHint(locale: locale)
+            button.accessibilityHint = cancelMode
+                ? SkipControlLocalization.cancelHint(locale: locale)
+                : SkipControlLocalization.automaticHint(locale: locale)
         } else {
             button.accessibilityValue = nil
             button.accessibilityHint = SkipControlLocalization.manualHint(locale: locale)
@@ -94,7 +103,12 @@ final class SkipOverlay: UIView {
     }
 
     @objc private func pressSkip() {
-        actionHandler?()
+        if currentCancelMode, let cancel = cancelHandler {
+            cancelHandler = nil
+            cancel()
+        } else {
+            actionHandler?()
+        }
     }
 
     func activate() {

@@ -477,6 +477,9 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
         .onChange(of: binge?.canAdvance, initial: true) { _, available in
             model?.allowsEndSkip = available == true
         }
+        .onChange(of: app.preferences.autoSkipSegments, initial: true) { _, enabled in
+            model?.autoSkip = enabled
+        }
         // Menu exits the immersive cover (a fullScreenCover doesn't dismiss on Menu by default —
         // without this the player traps the user on every successful playback).
         .onExitCommand {

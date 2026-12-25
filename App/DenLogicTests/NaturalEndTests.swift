@@ -155,4 +155,29 @@ struct NaturalEndTests {
         #expect(!model.finished)
         #expect(model.progress.time == 120)
     }
+
+    @Test("the tvOS skip overlay stops auto-skip while counting down and skips manually afterwards")
+    func test_skipOverlayCancelsDuringCountdown() {
+        let overlay = SkipOverlay(frame: .zero)
+        let locale = Locale(identifier: "en_US")
+        var skips = 0
+        var cancels = 0
+
+        overlay.update(label: "Skip Credits", countdown: 8, locale: locale,
+                       onSkip: { skips += 1 }, onCancel: { cancels += 1 })
+        #expect(overlay.displayedTitle == "Keep Watching")
+        #expect(overlay.displayedSubtitle == "Auto-skip in 8s")
+
+        overlay.activate()
+        #expect(cancels == 1)
+        #expect(skips == 0)
+
+        overlay.update(label: "Skip Credits", countdown: nil, locale: locale,
+                       onSkip: { skips += 1 }, onCancel: nil)
+        #expect(overlay.displayedTitle == "Skip Credits")
+        #expect(overlay.displayedSubtitle == nil)
+
+        overlay.activate()
+        #expect(skips == 1)
+    }
 }
