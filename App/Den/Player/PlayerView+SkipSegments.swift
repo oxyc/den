@@ -22,15 +22,14 @@ extension PlayerView {
         // Ask immediately without duration: this produces a manual-safe, non-auto-skipping answer and avoids
         // losing a short intro while a physical Apple TV decoder is still discovering the runtime.
         await fetchSkipSegments(using: skipDB, imdb: imdb, model: model, duration: nil)
-        // Then upgrade to encode-aligned timings as soon as duration arrives. These have enough confidence for
-        // auto-skip and replace the agnostic answer through `SkipSegments.adding`.
-        for _ in 0..<50 where model.progress.duration <= 0 {
+        // Then upgrade to encode-aligned timings as soon as duration arrives. Do not give up after a short
+        // startup timeout: a cold remux or stream fallback can take longer than 15 s, and skipping the
+        // aligned fetch leaves SkipDB stuck at unaligned confidence (0.75) where auto-skip never fires.
+        while model.progress.duration <= 0, !Task.isCancelled {
             try? await Task.sleep(for: .milliseconds(300))
         }
         guard !Task.isCancelled else { return }
-        if model.progress.duration > 0 {
-            await fetchSkipSegments(using: skipDB, imdb: imdb, model: model, duration: model.progress.duration)
-        }
+        await fetchSkipSegments(using: skipDB, imdb: imdb, model: model, duration: model.progress.duration)
 
         if !model.skipSegments.hasIntroAndOutro, let season = seasonNumber, let episode = episodeNumber {
             await requestSegmentScan(imdb: imdb, season: season, episode: episode)
