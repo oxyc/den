@@ -271,7 +271,7 @@ extension AppModel {
     }
 
     /// Home's Coming up row from the last pass (`NewEpisodePolicy.comingUp`): each followed series' next episode or
-    /// season premiere within 30 days, captioned "New episode · Fri, Nov 6" or "Season 3 · Fri, Nov 20".
+    /// season premiere within 30 days, captioned compactly with the date first ("Fri, Nov 6" or "Fri, Nov 20 · S3").
     func comingUpRow(locale: Locale, now: Date = Date()) -> AiringRow {
         guard !followedAiring.isEmpty else { return AiringRow() }
         var known: [MediaIdentifier: MediaItem] = [:]
@@ -283,9 +283,11 @@ extension AppModel {
         for entry in NewEpisodePolicy.comingUpRow(followedAiring, now: now, item: {
             library.record($0)?.displayItem ?? known[$0] ?? caughtUp[$0]
         }) {
-            let text = entry.caption(locale: locale)
             row.items.append(entry.item)
-            row.captions[entry.item.identifier] = PosterCaption(text: text, spoken: text)
+            row.captions[entry.item.identifier] = PosterCaption(
+                text: entry.caption(locale: locale),
+                spoken: entry.spokenCaption(locale: locale)
+            )
         }
         return row
     }
