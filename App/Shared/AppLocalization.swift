@@ -110,8 +110,16 @@ enum AppLocalization {
 }
 
 extension NewEpisodePolicy.ComingUpEntry {
-    /// Home's Coming up caption: "New episode · Fri, Nov 6", or "Season 3 · Fri, Nov 20" for a premiere.
+    /// Home's Coming up caption: date first and compact so it fits on a poster card ("Fri, Nov 6", or
+    /// "Fri, Nov 20 · S3" for a season premiere).
     func caption(locale: Locale) -> String {
+        let day = ReleaseNotice.day(release.date, locale: locale)
+        return release.isPremiere ? "\(day) · S\(release.coord.season)" : day
+    }
+
+    /// Descriptive VoiceOver label for a Coming up card ("New episode · Fri, Nov 6", or
+    /// "Season 3 · Fri, Nov 20" for a premiere).
+    func spokenCaption(locale: Locale) -> String {
         let day = ReleaseNotice.day(release.date, locale: locale)
         return release.isPremiere
             ? AppLocalization.format("Season %lld · %@", locale: locale,

@@ -166,4 +166,37 @@ struct ContinueWatchingAiringTests {
         #expect(try await Self.row([id: try Self.airing(next: "2026-11-06", status: "ended")]).map(\.id) == [Self.other])
         #expect(try await Self.row([:]).map(\.id) == [Self.other])
     }
+
+    @Test("Coming Up captions lead with the date and stay compact while keeping descriptive VoiceOver text")
+    func comingUpCaptionIsDateFirstAndCompact() throws {
+        let locale = Locale(identifier: "en_US")
+        let otherID = TMDBID(Self.other.id.rawValue)
+        let dexterID = TMDBID(Self.dexter.id.rawValue)
+        let premiere = try JSONDecoder().decode(SeriesAiring.self, from: Data("""
+        {"source": "tvmaze", "status": "running", "service": "AMC", "upcoming": [],
+         "previous": {"season": 2, "episode": 10, "date": "2026-09-01"},
+         "next": {"season": 3, "episode": 1, "date": "2026-11-20"},
+         "seasonPremiere": {"season": 3, "date": "2026-11-20"}}
+        """.utf8))
+        let airing: [TMDBID: SeriesAiring] = [
+            dexterID: try Self.airing(next: "2026-11-06"),
+            otherID: premiere,
+        ]
+        let items: [MediaIdentifier: MediaItem] = [
+            Self.dexter: MediaItem(identifier: Self.dexter, title: "Dexter: Resurrection", overview: "",
+                                   posterPath: nil, backdropPath: nil, voteAverage: 0, releaseDate: nil),
+            Self.other: MediaItem(identifier: Self.other, title: "Other Show", overview: "",
+                                  posterPath: nil, backdropPath: nil, voteAverage: 0, releaseDate: nil),
+        ]
+        let entries = NewEpisodePolicy.comingUpRow(airing, now: Self.saturday, timeZone: .gmt) { items[$0] }
+        let episode = try #require(entries.first { $0.item.identifier == Self.dexter })
+        let seasonPremiere = try #require(entries.first { $0.item.identifier == Self.other })
+
+        let epDay = ReleaseNotice.day(episode.release.date, locale: locale)
+        let premDay = ReleaseNotice.day(seasonPremiere.release.date, locale: locale)
+        #expect(episode.caption(locale: locale) == epDay)
+        #expect(episode.spokenCaption(locale: locale) == "New episode · \(epDay)")
+        #expect(seasonPremiere.caption(locale: locale) == "\(premDay) · S3")
+        #expect(seasonPremiere.spokenCaption(locale: locale) == "Season 3 · \(premDay)")
+    }
 }
