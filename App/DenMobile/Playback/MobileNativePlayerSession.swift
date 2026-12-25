@@ -1282,15 +1282,13 @@ final class MobileNativePlayerSession: Identifiable {
         let initial = await loadSkipSegments(state, item, episode, nil)
         guard !Task.isCancelled, authorityIsCurrent else { return }
         skipSegments = skipSegments.adding(initial)
-        for _ in 0..<40 where progress.duration <= 0 {
+        while progress.duration <= 0, !Task.isCancelled, authorityIsCurrent {
             try? await Task.sleep(for: .milliseconds(250))
         }
         guard !Task.isCancelled, authorityIsCurrent else { return }
-        if progress.duration > 0 {
-            let aligned = await loadSkipSegments(state, item, episode, progress.duration)
-            guard !Task.isCancelled, authorityIsCurrent else { return }
-            skipSegments = skipSegments.adding(aligned)
-        }
+        let aligned = await loadSkipSegments(state, item, episode, progress.duration)
+        guard !Task.isCancelled, authorityIsCurrent else { return }
+        skipSegments = skipSegments.adding(aligned)
         // A miss starts a scan on the box whose result lands a minute or so later, so ask again while
         // the intro or credits are still unknown, the way tvOS does.
         for delay in skipRefreshDelays where !skipSegments.hasIntroAndOutro {
