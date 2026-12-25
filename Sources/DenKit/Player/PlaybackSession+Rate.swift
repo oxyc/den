@@ -109,20 +109,27 @@ extension PlaybackSession {
     /// pipe decides the rate: a release still to be fetched is judged by what fetches have delivered. Without a
     /// rate, only which download finishes first matters, so the smallest, and only when it is a real step down
     /// (70% of the current size or less): restarting a fetch for a marginal saving loses more than it gains.
-    public func suggestedAlternative() -> Int? {
+    public func suggestedAlternative(liveMbps: Double? = nil) -> Int? {
         guard let size = current?.sizeBytes else { return nil }
         let others = candidates.indices.filter { $0 != index && candidates[$0].sizeBytes.map { $0 > 0 } == true }
-        if runtime != nil, planningMbps != nil || planningPreparedMbps != nil {
-            let fitting = others.first { i in
-                let rate = candidates[i].usesReadyRate ? planningMbps : planningPreparedMbps
+        let readyFirst = others.filter { candidates[$0].isReady } + others.filter { !candidates[$0].isReady }
+        let live = liveMbps.flatMap { $0 >= DeliveryRate.plausibleFloor ? $0 : nil }
+        let readyRate = [planningMbps, live].compactMap { $0 }.min()
+        let preparedRate = [planningPreparedMbps, live].compactMap { $0 }.min()
+        if runtime != nil, readyRate != nil || preparedRate != nil {
+            let fitting = readyFirst.first { i in
+                let rate = candidates[i].usesReadyRate ? readyRate : preparedRate
                 guard let limit = maxBytes(at: rate), let bytes = candidates[i].sizeBytes else { return false }
                 return bytes <= limit && bytes < size
             }
             if let fitting { return fitting }
         }
         let ceiling = Int(Double(size) * 0.7)
-        return others.filter { (candidates[$0].sizeBytes ?? .max) <= ceiling }
-            .min { (candidates[$0].sizeBytes ?? 0) < (candidates[$1].sizeBytes ?? 0) }
+        let readyPool = readyFirst.filter { candidates[$0].isReady && (candidates[$0].sizeBytes ?? .max) <= ceiling }
+        let pool = readyPool.isEmpty
+            ? readyFirst.filter { (candidates[$0].sizeBytes ?? .max) <= ceiling }
+            : readyPool
+        return pool.min { (candidates[$0].sizeBytes ?? 0) < (candidates[$1].sizeBytes ?? 0) }
     }
 
     /// The current candidate's engine opened: its origin delivery is judged from here.

@@ -429,20 +429,6 @@ extension PlayerModel {
     /// "try another" behind the button, and saying so beats sending the viewer to a list of one.
     var candidateCount: Int { candidates.count }
 
-    /// The smaller release offered while this one can't keep up: the best that fits the measured rate, else
-    /// the smallest real step down (`PlaybackSession.suggestedAlternative`).
-    func smallerAlternative() -> (index: Int, bytes: Int)? {
-        guard let pick = playbackSession.suggestedAlternative(), let bytes = sizes[candidates[pick]] else { return nil }
-        return (pick, bytes)
-    }
-
-    /// Switch to a smaller release instead of waiting out a slow one.
-    func playSmallerSource(_ target: Int) async {
-        log.info(.player, "viewer chose a smaller release (\(target))")
-        playbackSession.viewerChosen.insert(target)
-        await load(index: target)
-    }
-
     /// The release to escape a stream the link can't sustain: the best that fits the measured rate, else a real
     /// step lighter (`PlaybackSession.lighterAlternative`).
     func lighterFallbackIndex() -> Int? {

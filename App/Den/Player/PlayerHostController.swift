@@ -64,6 +64,9 @@ final class PlayerHostController: AVPlayerViewController, @preconcurrency AVPlay
     var onNeutralEngineTracksUpdated: (() -> Void)?
     /// Opens the full-screen stream picker (a cover, not a rounded sheet, so its rows don't clip).
     let onShowStreams: (() -> Void)?
+    /// One-click switch to a smaller release when the current stream can't keep up with the connection.
+    var smallerStreamTitle: String?
+    var onSwitchToSmallerStream: (() -> Void)?
     /// Dismisses the player and opens the title's detail page (shown in the Info panel).
     private let onShowDetails: (() -> Void)?
     // Current manual selections, mirrored into the native menu's checkmarks. (The software
@@ -523,6 +526,16 @@ final class PlayerHostController: AVPlayerViewController, @preconcurrency AVPlay
         currentStreamLabel = label
         refreshTrackMenu()
         refreshMetadata()
+    }
+
+    /// Show or hide the one-click smaller-release item in the transport bar without rebuilding on fresh closures.
+    func setSmallerStreamAction(title: String?, action: (() -> Void)?) {
+        let hadAction = onSwitchToSmallerStream != nil
+        onSwitchToSmallerStream = action
+        let effectiveTitle = action == nil ? nil : title
+        guard effectiveTitle != smallerStreamTitle || (action != nil) != hadAction else { return }
+        smallerStreamTitle = effectiveTitle
+        refreshTrackMenu()
     }
 
     private func mountAetherView() {

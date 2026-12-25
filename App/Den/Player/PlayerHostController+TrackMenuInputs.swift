@@ -15,6 +15,7 @@ extension PlayerHostController {
         var allowedLanguages: Set<String>
         var maxPerLanguage: Int
         var preferredLanguage: String?
+        var smallerStreamTitle: String?
         var offersStreams: Bool
         var offersSharePlay: Bool
         var offersNextEpisode: Bool
@@ -32,6 +33,7 @@ extension PlayerHostController {
             subtitleChoice: subtitleChoice, externalSubtitles: externalSubtitles,
             allowedLanguages: allowedSubtitleLanguages, maxPerLanguage: maxSubtitlesPerLanguage,
             preferredLanguage: meta.preferredSubtitleLanguage ?? meta.viewerLanguages.first,
+            smallerStreamTitle: onSwitchToSmallerStream != nil ? smallerStreamTitle : nil,
             offersStreams: streams.count > 1 && onShowStreams != nil,
             offersSharePlay: player != nil && DenSharePlayCenter.isEnabled && onStartSharePlay != nil,
             offersNextEpisode: onNextEpisode != nil,

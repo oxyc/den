@@ -1077,6 +1077,8 @@ struct RootView: View { // swiftlint:disable:this type_body_length
                        episodeTitle: route.episodeTitle, episodeOverview: route.episodeOverview,
                        airDate: route.airDate, headers: route.headers, streamLabels: route.streamLabels,
                        streamMetadata: route.streamMetadata,
+                       streamPresentations: route.streamPresentations,
+                       streamControls: route.streamControls,
                        hearthPlaybackSources: route.hearthPlaybackSources,
                        hearthPlaybackReadiness: route.hearthPlaybackReadiness,
                        hearthContinuityID: route.hearthContinuityID,

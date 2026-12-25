@@ -16,6 +16,33 @@ extension PlayerView {
                 set: { if !$0 { model?.stuckNoticeDismissed = true } })
     }
 
+    var slowStreamNoticeBinding: Binding<Bool> {
+        Binding(get: { model?.slowStream.noticePresented == true },
+                set: {
+                    if !$0 {
+                        model?.slowStream.noticeDismissed = true
+                        model?.slowStream.noticePresented = false
+                    }
+                })
+    }
+
+    /// Snapshot copy for the mid-playback slow-stream alert (built once at presentation).
+    func slowStreamMessage(_ model: PlayerModel) -> String {
+        var lines: [String] = []
+        if let shortfall = model.bufferStatus?.shortfall {
+            lines.append("Downloading at \(shortfall.arrivingMbps) Mbps — this release needs about "
+                         + "\(shortfall.neededMbps) Mbps.")
+        } else if let rate = Self.rateLine(model) {
+            lines.append(rate)
+        }
+        if let minutes = model.bufferStatus?.playsThroughInMinutes {
+            lines.append("Plays through without stopping in ~\(minutes) min if you keep buffering.")
+        }
+        return lines.isEmpty
+            ? "This release needs a faster connection than this link is delivering."
+            : lines.joined(separator: "\n")
+    }
+
     /// What is happening and, when it can be measured, how much longer. Never an invented rate.
     func stuckMessage(_ model: PlayerModel) -> String {
         let what: String
@@ -84,8 +111,10 @@ extension PlayerView {
     }
 
     /// "Buffering before resuming · 4 min ready · plays through without stopping in ~32 min · Downloading at 9 Mbps
-    /// — this release needs 25 Mbps", each part only when it applies.
-    func bufferStatusNotice(_ status: PlaybackSession.BufferStatus) -> some View {
+    /// — this release needs 25 Mbps · Swipe down for smaller (4.2 GB)", each part only when it applies.
+    func bufferStatusNotice(_ status: PlaybackSession.BufferStatus,
+                            smallerBytes: Int? = nil,
+                            hasMultipleStreams: Bool = false) -> some View {
         let holding = status.holding ? Text("Buffering before resuming") : nil
         let ready = status.readyMinutes.map { Text("\($0) min ready") }
             ?? status.readySeconds.map { Text("\($0) s ready") }
@@ -93,7 +122,18 @@ extension PlayerView {
         let rate = status.shortfall.map {
             Text("Downloading at \($0.arrivingMbps) Mbps — this release needs \($0.neededMbps) Mbps")
         }
-        let line = [holding, ready, through, rate].compactMap { $0 }.reduce(nil as Text?) { joined, part in
+        let switchHint: Text? = if status.shortfall != nil || status.holding {
+            if let smallerBytes {
+                Text("Swipe down for smaller (\(StreamRow.sizeText(smallerBytes)))")
+            } else if hasMultipleStreams {
+                Text("Swipe down for Streams")
+            } else {
+                nil
+            }
+        } else {
+            nil
+        }
+        let line = [holding, ready, through, rate, switchHint].compactMap { $0 }.reduce(nil as Text?) { joined, part in
             joined.map { $0 + Text(verbatim: " · ") + part } ?? part
         }
         return playerNotice(line ?? Text(verbatim: ""))
@@ -111,8 +151,13 @@ extension PlayerView {
     /// file name (the resolver often returns the same release from several trackers). `id` is the
     /// original candidate index, so selecting maps straight back; auto-fallback still uses them all.
     var liveStreams: [PlayerHost.Stream] {
-        Self.liveStreams(
+        let canManageDownloads = app.canManageDownloads
+        let gatedControls = streamControls.mapValues {
+            $0.gatedForPreparationJobs(owned: canManageDownloads)
+        }
+        return Self.liveStreams(
             candidates: candidates, label: streamLabel, metadata: streamMetadata,
+            presentations: streamPresentations, controls: gatedControls,
             sourcePresentation: Set(hearthPlaybackSources.keys),
             identity: { url in
                 DeadStreamStore.identity(
@@ -134,6 +179,8 @@ extension PlayerView {
     /// The stream list as a pure function of the candidate list, its labels/metadata and the dead-stream
     /// store — never of playback position, so it only changes when one of those does.
     static func liveStreams(candidates: [URL], label: (URL) -> String, metadata: [URL: StreamMetadata],
+                            presentations: [URL: SourcePresentation] = [:],
+                            controls: [URL: SourceControl] = [:],
                             sourcePresentation: Set<URL> = [],
                             identity: ((URL) -> String)? = nil,
                             isDead: (URL) -> Bool) -> [PlayerHost.Stream] {
@@ -145,6 +192,8 @@ extension PlayerView {
             return PlayerHost.Stream(
                 id: index, label: label, metadata: metadata[url] ?? StreamMetadata(),
                 usesSourcePresentation: sourcePresentation.contains(url),
+                presentation: presentations[url],
+                sourceControl: controls[url],
                 streamIdentity: identity?(url)
             )
         }
@@ -229,5 +278,37 @@ extension PlayerView {
                    hasExplicitSubtitlePreference: app.preferences.hasExplicitSubtitlePreference,
                    viewerLanguages: [app.preferences.interfaceLanguage.rawValue],
                    contentKey: contentKey)
+    }
+}
+
+/// Extracted from `PlayerView.body` so SwiftUI's modifier chain stays fast to type-check.
+struct SlowStreamAlertModifier: ViewModifier {
+    let isPresented: Binding<Bool>
+    let model: PlayerModel?
+    let hasMultipleStreams: Bool
+    let message: (PlayerModel) -> String
+    let onShowStreams: () -> Void
+
+    func body(content: Content) -> some View {
+        content.alert("Connection can’t keep up", isPresented: isPresented, presenting: model) { model in
+            if let smaller = model.smallerAlternative() {
+                Button("Switch to smaller (\(StreamRow.sizeText(smaller.bytes)))") {
+                    Task { await model.playSmallerSource(smaller.index) }
+                }
+            }
+            if hasMultipleStreams {
+                Button("Choose another stream") {
+                    model.slowStream.noticeDismissed = true
+                    model.slowStream.noticePresented = false
+                    onShowStreams()
+                }
+            }
+            Button("Keep buffering", role: .cancel) {
+                model.slowStream.noticeDismissed = true
+                model.slowStream.noticePresented = false
+            }
+        } message: { model in
+            Text(message(model))
+        }
     }
 }

@@ -111,4 +111,34 @@ struct PlaybackSessionRateTests {
         #expect(session.originDelivered(bytes: 22_500_000, at: 20, duration: Self.runtime) == nil,
                 "the window belonged to the release that was left")
     }
+
+    @Test("mid-playback live rate suggests the best ready fitting release, preferring ready over unready")
+    func liveRatePrefersReadyFittingRelease() {
+        let session = PlaybackSession(
+            candidates: [
+                .init(isReady: true, sizeBytes: 12_000 * Self.mib),
+                .init(isReady: false, sizeBytes: 2_500 * Self.mib),
+                .init(isReady: true, sizeBytes: 2_800 * Self.mib),
+                .init(isReady: true, sizeBytes: 600 * Self.mib),
+            ],
+            runtime: Self.runtime
+        )
+        #expect(session.suggestedAlternative(liveMbps: 9) == 2,
+                "picks the ready 2.8 GB release that fits 9 Mbps over the unready 2.5 GB and tiny 600 MiB ones")
+    }
+
+    @Test("RankedStream maps carry SourcePresentation and SourceControl by URL")
+    func rankedStreamPresentationAndControlMaps() {
+        let url = URL(string: "https://example.com/movie.mkv")!
+        let presentation = SourcePresentation(name: "4K REMUX", description: "Dolby Vision · Atmos")
+        let control = SourceControl(sourceOptionID: "opt-1", readiness: .ready, actions: [.play],
+                                    availabilityTier: .instant)
+        let hints = BehaviorHints(bingeGroup: nil, notWebReady: false, proxyHeaders: nil,
+                                  countryAllowlist: nil, videoHash: nil, videoSize: nil)
+        let stream = AddonStream(id: "s1", url: url, title: "Movie", behaviorHints: hints,
+                                 presentation: presentation, sourceControl: control)
+        let ranked = [RankedStream(stream: stream, metadata: StreamMetadata())]
+        #expect(ranked.streamPresentationMap[url] == presentation)
+        #expect(ranked.streamControlMap[url] == control)
+    }
 }

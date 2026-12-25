@@ -431,6 +431,8 @@ struct SourcesView: View {
                                                                     headers: sources.proxyHeaderMap,
                                                                     streamLabels: sources.streamLabelMap,
                                                                     streamMetadata: sources.streamMetadataMap,
+                                                                    streamPresentations: sources.streamPresentationMap,
+                                                                    streamControls: sources.streamControlMap,
                                                                     hearthPlaybackSources: sources.hearthPlaybackSourceMap,
                                                                     hearthPlaybackReadiness: sources.hearthPlaybackReadinessMap,
                                                                     streamBingeGroups: sources.streamBingeGroupMap,

@@ -1,10 +1,33 @@
 import DenKit
 import Foundation
 
+/// Mid-playback slow-stream UI state kept on `PlayerModel` as a single value so per-source reset is one line.
+struct SlowStreamPromptState: Equatable {
+    /// True once this load has hit a measured speed shortfall or hold, keeping the quick-switch option in the
+    /// transport bar and stream picker even after the transient status banner fades.
+    var isShort = false
+    /// Mid-playback alert when the stream stops/holds because the connection can't keep up with its bitrate.
+    var noticePresented = false
+    var noticeDismissed = false
+
+    /// How long the picture must wait on a mid-playback shortfall before prompting to switch (if not already held).
+    static let promptAfter: TimeInterval = 10
+}
+
 /// Playback self-healing driven by the live telemetry snapshots the pump emits — split from `PlayerModel`
 /// so the model file stays about *what plays next*, and this stays about *keeping the current stream
 /// watchable*. The members it reaches are internal rather than private for exactly that split.
 extension PlayerModel {
+    func resetHealthState() {
+        bufferStatus = nil
+        slowStream = SlowStreamPromptState()
+        healthUnderruns = 0
+        underrunTimes = []
+        healthStarved = false
+        driftHighSince = nil
+        lastAutoResyncAt = Date.distantPast
+    }
+
     /// React to a live health snapshot (from the pump). Conservative — a one-off transient dip does
     /// nothing; only a chronic pattern acts. Two behaviours:
     ///  • repeated buffer underruns on a *confirmed* stream ⇒ the pipe can't sustain this source, so
@@ -123,12 +146,69 @@ extension PlayerModel {
                                                   softwareDecode: t.softwareDecode == true,
                                                   duration: progress.duration, position: progress.time,
                                                   at: ProcessInfo.processInfo.systemUptime)
-        guard status != bufferStatus else { return }
-        if let shortfall = status?.shortfall, bufferStatus?.shortfall == nil {
-            log.info(.player, "source \(index) short: origin delivering \(shortfall.arrivingMbps) Mbps, "
-                     + "release needs \(shortfall.neededMbps) Mbps")
+        if status != bufferStatus {
+            if let shortfall = status?.shortfall, bufferStatus?.shortfall == nil {
+                log.info(.player, "source \(index) short: origin delivering \(shortfall.arrivingMbps) Mbps, "
+                         + "release needs \(shortfall.neededMbps) Mbps")
+            }
+            bufferStatus = status
         }
-        bufferStatus = status
+        if !slowStream.isShort, status?.shortfall != nil || status?.holding == true || playbackSession.loadIsShort {
+            slowStream.isShort = true
+        }
+        updateSlowStreamNotice(waiting: waiting, status: status)
+    }
+
+    /// Known runtime for bitrate sizing: the player's resolved duration once probed, else the route's runtime.
+    var effectiveRuntime: TimeInterval? {
+        progress.duration > 0 ? progress.duration : expectedRuntime
+    }
+
+    /// The connection speed constraint measured on this link, combining the session's planned ceiling with any active
+    /// shortfall reading. nil when the link has shown no speed limit.
+    var measuredLinkMbps: Double? {
+        let live: Double? = bufferStatus?.shortfall.map { shortfall in
+            playbackSession.arrivingMbps ?? Double(shortfall.arrivingMbps)
+        }
+        return [playbackSession.planningMbps, live].compactMap { $0 }.min()
+    }
+
+    /// The smaller release offered while this one can't keep up: the best ready one that fits the measured rate, else
+    /// the smallest real step down (`PlaybackSession.suggestedAlternative`).
+    func smallerAlternative() -> (index: Int, bytes: Int)? {
+        let live: Double? = bufferStatus?.shortfall.map { shortfall in
+            playbackSession.arrivingMbps ?? Double(shortfall.arrivingMbps)
+        }
+        guard let pick = playbackSession.suggestedAlternative(liveMbps: live),
+              let bytes = sizes[candidates[pick]] else { return nil }
+        return (pick, bytes)
+    }
+
+    /// Quick-switch target surfaced in the transport bar and picker once this load has fallen short of its bitrate.
+    var speedSwitchSuggestion: (index: Int, bytes: Int)? {
+        slowStream.isShort ? smallerAlternative() : nil
+    }
+
+    /// Switch to a smaller release instead of waiting out a slow one, keeping the current playback position.
+    func playSmallerSource(_ target: Int) async {
+        log.info(.player, "viewer chose a smaller release (\(target))")
+        slowStream.noticePresented = false
+        playbackSession.viewerChosen.insert(target)
+        let resumeAt = progress.time > 0 ? progress.time : nil
+        await load(index: target, resumeAt: resumeAt)
+    }
+
+    /// Surface an actionable mid-playback switch prompt when Den pauses to buffer a release the link can't keep up
+    /// with, or when a shortfall keeps the picture waiting past `SlowStreamPromptState.promptAfter`.
+    private func updateSlowStreamNotice(waiting: Bool, status: PlaybackSession.BufferStatus?) {
+        let waitingOnShortfall = waiting && status?.shortfall != nil
+            && Date().timeIntervalSince(playheadMovedAt) >= SlowStreamPromptState.promptAfter
+        let shouldShow = videoConfirmed && !slowStream.noticeDismissed
+            && (status?.holding == true || waitingOnShortfall)
+            && smallerAlternative() != nil
+        if shouldShow != slowStream.noticePresented {
+            slowStream.noticePresented = shouldShow
+        }
     }
 
     /// After an underrun on a link a little short of the release, pause until the lead covers the shortfall, then

@@ -216,6 +216,8 @@ final class BingeCoordinator {
             isAutoAdvance: true, episodeTitle: next.name, episodeOverview: next.overview,
             airDate: next.airDate, headers: ordered.proxyHeaderMap, streamLabels: ordered.streamLabelMap,
             streamMetadata: ordered.streamMetadataMap,
+            streamPresentations: ordered.streamPresentationMap,
+            streamControls: ordered.streamControlMap,
             hearthPlaybackSources: ordered.hearthPlaybackSourceMap,
             hearthPlaybackReadiness: ordered.hearthPlaybackReadinessMap,
             hearthContinuityID: hearthContinuityID,
