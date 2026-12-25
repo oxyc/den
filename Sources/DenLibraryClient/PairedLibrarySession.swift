@@ -541,6 +541,7 @@ public final class PairedLibrarySession {
     /// Watches the TV's writes until the last sent command is confirmed or its deadline passes.
     var transportConfirmation: Task<Void, Never>?
     let confirmationWindows: (awake: TimeInterval, waking: TimeInterval)
+    let wakingHoldInterval: TimeInterval
     var playbackReceiptPoll: Task<Void, Never>?
     var cachedProfileEpisodeOpening: Task<Void, Never>?
     var remoteProfileKeyRotationInProgress = false
@@ -563,9 +564,11 @@ public final class PairedLibrarySession {
                 sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
                 transportConfirmation: (awake: TimeInterval, waking: TimeInterval) = (
                     RemotePlayback.awakeConfirmation, RemotePlayback.wakingConfirmation
-                )) async throws {
+                ),
+                wakingHoldInterval: TimeInterval = 3) async throws {
         self.sleep = sleep
         confirmationWindows = transportConfirmation
+        self.wakingHoldInterval = wakingHoldInterval
         let keys = LibraryWire.Keys(libraryKey: SymmetricKey(data: session.libraryKey))
         householdSession = session
         householdSessionStore = HouseholdSessionStore(secure: secureStore)

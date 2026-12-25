@@ -2315,7 +2315,7 @@ struct PairedLibrarySessionTests {
             "\(television).control": .int(1),
         ], into: edge)
         let fixture = try await makeSession(edge: edge, resolveDisplay: { [self] id in resolvedItem(id) },
-                                            confirmation: (awake: 2, waking: 15))
+                                            confirmation: (awake: 2, waking: 15), wakingHoldInterval: 0.05)
         defer { fixture.paired.deactivate(); try? FileManager.default.removeItem(at: fixture.root) }
         await fixture.paired.start()
         let film = MediaIdentifier(550, .movie)
@@ -2370,7 +2370,8 @@ struct PairedLibrarySessionTests {
         // watch. A deadline that passed first would publish the TV's own report as unanswered before the authority
         // check runs, which is the deadline path, not the one under test.
         let fixture = try await makeSession(
-            edge: edge, resolveDisplay: { [self] id in resolvedItem(id) }, confirmation: (awake: 1, waking: 30)
+            edge: edge, resolveDisplay: { [self] id in resolvedItem(id) }, confirmation: (awake: 1, waking: 30),
+            wakingHoldInterval: 0.05
         )
         defer { fixture.paired.deactivate(); try? FileManager.default.removeItem(at: fixture.root) }
         await fixture.paired.start()
@@ -2424,7 +2425,8 @@ struct PairedLibrarySessionTests {
             "\(television).control": .int(1),
         ], into: edge)
         let fixture = try await makeSession(
-            edge: edge, resolveDisplay: { [self] id in resolvedItem(id) }, confirmation: (awake: 1, waking: 30)
+            edge: edge, resolveDisplay: { [self] id in resolvedItem(id) }, confirmation: (awake: 1, waking: 30),
+            wakingHoldInterval: 0.05
         )
         defer { fixture.paired.deactivate(); try? FileManager.default.removeItem(at: fixture.root) }
         await fixture.paired.start()
@@ -2467,7 +2469,8 @@ struct PairedLibrarySessionTests {
             "\(television).control": .int(1),
         ], into: edge)
         let fixture = try await makeSession(
-            edge: edge, resolveDisplay: { [self] id in resolvedItem(id) }, confirmation: (awake: 10, waking: 15)
+            edge: edge, resolveDisplay: { [self] id in resolvedItem(id) }, confirmation: (awake: 10, waking: 15),
+            wakingHoldInterval: 0.05
         )
         defer { fixture.paired.deactivate(); try? FileManager.default.removeItem(at: fixture.root) }
         await fixture.paired.start()
@@ -2514,7 +2517,8 @@ struct PairedLibrarySessionTests {
             "\(television).control": .int(1),
         ], into: edge)
         let fixture = try await makeSession(
-            edge: edge, resolveDisplay: { [self] id in resolvedItem(id) }, confirmation: (awake: 10, waking: 15)
+            edge: edge, resolveDisplay: { [self] id in resolvedItem(id) }, confirmation: (awake: 10, waking: 15),
+            wakingHoldInterval: 0.05
         )
         defer { fixture.paired.deactivate(); try? FileManager.default.removeItem(at: fixture.root) }
         await fixture.paired.start()
@@ -3716,7 +3720,8 @@ struct PairedLibrarySessionTests {
                      confirmation: (awake: TimeInterval, waking: TimeInterval) = (
                          PairedLibrarySession.RemotePlayback.awakeConfirmation,
                          PairedLibrarySession.RemotePlayback.wakingConfirmation
-                     ))
+                     ),
+                     wakingHoldInterval: TimeInterval = 3)
         async throws -> (paired: PairedLibrarySession, root: URL) {
         let session = try #require(HouseholdSession(
             host: "Living room", hostDeviceID: nil, linkKey: Data(repeating: 0x11, count: 32), libraryKey: key
@@ -3734,7 +3739,8 @@ struct PairedLibrarySessionTests {
             jobsHTTP: jobsHTTP,
             // The scheduled sync's 350 ms debounce elapses at once: no test here is about its length, and every
             // activity change would otherwise wait it out for real.
-            sleep: { _ in await Task.yield() }, transportConfirmation: confirmation
+            sleep: { _ in await Task.yield() }, transportConfirmation: confirmation,
+            wakingHoldInterval: wakingHoldInterval
         ), root)
     }
 

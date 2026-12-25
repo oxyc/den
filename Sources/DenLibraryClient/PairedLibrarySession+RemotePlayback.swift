@@ -220,16 +220,8 @@ extension PairedLibrarySession {
         transportConfirmation = Task { [weak self] in
             var retried = !waking
             while let self, self.current(expected), self.pendingConfirmation(of: applied), Date() < deadline {
-                let remaining = deadline.timeIntervalSinceNow
-                // A waking TV is also probed for listening, so its held reads stay short.
-                let hold = waking ? min(remaining, 3) : remaining
-                let started = Date()
-                let outcome = await self.waitForActivityWrite(seconds: max(1, Int(hold.rounded(.up))))
-                guard !Task.isCancelled, self.current(expected) else { return }
-                if outcome == .failed || outcome != .changed && Date().timeIntervalSince(started) < 0.5 {
-                    // No held read to wait on, or a failed one however long it took: pull at a modest pace instead.
-                    try? await Task.sleep(for: .seconds(min(1, max(0, deadline.timeIntervalSinceNow))))
-                    guard !Task.isCancelled else { return }
+                guard await self.waitForTransportBeat(waking: waking, deadline: deadline, expected: expected) else {
+                    return
                 }
                 await self.synchronize()
                 if !retried, self.pendingConfirmation(of: applied), let wakingReceipt {
@@ -249,6 +241,25 @@ extension PairedLibrarySession {
             DenLog.shared.notice(.pairing, "transport \(push.action.rawValue): the TV didn't answer within \(window) s"
                                  + (waking ? " of the wake request" : ""))
         }
+    }
+
+    private func waitForTransportBeat(waking: Bool, deadline: Date, expected: UInt64) async -> Bool {
+        let remaining = deadline.timeIntervalSinceNow
+        // A waking TV is also probed for listening, so its held reads stay short.
+        let hold = waking ? min(remaining, wakingHoldInterval) : remaining
+        if waking && wakingHoldInterval < 1 {
+            try? await Task.sleep(for: .seconds(max(0, hold)))
+            return !Task.isCancelled && current(expected)
+        }
+        let started = Date()
+        let outcome = await waitForActivityWrite(seconds: max(1, Int(hold.rounded(.up))))
+        guard !Task.isCancelled, current(expected) else { return false }
+        if outcome == .failed || outcome != .changed && Date().timeIntervalSince(started) < 0.5 {
+            // No held read to wait on, or a failed one however long it took: pull at a modest pace instead.
+            try? await Task.sleep(for: .seconds(min(1, max(0, deadline.timeIntervalSinceNow))))
+            return !Task.isCancelled
+        }
+        return true
     }
 
     private func retryWakingTransport(

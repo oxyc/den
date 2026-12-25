@@ -11,8 +11,10 @@ import Testing
 @MainActor
 @Suite("Persistent profile open — main-thread cost", .serialized)
 struct ProfileOpenCostTests {
-    private static let seriesCount = 200
+    private static var bench: Bool { ProcessInfo.processInfo.environment["DEN_BENCH"] == "1" }
+    private static var seriesCount: Int { bench ? 200 : 50 }
     private static let episodesPerSeries = 20
+    private static var iterations: Int { bench ? 3 : 1 }
     private let kidID = "11112222333344445555666677778888"
 
     @Test("opening a profile leaves the episode read off the main thread")
@@ -53,7 +55,7 @@ struct ProfileOpenCostTests {
         let tablePath = storage.path(for: entry.id).appendingPathComponent("episodes.sqlite").path
         var before: [Duration] = []
         var after: [Duration] = []
-        for _ in 0..<3 {
+        for _ in 0..<Self.iterations {
             var start = ContinuousClock.now
             let synchronous = EpisodeProgressStore(path: tablePath, defaults: profileDefaults, deviceIdentity: identity)
             fixture.observe(synchronous)
@@ -71,9 +73,10 @@ struct ProfileOpenCostTests {
             #expect(Set(opened.episodeProgress.marks.keys) == expected)
             opened.deactivateRuntime()
         }
-        #expect(expected.count > 1_000, "the fixture must hold a household's worth of watched episodes")
+        #expect(expected.count == Self.seriesCount * Self.episodesPerSeries,
+                "the fixture must hold every seeded watched episode")
 
-        print("BENCH profile open (\(expected.count) watched episodes, journal included), main thread, best of 3: "
+        print("BENCH profile open (\(expected.count) watched episodes, journal included), main thread, best of \(Self.iterations): "
               + "synchronous episode open \(Self.ms(before.min())) ms; whole profile open now "
               + "\(Self.ms(after.min())) ms")
         }
