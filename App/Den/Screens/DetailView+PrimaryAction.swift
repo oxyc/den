@@ -50,6 +50,8 @@ extension DetailView {
                               mediaID: bundle.detail.identifier, headers: headerMap,
                               streamLabels: playable.streamLabelMap,
                               streamMetadata: playable.streamMetadataMap,
+                              streamPresentations: playable.streamPresentationMap,
+                              streamControls: playable.streamControlMap,
                               hearthPlaybackSources: playable.hearthPlaybackSourceMap,
                               hearthPlaybackReadiness: playable.hearthPlaybackReadinessMap,
                               firstSourceIsViewers: MovieReleaseMemory.standard.chosenStream(

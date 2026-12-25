@@ -1,6 +1,27 @@
 import DenKit
 import SwiftUI
 
+/// Whether a release's bitrate fits the link speed measured during playback. Shown only when a link
+/// ceiling has been observed, so healthy connections stay quiet while constrained ones surface what plays smoothly.
+enum StreamSpeedFit: String, Equatable {
+    case fits
+    case mayBuffer
+
+    var label: String {
+        switch self {
+        case .fits: "Fits speed"
+        case .mayBuffer: "May buffer"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .fits: "checkmark.circle"
+        case .mayBuffer: "exclamationmark.triangle"
+        }
+    }
+}
+
 /// One selectable source row — shared by the Sources screen (M3-04) and the in-player picker so the
 /// badges, size, and layout never drift between them. Renders pill badges from structured
 /// `StreamMetadata` (an addon like Den Scout supplies them; falls back to parsing the release file
@@ -15,6 +36,8 @@ struct StreamRow: View {
     var streamIdentity: String?
     var presentation: SourcePresentation?
     var sourceControl: SourceControl?
+    var estimatedMbps: Double?
+    var speedFit: StreamSpeedFit?
     var isBestPick = false
     var isCurrent = false
     /// The in-player picker reserves a leading checkmark column so rows align; Sources omits it.
@@ -29,6 +52,7 @@ struct StreamRow: View {
             StreamRowLabel(metadata: metadata, audioVerdict: audioVerdict, filename: filename,
                            streamIdentity: streamIdentity,
                            presentation: presentation, sourceControl: sourceControl,
+                           estimatedMbps: estimatedMbps, speedFit: speedFit,
                            isBestPick: isBestPick, isCurrent: isCurrent, showsSelection: showsSelection)
         }
         .buttonStyle(BareButtonStyle())
@@ -100,6 +124,8 @@ private struct StreamRowLabel: View {
     let streamIdentity: String?
     let presentation: SourcePresentation?
     let sourceControl: SourceControl?
+    let estimatedMbps: Double?
+    let speedFit: StreamSpeedFit?
     let isBestPick: Bool
     let isCurrent: Bool
     let showsSelection: Bool
@@ -135,6 +161,14 @@ private struct StreamRowLabel: View {
                             .padding(.horizontal, 8).padding(.vertical, 2)
                             .background(chipFill, in: Capsule())
                     }
+                    if let speedFit {
+                        Label(speedFit.label, systemImage: speedFit.systemImage)
+                            .font(.caption2.weight(speedFit == .fits ? .semibold : .regular))
+                            .foregroundStyle(speedFitStyle(speedFit))
+                            .padding(.horizontal, 8).padding(.vertical, 2)
+                            .background(chipFill, in: Capsule())
+                            .accessibilityIdentifier("stream_speed_fit_\(speedFit.rawValue)")
+                    }
                     if case .dubbed(let only) = audioVerdict {
                         Label(only.flatMap { LanguageCatalog.name($0) }.map { "\($0) dub" } ?? "Dubs only",
                               systemImage: "character.bubble")
@@ -159,7 +193,8 @@ private struct StreamRowLabel: View {
                     }
                     Spacer(minLength: 8)
                     if let size = metadata.sizeBytes {
-                        Text(StreamRow.sizeText(size)).font(.caption2).foregroundStyle(.secondary)
+                        Text(StreamRow.sizeSummary(bytes: size, estimatedMbps: estimatedMbps))
+                            .font(.caption2).foregroundStyle(.secondary)
                             .fixedSize()
                             .layoutPriority(2)
                     } else if let pack = metadata.packSizeBytes {
@@ -195,6 +230,14 @@ private struct StreamRowLabel: View {
     /// Chip fill that stays legible on both the dark list background and the white focus highlight.
     private var chipFill: Color {
         isFocused ? Color.black.opacity(0.1) : Color.white.opacity(0.15)
+    }
+
+    private func speedFitStyle(_ fit: StreamSpeedFit) -> AnyShapeStyle {
+        if isFocused { return AnyShapeStyle(Color.black) }
+        switch fit {
+        case .fits: return AnyShapeStyle(Color.accentColor)
+        case .mayBuffer: return AnyShapeStyle(Color.orange)
+        }
     }
 
     @ViewBuilder
@@ -251,5 +294,33 @@ extension StreamRow {
         let gib = Double(bytes) / 1_073_741_824
         if gib >= 1 { return gib >= 10 ? "\(Int(gib.rounded())) GB" : String(format: "%.1f GB", gib) }
         return "\(max(1, Int((Double(bytes) / 1_048_576).rounded()))) MB"
+    }
+
+    /// Size plus approximate average bitrate when runtime is known, e.g. "14 GB · ~18 Mbps".
+    static func sizeSummary(bytes: Int, estimatedMbps: Double?) -> String {
+        let size = sizeText(bytes)
+        guard let estimatedMbps, estimatedMbps.isFinite, estimatedMbps >= 0.5 else { return size }
+        return "\(size) · ~\(Int(estimatedMbps.rounded())) Mbps"
+    }
+
+    /// Estimated average bitrate in Mbps from a release's file size and runtime.
+    static func estimatedMbps(sizeBytes: Int?, runtime: TimeInterval?) -> Double? {
+        guard let sizeBytes, sizeBytes > 0, let runtime, runtime.isFinite, runtime > 0 else { return nil }
+        return Double(sizeBytes) * 8 / 1_000_000 / runtime
+    }
+
+    /// Compare a release's size/bitrate against a measured link ceiling using the same headroom rule as
+    /// `DeliveryRate.maxBytes`. Returns nil when no link constraint is active or the release is borderline.
+    static func speedFit(sizeBytes: Int?, runtime: TimeInterval?, linkMbps: Double?) -> StreamSpeedFit? {
+        guard let sizeBytes, sizeBytes > 0,
+              let runtime, runtime.isFinite, runtime > 0,
+              let linkMbps, linkMbps >= DeliveryRate.plausibleFloor else { return nil }
+        if let limit = DeliveryRate.maxBytes(mbps: linkMbps, runtime: runtime), sizeBytes <= limit {
+            return .fits
+        }
+        if let mbps = estimatedMbps(sizeBytes: sizeBytes, runtime: runtime), mbps > linkMbps {
+            return .mayBuffer
+        }
+        return nil
     }
 }

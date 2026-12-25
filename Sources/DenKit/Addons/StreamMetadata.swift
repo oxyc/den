@@ -204,6 +204,20 @@ public extension Sequence where Element == RankedStream {
         }, uniquingKeysWith: { first, _ in first })
     }
 
+    /// Per-stream producer presentation copy keyed by stream URL, so the in-player picker matches Sources.
+    var streamPresentationMap: [URL: SourcePresentation] {
+        Dictionary(compactMap { ranked in
+            ranked.stream.presentation.map { (ranked.stream.url, $0) }
+        }, uniquingKeysWith: { first, _ in first })
+    }
+
+    /// Per-stream neutral controls (availability tier, readiness, actions) keyed by stream URL.
+    var streamControlMap: [URL: SourceControl] {
+        Dictionary(compactMap { ranked in
+            ranked.stream.sourceControl.map { (ranked.stream.url, $0) }
+        }, uniquingKeysWith: { first, _ in first })
+    }
+
     /// Stable pack/release identity for each stream. Unlike its play URL, this can match the next episode.
     var streamBingeGroupMap: [URL: String] {
         Dictionary(compactMap { ranked in

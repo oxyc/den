@@ -225,6 +225,8 @@ final class PlayerModel {
     /// Seconds held ahead while the picture waits, and the origin's rate against the release's while it is short —
     /// shown over the picture so the viewer can see what is happening (`updateBufferStatus`). nil shows nothing.
     var bufferStatus: PlaybackSession.BufferStatus?
+    /// Slow-stream prompt and quick-switch state, grouped to keep `PlayerModel` compact (see `PlayerModel+Health`).
+    var slowStream = SlowStreamPromptState()
     /// How long the picture must have stood still before it counts as waiting for data, so an ordinary start or
     /// a brief seek doesn't flash a status line.
     static let waitingAfter: TimeInterval = 2
@@ -351,12 +353,7 @@ final class PlayerModel {
         firstTickTime = nil
         stallRecoveringUntil = Date.distantPast
         lastTelemetry = nil   // don't judge the new source's buffering by the previous source's pipe
-        bufferStatus = nil
-        healthUnderruns = 0
-        underrunTimes = []
-        healthStarved = false
-        driftHighSince = nil
-        lastAutoResyncAt = Date.distantPast
+        resetHealthState()
         pausedSince = nil
         seekReissues = 0
     }

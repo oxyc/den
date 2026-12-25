@@ -45,6 +45,10 @@ struct PlayRoute: Identifiable {
     /// Per-candidate structured metadata, keyed by URL, so the in-player picker shows the same badges
     /// as the Sources screen. Empty for the bundled sample / trailers.
     var streamMetadata: [URL: StreamMetadata] = [:]
+    /// Per-candidate display copy and neutral availability controls, so the in-player picker shows the
+    /// same availability tiers and release details as Sources.
+    var streamPresentations: [URL: SourcePresentation] = [:]
+    var streamControls: [URL: SourceControl] = [:]
     /// Neutral Hearth playback locators. URLs remain local candidate identities, never control endpoints.
     var hearthPlaybackSources: [URL: HearthPlaybackSource] = [:]
     var hearthPlaybackReadiness: [URL: SourceListReadiness] = [:]

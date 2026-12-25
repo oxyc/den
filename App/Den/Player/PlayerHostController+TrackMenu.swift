@@ -60,6 +60,12 @@ extension PlayerHostController {
         var groups: [UIMenuElement] = []
         if let audio = audioMenu() { groups.append(audio) }
         if let subtitles = subtitleMenu() { groups.append(subtitles) }
+        // One-click escape to a smaller release when the current stream falls behind the link speed.
+        if let title = inputs.smallerStreamTitle {
+            groups.append(UIAction(title: title, image: UIImage(systemName: "arrow.down.circle")) { [weak self] _ in
+                self?.onSwitchToSmallerStream?()
+            })
+        }
         // Stream picker — opens a full-screen cover (no rounded container to clip the rows, so
         // the full release names can wrap).
         if streams.count > 1, onShowStreams != nil {

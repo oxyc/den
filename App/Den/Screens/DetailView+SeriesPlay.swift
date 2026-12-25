@@ -79,6 +79,8 @@ extension DetailView {
                               episodeStillPath: nil, bingeGroup: ordered.first?.stream.behaviorHints.bingeGroup,
                               headers: headerMap, streamLabels: ordered.streamLabelMap,
                               streamMetadata: ordered.streamMetadataMap,
+                              streamPresentations: ordered.streamPresentationMap,
+                              streamControls: ordered.streamControlMap,
                               hearthPlaybackSources: ordered.hearthPlaybackSourceMap,
                               hearthPlaybackReadiness: ordered.hearthPlaybackReadinessMap,
                               streamBingeGroups: ordered.streamBingeGroupMap,

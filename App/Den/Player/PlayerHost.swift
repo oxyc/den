@@ -56,6 +56,9 @@ struct PlayerHost: UIViewControllerRepresentable {
     var subtitleResyncSource: SubtitleResyncSource?
     /// Open the full-screen stream picker (nil hides the menu entry).
     var onShowStreams: (() -> Void)?
+    /// One-click switch to a smaller release in the transport bar when the current stream can't keep up.
+    var smallerStreamTitle: String?
+    var onSwitchToSmallerStream: (() -> Void)?
     /// Dismiss the player and open the title's detail page (nil hides the button).
     var onShowDetails: (() -> Void)?
     /// Label for the transport-bar Skip button while a segment is under the playhead (nil hides it).
@@ -190,6 +193,9 @@ struct PlayerHost: UIViewControllerRepresentable {
         var metadata: StreamMetadata = StreamMetadata()
         /// Hearth display copy is presentation only and must never be parsed back into media facts.
         var usesSourcePresentation = false
+        /// Producer presentation copy and neutral availability controls, matching the Sources screen.
+        var presentation: SourcePresentation?
+        var sourceControl: SourceControl?
         /// Canonical identity (`opt:<sourceOptionID>`, `file:<filename>`, or URL) matching playback memories.
         var streamIdentity: String?
     }
@@ -222,6 +228,7 @@ struct PlayerHost: UIViewControllerRepresentable {
         controller.onSeek = onSeek
         controller.onPlayFromStart = onPlayFromStart
         controller.setStreams(streams, current: currentStream)
+        controller.setSmallerStreamAction(title: smallerStreamTitle, action: onSwitchToSmallerStream)
         controller.setNeutralTracks(
             neutralTracks, onAudio: onSelectNeutralAudio, onSubtitle: onSelectNeutralSubtitle,
             onEngineTracksUpdated: onNeutralEngineTracksUpdated

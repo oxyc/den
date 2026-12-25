@@ -91,6 +91,8 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
     var headers: [URL: [String: String]] = [:]
     var streamLabels: [URL: String] = [:]
     var streamMetadata: [URL: StreamMetadata] = [:]
+    var streamPresentations: [URL: SourcePresentation] = [:]
+    var streamControls: [URL: SourceControl] = [:]
     var hearthPlaybackSources: [URL: HearthPlaybackSource] = [:]
     var hearthPlaybackReadiness: [URL: SourceListReadiness] = [:]
     var hearthContinuityID: String?
@@ -275,7 +277,11 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
                             model?.toastMessage = nil
                         }
                     }
-            } else if let status = model?.bufferStatus { bufferStatusNotice(status) }
+            } else if let status = model?.bufferStatus {
+                bufferStatusNotice(status,
+                                   smallerBytes: model?.smallerAlternative()?.bytes,
+                                   hasMultipleStreams: liveStreams.count > 1)
+            }
         }
         .animation(.easeInOut, value: model?.toastMessage)
         .animation(.easeInOut, value: model?.preparing == nil)
@@ -507,6 +513,13 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
         } message: { model in
             Text(stuckMessage(model))
         }
+        .modifier(SlowStreamAlertModifier(
+            isPresented: slowStreamNoticeBinding,
+            model: model,
+            hasMultipleStreams: liveStreams.count > 1,
+            message: slowStreamMessage,
+            onShowStreams: { showStreams = true }
+        ))
         .alert("Getting the source ready… no progress yet", isPresented: preparingActionsBinding) {
             Button("Try another source") { Task { await model?.tryAnotherSource() } }
                 .accessibilityIdentifier("player_try_another_source")
@@ -657,6 +670,7 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
     private func playerHost(_ aether: AetherBackend, model: PlayerModel) -> some View {
         let streams = liveStreams
         let subs = effectiveExternalSubtitles(for: model)
+        let smallerSwitch = model.speedSwitchSuggestion
         return PlayerHost(engine: aether.engine, locale: locale, playTraceID: playTraceID, meta: playerMeta,
                    externalSubtitles: subs.0, externalSubtitleStreamID: subs.1,
                    externalSubtitleLookupSkipped: skipsExternalSubtitleLookup(for: model),
@@ -668,6 +682,10 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
                    onNeutralEngineTracksUpdated: { model.applyHearthSubtitleDelivery() },
                    subtitleResyncSource: resyncSource(for: model),
                    onShowStreams: streams.count > 1 ? { showStreams = true } : nil,
+                   smallerStreamTitle: smallerSwitch.map { "Smaller (\(StreamRow.sizeText($0.bytes)))" },
+                   onSwitchToSmallerStream: smallerSwitch.map { suggestion in
+                       { Task { await model.playSmallerSource(suggestion.index) } }
+                   },
                    onShowDetails: mediaID.map { id in
                        { persistProgress(final: true); model.stop(); dismiss(); router.push(id) }
                    },
@@ -704,7 +722,11 @@ struct PlayerView: View { // swiftlint:disable:this type_body_length
             // Reuses the language the player resolved for audio-track selection when labelling dubs.
             StreamSelectionView(streams: streams, current: model.currentStreamIndex,
                                 originalLanguage: seriesItem?.originalLanguage ?? fetchedOriginalLanguage,
-                                preferredAudio: app.preferences.preferredAudioLanguage) {
+                                preferredAudio: app.preferences.preferredAudioLanguage,
+                                runtime: model.effectiveRuntime,
+                                linkMbps: model.measuredLinkMbps,
+                                shortfall: model.bufferStatus?.shortfall,
+                                recommendedSmallerID: model.speedSwitchSuggestion?.index) {
                 model.selectStream(index: $0)
             }
         }
