@@ -26,24 +26,55 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.detect.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        if: ${{ github.event_name == 'workflow_run' }}
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 2
+      - name: Decide which CodeQL languages need analysis
+        id: detect
+        run: |
+          run_swift=false
+          if [ "${{ github.event_name }}" != "workflow_run" ]; then
+            run_swift=true
+          elif ! git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            run_swift=true
+          elif git diff --name-only HEAD~1 HEAD | grep -Eq '^(Sources/|Package\.swift$|Package\.resolved$|Vendor/DenCore/|\.github/workflows/codeql\.yml$)'; then
+            run_swift=true
+          fi
+          if [ "$run_swift" = "true" ]; then
+            echo 'matrix={"include":[{"language":"javascript-typescript","runner":"ubuntu-latest"},{"language":"swift","runner":"macos-26"}]}' >> "$GITHUB_OUTPUT"
+          else
+            echo 'matrix={"include":[{"language":"javascript-typescript","runner":"ubuntu-latest"}]}' >> "$GITHUB_OUTPUT"
+          fi
+
   analyze:
     name: Analyze ${{ matrix.language }}
+    needs: changes
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - language: javascript-typescript
-            runner: ubuntu-latest
-          # Swift analysis needs a real build, so it has to run on macOS with the toolchain.
-          # DenKit targets Swift 6 / macOS 15, so `macos-26` avoids competing for `xcode-27`.
-          - language: swift
-            runner: macos-26
+      matrix: ${{ fromJson(needs.changes.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Cache SwiftPM checkouts
+        if: matrix.language == 'swift'
+        uses: actions/cache@v4
+        with:
+          path: |
+            .build/checkouts
+            .build/workspace-state.json
+          key: codeql-spm-checkouts-${{ hashFiles('Package.resolved') }}
 
       # Resolve SwiftPM dependencies before CodeQL's DYLD_INSERT_LIBRARIES tracer attaches;
       # tracing git-remote-https on macOS hangs and fails cloning swift-sodium.
@@ -61,8 +92,9 @@ jobs:
         if: matrix.language == 'swift'
         # DenCore ships an ARM macOS slice, so compile the package for that target rather than
         # silently dropping its FFI module on another host triple. Dependencies were already resolved
-        # untraced above; disabling automatic resolution avoids SwiftPM stalling under libtrace.dylib.
-        run: swift build --triple arm64-apple-macosx15.0 --skip-update --disable-automatic-resolution
+        # untraced above; disabling automatic resolution avoids SwiftPM stalling under libtrace.dylib,
+        # and `-j 2` keeps 3-core runners from thrashing swap under the tracer.
+        run: swift build -j 2 --triple arm64-apple-macosx15.0 --disable-automatic-resolution
 
       - uses: github/codeql-action/analyze@v4
         with:

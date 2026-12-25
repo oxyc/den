@@ -15,6 +15,9 @@ struct LibrarySyncCostTests {
     private let keys = LibraryWire.Keys(libraryKey: SymmetricKey(data: Data(repeating: 9, count: 32)))
     private let device = "aaaaaaaaaaaaaaaa"
     private static let episodesPerSeries = 16
+    /// Full 500/500 (and 600/100) household-size fixtures run under `DEN_BENCH=1`; ordinary test runs use 50/50 so
+    /// every structural invariant and code path runs in seconds.
+    private static var bench: Bool { ProcessInfo.processInfo.environment["DEN_BENCH"] == "1" }
 
     private func at(_ seconds: Double) -> Date { Date(timeIntervalSince1970: 1_789_000_000 + seconds) }
 
@@ -263,7 +266,7 @@ struct LibrarySyncCostTests {
 
     @Test("a quiet sync re-derives nothing and a one-title sync only that title, at the size of a real library")
     func test_costAtRealSize() async throws {
-        let world = try await world(series: 500, films: 500)
+        let world = try await world(series: Self.bench ? 500 : 50, films: Self.bench ? 500 : 50)
         defer { try? FileManager.default.removeItem(at: world.directory) }
 
         let loadStart = Self.cpu()
@@ -360,7 +363,7 @@ struct LibrarySyncCostTests {
     /// the worst case for delivery, not the quiet one.
     @Test("opening the log at launch, its remote plays, and the delivery reads, at the size of a real library")
     func test_launchAndDeliveryAtRealSize() async throws {
-        let world = try await world(series: 500, films: 500)
+        let world = try await world(series: Self.bench ? 500 : 50, films: Self.bench ? 500 : 50)
         defer { try? FileManager.default.removeItem(at: world.directory) }
         try await connectDelivery(world.log)
         let first = await timed {
@@ -549,10 +552,11 @@ extension LibrarySyncCostTests {
     /// the episode store. 600 series, 1,200 season rows, 9,600 episodes.
     @Test("a settings row from another device or this one does not walk the episode store")
     func test_settingsRowsDoNotRestageEpisodes() async throws {
-        let world = try await world(series: 600, films: 100)
+        let seriesCount = Self.bench ? 600 : 50
+        let world = try await world(series: seriesCount, films: Self.bench ? 100 : 50)
         defer { try? FileManager.default.removeItem(at: world.directory) }
         let episodes = await world.episodes.episodeStates().count
-        #expect(episodes == 600 * Self.episodesPerSeries)
+        #expect(episodes == seriesCount * Self.episodesPerSeries)
         func staged(_ body: () async throws -> Void) async rethrows -> (states: Int, passes: Int) {
             let states = await world.log.episodeStatesStaged
             let passes = await world.log.libraryPasses

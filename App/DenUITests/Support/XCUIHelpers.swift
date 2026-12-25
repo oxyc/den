@@ -12,10 +12,16 @@ extension XCUIApplication {
         descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).firstMatch
     }
 
-    // Return "" rather than throwing when nothing is focused — focus is briefly empty during view
-    // transitions (e.g. genre chips swapping for posters), and a thrown query aborts the whole test.
-    var focusedIdentifier: String { let e = focusedElement; return e.exists ? e.identifier : "" }
-    var focusedLabel: String { let e = focusedElement; return e.exists ? e.label : "" }
+    /// Single-snapshot read of the currently-focused element's identifier and label.
+    /// Returns `("", "")` rather than throwing when nothing is focused — focus is briefly empty during view
+    /// transitions (e.g. genre chips swapping for posters), and a thrown query aborts the whole test.
+    func focusedSummary() -> (id: String, label: String) {
+        guard let snap = try? focusedElement.snapshot() else { return ("", "") }
+        return (snap.identifier, snap.label)
+    }
+
+    var focusedIdentifier: String { focusedSummary().id }
+    var focusedLabel: String { focusedSummary().label }
 
     /// From a freshly opened Detail, walk focus down to the actions row and across to Sources.
     ///
@@ -37,17 +43,17 @@ extension XCUIApplication {
     @discardableResult
     func focusFirstCategory() -> Bool {
         for _ in 0..<16 {
-            let id = focusedIdentifier
-            if id.hasPrefix("genre_chip_") { return true }
+            let focused = focusedSummary()
+            if focused.id.hasPrefix("genre_chip_") { return true }
             // From the poster grid or the full-area error/retry control the rail is to the LEFT; from the
             // search field / scope rows it's DOWN. The retry control can report the screen id (tab_search
             // shadows state_error when focused), so match it by its "Retry" label too.
-            if id.hasPrefix("poster_") || id == "state_error" || focusedLabel.contains("Retry") {
+            if focused.id.hasPrefix("poster_") || focused.id == "state_error" || focused.label.contains("Retry") {
                 XCUIRemote.shared.press(.left)
             } else {
                 XCUIRemote.shared.press(.down)
             }
-            usleep(150_000)
+            usleep(80_000)
         }
         return focusedIdentifier.hasPrefix("genre_chip_")
     }
@@ -65,15 +71,26 @@ enum Remote {
         until condition: () -> Bool
     ) -> Bool {
         if condition() { return true }
+        var current = app.focusedSummary()
         var lastFingerprint = ""
         for _ in 0..<max {
-            let before = app.focusedIdentifier + "|" + app.focusedLabel
+            let before = "\(current.id)|\(current.label)"
             XCUIRemote.shared.press(button)
-            usleep(150_000)   // animations are disabled under --uitesting → focus settles fast
-                              // (the loop re-checks the condition, so a rare slow settle just costs an extra iteration)
+            usleep(50_000)    // animations are disabled under --uitesting → focus settles fast
+                              // (the loop re-checks the condition, so a rare slow settle just costs an extra beat)
             if condition() { return true }
-            let after = app.focusedIdentifier + "|" + app.focusedLabel
-            if before == after && before == lastFingerprint { break }  // wall
+            current = app.focusedSummary()
+            let after = "\(current.id)|\(current.label)"
+            if before == after {
+                // Give a slower focus settle one brief beat before treating it as a wall.
+                usleep(100_000)
+                if condition() { return true }
+                current = app.focusedSummary()
+                let settled = "\(current.id)|\(current.label)"
+                if before == settled && before == lastFingerprint { break }  // wall
+                lastFingerprint = before
+                continue
+            }
             lastFingerprint = before
         }
         return condition()

@@ -99,7 +99,8 @@ struct ProfileKeyResetBackendTests {
 
     @Test("every lost response is resolved by lookup-first replay and the reset still completes")
     func lostResponseAtEveryRequest() async throws {
-        let baseline = try ProfileResetWorld()
+        // One live profile still exercises all 8 request kinds (household + member) while keeping replay cost low.
+        let baseline = try ProfileResetWorld(profileCount: 1)
         try await baseline.service().reset()
         let kinds = ["register", "source", "acquire", "changes", "batch", "lookup", "commit", "retire"]
         let counts = kinds.map { ($0, baseline.edge.count($0)) }
@@ -107,7 +108,7 @@ struct ProfileKeyResetBackendTests {
 
         for (kind, count) in counts {
             for nth in 0..<count {
-                let world = try ProfileResetWorld()
+                let world = try ProfileResetWorld(profileCount: 1)
                 world.edge.loseResponse(kind, nth: nth)
                 var finished = false
                 var interrupted = false
