@@ -34,7 +34,7 @@ final class ScreenUITests: XCTestCase {
     @discardableResult
     func scrollToFirstPoster(_ app: XCUIApplication) -> Bool {
         for _ in 0..<25 {
-            if firstPoster(app).waitForExistence(timeout: 2) { return true }
+            if firstPoster(app).waitForExistence(timeout: 0.3) { return true }
             XCUIRemote.shared.press(.down)
         }
         return firstPoster(app).waitForExistence(timeout: 2)
@@ -45,8 +45,9 @@ final class ScreenUITests: XCTestCase {
     @discardableResult
     func scrollToElement(_ app: XCUIApplication, _ identifier: String, timeout: TimeInterval = 10) -> Bool {
         let element = app.descendants(matching: .any)[identifier]
-        if element.waitForExistence(timeout: timeout) { return true }
+        if element.waitForExistence(timeout: min(timeout, 0.5)) { return true }
         return Remote.press(.down, in: app, max: 25) { element.exists }
+            || element.waitForExistence(timeout: min(timeout, 2))
     }
 
     // M1-05 Home — rows render; empty + error states.

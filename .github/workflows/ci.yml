@@ -41,7 +41,14 @@ jobs:
               - 'scripts/test-denkit.sh'
             app:
               - '.github/workflows/ci.yml'
-              - 'App/**'
+              - 'App/Den/**'
+              - 'App/Den-Info.plist'
+              - 'App/DenTopShelf/**'
+              - 'App/Shared/**'
+              - 'App/Config/**'
+              - 'App/DenLogicTests/**'
+              - 'App/DenUITests/**'
+              - 'App/Den.xcodeproj/**'
               - 'Sources/**'
               - 'Package.swift'
               - 'Vendor/DenCore/**'
@@ -68,10 +75,23 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+      - name: Cache pinned SwiftLint binary
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/den/swiftlint
+          key: swiftlint-macos26-${{ hashFiles('scripts/swiftlint.sh') }}
       - name: Pinned SwiftLint (strict — new warnings are errors)
-        run: scripts/swiftlint.sh
+        run: DEN_SWIFTLINT_CACHE="$HOME/.cache/den/swiftlint" scripts/swiftlint.sh
+      - name: Cache SwiftPM build artifacts
+        uses: actions/cache@v4
+        with:
+          path: .build
+          key: swift-macos26-${{ hashFiles('Package.resolved', 'Package.swift') }}-${{ github.sha }}
+          restore-keys: |
+            swift-macos26-${{ hashFiles('Package.resolved', 'Package.swift') }}-
       - name: DenKit unit/contract/integration tests + coverage gate
         run: |
+          find .build -type d -name codecov -exec rm -rf {} + 2>/dev/null || true
           DENKIT_TEST_TIMEOUT_SECONDS=600 bash scripts/test-denkit.sh --no-parallel --enable-code-coverage
           bash scripts/coverage-gate.sh
 
@@ -154,19 +174,43 @@ jobs:
 
           echo "Using tvOS simulator '$device_name' ($device_id) from $runtime_id"
           echo "destination=platform=tvOS Simulator,id=$device_id" >> "$GITHUB_OUTPUT"
+          xcrun simctl boot "$device_id" >/dev/null 2>&1 || true
+      - name: Cache Xcode SwiftPM checkouts
+        id: spm-cache
+        uses: actions/cache@v4
+        with:
+          path: .ci-cache/SourcePackages
+          key: xcode-spm-${{ hashFiles('App/Den.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+      - name: Cache Xcode compilation cache
+        uses: actions/cache@v4
+        with:
+          path: .ci-cache/DerivedData/CompilationCache.noindex
+          key: xcode27-cc-${{ hashFiles('App/Den.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}-${{ github.sha }}
+          restore-keys: |
+            xcode27-cc-${{ hashFiles('App/Den.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}-
       - name: Create the example Secrets (UI tests use --uitesting mock data)
         run: cp App/Config/Secrets.example.xcconfig App/Config/Secrets.xcconfig
       - name: XCUITests on the tvOS simulator (coverage via the scheme)
+        env:
+          SPM_CACHE_HIT: ${{ steps.spm-cache.outputs.cache-hit }}
         run: |
+          spm_flags=(-clonedSourcePackagesDirPath "$PWD/.ci-cache/SourcePackages")
+          if [ "$SPM_CACHE_HIT" = "true" ]; then
+            spm_flags+=(-disableAutomaticPackageResolution -skipPackageUpdates)
+          fi
           xcodebuild test -project App/Den.xcodeproj -scheme Den \
+            -derivedDataPath "$PWD/.ci-cache/DerivedData" \
+            "${spm_flags[@]}" \
             -destination '${{ steps.tvos-destination.outputs.destination }}' \
             -skip-testing:DenUITests/RenderingPerfUITests \
             -parallel-testing-enabled NO \
-            -resultBundlePath TestResults.xcresult
+            -resultBundlePath TestResults.xcresult \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_PATH="$PWD/.ci-cache/DerivedData/CompilationCache.noindex"
       - name: App/view coverage gate (≥60%)
         run: bash scripts/coverage-gate.sh
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: failure()
         with:
           name: xcresult
           path: TestResults.xcresult

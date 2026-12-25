@@ -92,20 +92,23 @@ struct RedactorTests {
     }
 
     /// Typical device-log lines, most with nothing to redact. Timings are printed (`BENCH`), not asserted; what is
-    /// asserted is that the prefiltered answer is the unfiltered one for every line.
+    /// asserted is that the prefiltered answer is the unfiltered one for every line. Set `DEN_BENCH=1` for the full
+    /// 2,000 × 5 timing run; ordinary CI runs a compact 100 × 1 pass covering the same line classes.
     @Test("benchmark: redacting a realistic mix of log lines")
     func benchmark_redact() {
-        let lines = (0..<2_000).map { i -> String in
+        let bench = ProcessInfo.processInfo.environment["DEN_BENCH"] == "1"
+        let lines = (0..<(bench ? 2_000 : 100)).map { i -> String in
             switch i % 10 {
             case 0: "addon GET https://scout.example/cfg/stream/movie/tt\(i).json 200 rid=\(i)"
             case 1: "sync pushed \(i) rows token=SEK\(i)"
             default: "ui: tab Home appeared, rows=\(i % 17) focus=poster \(i) cached=true"
             }
         }
+        let iterations = bench ? 5 : 1
         func time(_ redact: (String) -> String) -> (Duration, [String]) {
             var best = Duration.seconds(1_000)
             var out: [String] = []
-            for _ in 0..<5 {
+            for _ in 0..<iterations {
                 let start = ContinuousClock.now
                 out = lines.map(redact)
                 best = min(best, start.duration(to: .now))
@@ -115,7 +118,7 @@ struct RedactorTests {
         let (before, expected) = time(Self.unfiltered)
         let (after, actual) = time(redactor.redact)
         #expect(actual == expected)
-        print("BENCH redactor (2,000 lines, 80% clean): unfiltered \(before), prefiltered \(after)")
+        print("BENCH redactor (\(lines.count) lines, 80% clean): unfiltered \(before), prefiltered \(after)")
     }
 }
 

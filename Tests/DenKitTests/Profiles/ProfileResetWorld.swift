@@ -18,9 +18,11 @@ struct ProfileResetWorld {
     let profiles: [(id: String, key: Data)]
     var household: LibraryWire.Keys { keys(householdKey) }
 
-    init(extraRow: (profile: Int, name: String)? = nil) throws {
+    init(profileCount: Int = 3, extraRow: (profile: Int, name: String)? = nil) throws {
         let bytes: [UInt8] = [17, 34, 51]
-        profiles = zip(resetProfileIDs, bytes).map { ($0, Data(repeating: $1, count: 32)) }
+        profiles = Array(zip(resetProfileIDs, bytes).prefix(profileCount)).map {
+            ($0, Data(repeating: $1, count: 32))
+        }
         for (index, profile) in profiles.enumerated() {
             var rows = try [Self.sealed(name: "prefs", keys: keys(profile.key)),
                             Self.sealed(name: "plugins", keys: keys(profile.key))]
@@ -33,7 +35,7 @@ struct ProfileResetWorld {
             edge.seed(id: keys(profile.key).id, token: keys(profile.key).token,
                       memberProof: keys(profile.key).member, wireMin: 4, rows: rows)
         }
-        let directory = try resetDirectory()
+        let directory = try resetDirectory(profileCount: profileCount)
         let materialized = try SyncCore.profilesMaterialize(directory)
         let plaintext = try #require(LibraryWire.fromBase64url(materialized.plaintext))
         let profilesRow = try LibraryWire.seal(plaintext, name: "profiles", keys: keys(householdKey))
@@ -128,9 +130,10 @@ struct ProfileResetWorld {
             Issue.record("the successor household holds no profile directory")
             return
         }
-        #expect(directory.liveEntries.map(\.library.keyVersion) == [2, 2, 2])
+        #expect(directory.liveEntries.map(\.library.keyVersion) == Array(repeating: 2, count: profiles.count))
         let newKeys = directory.liveEntries.map(\.library.key)
-        #expect(Set(newKeys).count == 3 && Set(newKeys).isDisjoint(with: profiles.map(\.key) + [householdKey, adopted]))
+        #expect(Set(newKeys).count == profiles.count
+                && Set(newKeys).isDisjoint(with: profiles.map(\.key) + [householdKey, adopted]))
         for key in newKeys {
             let moved = edge.library(id(of: key))
             #expect(moved?.wireMin == 4 && moved?.retired == false)
@@ -148,11 +151,19 @@ struct ProfileResetWorld {
     }
 }
 
-func resetDirectory() throws -> JSONValue {
+func resetDirectory(profileCount: Int = 3) throws -> JSONValue {
     let owner = resetProfileIDs[0]
     let kid = resetProfileIDs[1]
     let adult = resetProfileIDs[2]
     let deleted = "aaaaaaaabbbbccccddddeeeeffff0000"
+    let liveEntries = [
+        "\"\(owner)\":\(resetEntry(id: owner, role: "owner", keyByte: 17, clock: 1, deleted: false))",
+        "\"\(kid)\":\(resetEntry(id: kid, role: "kid", keyByte: 34, clock: 10, deleted: false))",
+        "\"\(adult)\":\(resetEntry(id: adult, role: "adult", keyByte: 51, clock: 20, deleted: false))",
+    ].prefix(profileCount)
+    let allEntries = (Array(liveEntries) + [
+        "\"\(deleted)\":\(resetEntry(id: deleted, role: "kid", keyByte: 68, clock: 30, deleted: true))",
+    ]).joined(separator: ",\n      ")
     let json = """
     {"format":4,"kind":"profiles","schema":1,"owner":"\(owner)",
      "migration":{"version":1,"attempt":"fedcba9876543210fedcba9876543210",
@@ -160,10 +171,7 @@ func resetDirectory() throws -> JSONValue {
       "backup":{"id":"backup-7","digest":"\(String(repeating: "b", count: 64))"},
       "ownerProfile":"\(owner)","ownerHead":"\(String(repeating: "c", count: 64))"},
      "profiles":{
-      "\(owner)":\(resetEntry(id: owner, role: "owner", keyByte: 17, clock: 1, deleted: false)),
-      "\(kid)":\(resetEntry(id: kid, role: "kid", keyByte: 34, clock: 10, deleted: false)),
-      "\(adult)":\(resetEntry(id: adult, role: "adult", keyByte: 51, clock: 20, deleted: false)),
-      "\(deleted)":\(resetEntry(id: deleted, role: "kid", keyByte: 68, clock: 30, deleted: true))}}
+      \(allEntries)}}
     """
     return try JSONValue.parse(Data(json.utf8))
 }
