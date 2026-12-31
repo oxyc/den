@@ -642,8 +642,11 @@ final class LibraryLogSync {
         case .value(let old):
             guard joined != old else { return true }
             await sync()
-            if let log = await openLog(), await log.moved {
-                // A reset on another device moved the library away: nothing is left here to carry.
+            let log = await openLog()
+            let (moved, startRefused) = (await log?.moved == true, await log?.startRefusedAt != nil)
+            if moved || startRefused {
+                // A reset on another device moved the library away, or den-edge never started it: there is nothing on
+                // den-edge to carry or end, and what this TV holds goes up with the joined library's first sync.
                 guard adopt(joined, restoring: old) else { return false }
                 await sync()
             } else {
@@ -792,6 +795,8 @@ final class LibraryLogSync {
     func rememberUpdateRequired(_ minimum: Int?, for expectedLibraryID: String? = nil,
                                 generation expectedGeneration: UInt64? = nil) async {
         guard expectedGeneration == nil || profileRuntimeGeneration == expectedGeneration else { return }
+        // A minimum this host already speaks refused only the older wire that client used: updating changes nothing.
+        if let minimum, minimum <= wireVersion { return }
         guard let log = await openLog() else { return }
         guard expectedLibraryID == nil || log.libraryID == expectedLibraryID else { return }
         await log.rememberUpdateRequired(minimum)

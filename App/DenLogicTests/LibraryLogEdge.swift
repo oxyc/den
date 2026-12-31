@@ -34,6 +34,8 @@ final class LogEdge: HTTPClient, @unchecked Sendable {
     var refuseWireThrough: Int?
     /// Refuse only a provisional move client, identified by its proof of membership in the old library.
     var refuseMemberRoutes = false
+    /// Refuse the first write of a library nobody started, as den-edge does for a device that is no member.
+    var refuseNewLibraries = false
     private var requestCountValue = 0
     /// A den-edge from before successor tags: it ignores `x-den-successor`, so its `410` names none.
     var legacy = false
@@ -228,6 +230,9 @@ final class LogEdge: HTTPClient, @unchecked Sendable {
     /// Called under `lock`.
     private func batch(_ id: String, _ request: URLRequest) -> Answer {
         batchDestinations.append(id)
+        if refuseNewLibraries, libraries[id] == nil {
+            return Answer(status: 403, body: ["error": "new_libraries_closed"])
+        }
         var library = libraries[id] ?? Library(
             wireMinimum: request.value(forHTTPHeaderField: "x-den-wire-min").flatMap(Int.init) ?? 2,
             member: request.value(forHTTPHeaderField: "x-den-library-member"))
