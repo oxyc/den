@@ -554,8 +554,14 @@ public actor LibraryLog {
                 wireMinimum = Int(String(decoding: value, as: UTF8.self)) ?? 2
             } else if key == Self.updateRequiredKey {
                 let fields = String(decoding: value, as: UTF8.self).split(separator: " ")
-                updateRequiredAtWire = fields.first.flatMap { Int($0) }
-                updateRequiredMinimum = fields.dropFirst().first.flatMap { Int($0) }
+                let refusedWire = fields.first.flatMap { Int($0) }
+                let minimum = fields.dropFirst().first.flatMap { Int($0) }
+                // A minimum that wire already met came from a short-lived client on an older one, not from this build:
+                // it isn't restored, and if den-edge does refuse this build, the next pull latches it again.
+                if let refusedWire, refusedWire < minimum ?? .max {
+                    updateRequiredAtWire = refusedWire
+                    updateRequiredMinimum = minimum
+                }
             } else if key == Self.profileDirectoryKey {
                 continue
             } else if key.hasPrefix(Self.approvalsPrefix) {
