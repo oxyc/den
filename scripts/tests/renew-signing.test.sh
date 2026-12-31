@@ -83,7 +83,22 @@ EOF
 cat >"$TMP/bin/osascript" <<'EOF'
 #!/bin/sh
 if [ "$1" = -e ]; then
-	case "$2" in *'to quit'*) echo quit >>"$DEN_RENEW_TEST_QUIT_CALLS"; exit 0 ;; esac
+	case "$2" in
+		*'to quit'*)
+			echo quit >>"$DEN_RENEW_TEST_QUIT_CALLS"
+			if [ "${DEN_RENEW_TEST_QUIT_RACE:-0}" = 1 ]; then
+				rm -f "$DEN_RENEW_TEST_XCODE_RUNNING_FILE"
+				echo "Xcode got an error: Application isn't running. (-600)" >&2
+				exit 1
+			fi
+			if [ ! -e "$DEN_RENEW_TEST_XCODE_RUNNING_FILE" ]; then
+				echo "Xcode got an error: Application isn't running. (-600)" >&2
+				exit 1
+			fi
+			rm -f "$DEN_RENEW_TEST_XCODE_RUNNING_FILE"
+			exit 0
+			;;
+	esac
 fi
 script=$(cat)
 if printf '%s\n' "$script" | grep -q 'stop doc'; then
@@ -137,10 +152,10 @@ case "$DEN_RENEW_TEST_MODE" in
 	*) exit 99 ;;
 esac
 EOF
-# Xcode is never running in a case: the stubbed quit above stands in for it having quit.
+# Reflect whether the case marked Xcode.app as running (removed when the quit stub runs).
 cat >"$TMP/bin/pgrep" <<'EOF'
 #!/bin/sh
-exit 1
+[ -n "${DEN_RENEW_TEST_XCODE_RUNNING_FILE:-}" ] && [ -e "$DEN_RENEW_TEST_XCODE_RUNNING_FILE" ]
 EOF
 chmod +x "$TMP/bin/security" "$TMP/bin/mv" "$TMP/bin/renew-test-action" "$TMP/bin/xcodebuild" "$TMP/bin/osascript" "$TMP/bin/pgrep"
 
@@ -200,6 +215,8 @@ new_case() {
 	export DEN_RENEW_TEST_ACTION_CANCEL=$CASE_DIR/action-cancel
 	export DEN_RENEW_TEST_ACTION_STOPPED=$CASE_DIR/action-stopped
 	export DEN_RENEW_TEST_RESTORE_RACE=$CASE_DIR/restore-race
+	export DEN_RENEW_TEST_XCODE_RUNNING_FILE=$CASE_DIR/xcode-running
+	export DEN_RENEW_TEST_QUIT_RACE=0
 	export DEN_RENEW_TEST_MODE=success
 	export DEN_RENEW_TEST_FAIL_MOVE=0
 	export DEN_RENEW_TEST_BUNDLE=com.example.den
@@ -236,12 +253,28 @@ check "malformed installed profile remains untouched" test -e "$PROFILES/malform
 check "malformed fixture is decoded only once in the bounded snapshot" test "$(wc -l <"$DEN_RENEW_TEST_SECURITY_CALLS" | tr -d ' ')" -eq 3
 
 new_case stale-extension
+: >"$DEN_RENEW_TEST_XCODE_RUNNING_FILE"
 cp "$TMP/fixtures/base-old.mobileprovision" "$PROFILES/base.mobileprovision"
 cp "$TMP/fixtures/extension-stale.mobileprovision" "$PROFILES/extension.mobileprovision"
 run_renew DenMobile iphoneos if-needed >"$CASE_DIR/out" 2>"$CASE_DIR/err"
 check "stale extension renews the complete graph" test "$(wc -l <"$DEN_RENEW_TEST_BUILD_CALLS" | tr -d ' ')" -eq 1
-check "renewal quits Xcode before building" test "$(wc -l <"$DEN_RENEW_TEST_QUIT_CALLS" | tr -d ' ')" -eq 1
+check "renewal quits a running Xcode before building" test "$(wc -l <"$DEN_RENEW_TEST_QUIT_CALLS" | tr -d ' ')" -eq 1
 check "graph reports its earliest renewed expiry" grep -q 'app graph expires 2099-06-01T00:00:00Z' "$CASE_DIR/out"
+
+new_case xcode-not-running
+cp "$TMP/fixtures/base-old.mobileprovision" "$PROFILES/base.mobileprovision"
+cp "$TMP/fixtures/extension-old.mobileprovision" "$PROFILES/extension.mobileprovision"
+run_renew DenMobile iphoneos >"$CASE_DIR/out" 2>"$CASE_DIR/err"
+check "renewal skips AppleScript quit when Xcode binary is not running" test ! -s "$DEN_RENEW_TEST_QUIT_CALLS"
+check "renewal still builds when Xcode was not running" test "$(wc -l <"$DEN_RENEW_TEST_BUILD_CALLS" | tr -d ' ')" -eq 1
+
+new_case xcode-quit-race
+: >"$DEN_RENEW_TEST_XCODE_RUNNING_FILE"
+export DEN_RENEW_TEST_QUIT_RACE=1
+cp "$TMP/fixtures/base-old.mobileprovision" "$PROFILES/base.mobileprovision"
+cp "$TMP/fixtures/extension-old.mobileprovision" "$PROFILES/extension.mobileprovision"
+run_renew DenMobile iphoneos >"$CASE_DIR/out" 2>"$CASE_DIR/err"
+check "renewal tolerates Xcode exiting with -600 during quit" test "$(wc -l <"$DEN_RENEW_TEST_BUILD_CALLS" | tr -d ' ')" -eq 1
 
 new_case success
 cp "$TMP/fixtures/base-old.mobileprovision" "$PROFILES/base.mobileprovision"

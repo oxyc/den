@@ -249,8 +249,12 @@ xcodebuild -resolvePackageDependencies -project "$project" -scheme "$scheme" >/d
 
 # A running Xcode keeps the profile list it read at launch: with the old profiles moved aside it
 # still signs against their paths ("Build input file cannot be found: …mobileprovision"). Quit it so
-# the build below starts from a fresh scan.
-osascript -e 'if application "Xcode" is running then tell application "Xcode" to quit'
+# the build below starts from a fresh scan. Gate on the Xcode binary itself rather than AppleScript's
+# `application "Xcode" is running`, which can report true when a helper like DTServiceHub is alive
+# without Xcode.app and then fail `quit` with -600.
+if pgrep -x Xcode >/dev/null; then
+	osascript -e 'tell application "Xcode" to quit' || ! pgrep -x Xcode >/dev/null
+fi
 waited=0
 while pgrep -x Xcode >/dev/null; do
 	waited=$((waited + 1))
