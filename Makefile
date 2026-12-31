@@ -53,7 +53,7 @@ XCB = scripts/xcodebuild-shared.sh
 # rejected outside `test`, hence the build settings the scheme's flag would set.)
 NO_COVERAGE = CLANG_COVERAGE_MAPPING=NO CLANG_COVERAGE_MAPPING_LINKER_ARGS=NO
 
-.PHONY: packages verify verify-full verify-fast check-app check-app-release check-app-paid-release check-device-release check-ios-app check-ios-app-release check-ios-app-paid-release check-ios-device-release check-ios-tests check-ios-ui-tests-ipad release-preflight release-local cheap lint no-stubs settings-lint a11y-lint test-scripts test-denkit test-denkit-full test-denkit-cov test-deploy test-ios test-ui test-ui-smoke perf-ui coverage-gate secrets logs bootstrap clean clean-build clean-build-cache prune-build-cache clean-worktrees sims-prune tv tv-build tv-secrets tv-renew phone phone-build phone-install phone-trace phone-paid phone-launch phone-renew ipad ipad-renew tv-devices icon conformance
+.PHONY: packages verify verify-full verify-fast check-app check-app-release check-app-paid-release check-device-release check-ios-app check-ios-app-release check-ios-app-paid-release check-ios-device-release check-ios-tests check-ios-ui-tests-ipad release-preflight release-local cheap lint no-stubs settings-lint a11y-lint test-scripts test-denkit test-denkit-full test-denkit-cov test-deploy test-ios test-ui test-ui-smoke perf-ui coverage-gate secrets logs bootstrap clean clean-build clean-build-cache prune-build-cache clean-worktrees sims-prune tv tv-build tv-ipa tv-secrets tv-renew phone phone-build phone-install phone-trace phone-paid phone-launch phone-renew ipad ipad-renew tv-devices icon conformance
 
 # The cheap, independent checks bundled so they overlap the long UI track.
 # verify needs coverage (for the gate); the dev lane uses plain `swift test` (~2× faster).
@@ -326,6 +326,15 @@ tv-build: tv-secrets packages ## Build + sign exactly what `make tv` installs, w
 tv: tv-build ## Build + install + launch on the paired physical Apple TV (free 7-day signing; see one-time setup above)
 	xcrun devicectl device install app --device $(TV_DEVICE) "$(TV_APP)"
 	bundle_id=$$(scripts/app-bundle-identifier.sh "$(TV_APP)"); xcrun devicectl device process launch --terminate-existing --device $(TV_DEVICE) "$$bundle_id" $(TV_ARGS)
+
+# The app carries this checkout's private build settings, so the .ipa is for your own atvloadly only: never publish it.
+tv-ipa: tv-build ## Package exactly what `make tv` installs as .build/Den.ipa, for atvloadly to install and keep signed
+	rm -rf .build/ipa .build/Den.ipa
+	mkdir -p .build/ipa/Payload
+	ditto "$(TV_APP)" .build/ipa/Payload/Den.app
+	ditto -c -k --norsrc --keepParent .build/ipa/Payload .build/Den.ipa
+	rm -rf .build/ipa
+	@echo "✅ make tv-ipa: $(CURDIR)/.build/Den.ipa"
 
 tv-paid: tv-secrets packages ## Build + install + launch with Top Shelf, App Groups and SharePlay (paid Apple Developer account)
 	$(call require_device,TV_DEVICE,DEN_TV_DEVICE)

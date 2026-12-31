@@ -53,6 +53,14 @@ seven days; the commands renew it through Xcode when it is missing or about to e
 it). The paid targets (`make tv-paid`, `make phone-paid`) add Top Shelf, widgets, the share extension, App
 Groups and SharePlay and need the paid Apple Developer Program.
 
+To keep Den signed without weekly builds, let [atvloadly](https://github.com/bitxeno/atvloadly) own the app
+between them: `make tv-ipa` packages what `make tv` would install as `.build/Den.ipa`, and atvloadly installs it
+and re-signs it before the seven days run out. Two settings make both update the same app and keep its data:
+sign in to atvloadly with the Apple ID behind `DEN_DEVELOPMENT_TEAM`, and enter your `DEN_BUNDLE_IDENTIFIER` as
+its custom bundle identifier (left empty, it appends the team id and installs a second Den). Turn its refresh off
+while you use `make tv`, or it puts its older copy back. The `.ipa` contains your private build settings, so
+don't publish it.
+
 The simulator has no hardware video decoder, so everything there plays on AetherEngine's software path.
 Native AVPlayer playback, seek previews and AVKit transport behaviour can only be checked on a device.
 
