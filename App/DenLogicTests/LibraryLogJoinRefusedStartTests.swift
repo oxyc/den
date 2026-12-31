@@ -1,3 +1,4 @@
+import CryptoKit
 import DenKit
 import Foundation
 import Testing
@@ -8,14 +9,14 @@ import Testing
 @MainActor
 @Suite("Joining from a TV whose own library den-edge won't start")
 struct LibraryLogJoinRefusedStartTests {
-    @Test("it takes a profile household's library, and isn't told to update")
-    func test_join_profileHousehold() async throws {
+    @Test("it takes the household's library, with profiles (5) or without (4), and isn't told to update", arguments: [4, 5])
+    func test_join(minimum: Int) async throws {
         try await withRetiredSQLiteFixture { try SQLiteTestRoot(prefix: "library-log-join-refused") } operation: { fixture in
         let edge = LogEdge()
         let joined = Data(repeating: 5, count: 32)
         let household = LibraryLogSyncTests.id(joined.base64EncodedString())
-        edge.setWireMinimum(household, 5)
-        edge.refuseWireThrough = 4
+        edge.setWireMinimum(household, minimum)
+        edge.refuseWireThrough = minimum - 1
         edge.refuseNewLibraries = true
         let keychain = InMemorySecureStore()
         let library = LibraryModel(store: InMemoryLibraryStore())
@@ -36,7 +37,10 @@ struct LibraryLogJoinRefusedStartTests {
         #expect(keychain.string(for: .libraryKey) == joined.base64EncodedString())
         #expect(formats.last?.startRefused == false)
         #expect(formats.last?.updateRequired == false)
-        #expect(edge.count(household) > 0, "what the TV saved before joining goes with it")
+        let titles = edge.opened(household, keys: LibraryWire.Keys(libraryKey: SymmetricKey(data: joined)))
+            .filter { $0.name == "title:movie:550" }
+        #expect(titles.count == (minimum == 4 ? 1 : 0), "a household with profiles holds no titles")
+        #expect(await library.store.item(MediaIdentifier(550, .movie)) != nil, "the TV keeps what it had")
         #expect(!edge.exists(LibraryLogSyncTests.id(own)))
         }
     }

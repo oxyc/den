@@ -646,7 +646,8 @@ final class LibraryLogSync {
             let (moved, startRefused) = (await log?.moved == true, await log?.startRefusedAt != nil)
             if moved || startRefused {
                 // A reset on another device moved the library away, or den-edge never started it: there is nothing on
-                // den-edge to carry or end, and what this TV holds goes up with the joined library's first sync.
+                // den-edge to carry or end. This TV's own titles go up with the joined library's first sync, or stay here
+                // when that is a household with profiles, which holds none.
                 guard adopt(joined, restoring: old) else { return false }
                 await sync()
             } else {
