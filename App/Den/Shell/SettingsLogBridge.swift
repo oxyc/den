@@ -303,8 +303,11 @@ extension SettingsLogBridge {
             || (preferredStamp != nil && preferredStamp == explicitStamp)
         let allowsLegacyWrite = touchesPreferred && !touchesExplicit
         let hasCompletePair = touchesPreferred && touchesExplicit && stampsAreAtomic
+        // A TV with no choice of its own has nothing a split write could tear, and refusing one would send its
+        // Automatic back over the choice on every device. It takes what the members read as.
+        let hasNoChoice = SubtitlePreferenceContract.keys.allSatisfy { defaults.object(forKey: $0) == nil }
         let subtitleInput = changes.filter { SubtitlePreferenceContract.keys.contains($0.key) }
-        guard allowsLegacyWrite || hasCompletePair,
+        guard allowsLegacyWrite || hasCompletePair || hasNoChoice,
               let choice = try? SubtitlePreferenceContract.read(subtitleInput),
               let normalized = try? SubtitlePreferenceContract.changes(for: choice) else {
             // Never let a marker-only, false-marker, malformed, or split-write delta partially change the

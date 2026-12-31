@@ -1,5 +1,6 @@
 import CryptoKit
 import DenKit
+import DenLibraryClient
 import Foundation
 import Testing
 @testable import Den
@@ -324,5 +325,58 @@ struct SettingsLogRoundTripTests {
         await tv.sync()
         #expect(keychain.values[.pendingParentalPIN] == nil, "back to the TV's own PIN drops the held change")
         #expect(defaults.object(forKey: ParentalControls.heldCeilingKey) == nil)
+    }
+}
+
+/// The subtitle choice is two members of one row (den-spec preferences-v1): the language, and the marker that says it
+/// was chosen. A profile's TVs carry it through the real log.
+extension SettingsLogRoundTripTests {
+    private static let language = SubtitlePreferenceContract.preferredLanguageKey
+    private static let marker = SubtitlePreferenceContract.explicitPreferenceKey
+
+    private func profileTV(_ device: String, _ defaults: UserDefaults) throws -> LibraryLog {
+        try log(device, SettingsLogBridge(defaults: defaults, secure: Keychain(), scope: .profile) { _ in })
+    }
+
+    private func choice(in defaults: UserDefaults) -> SubtitlePreferenceChoice {
+        ProfilePreferenceStorage.preferences(in: defaults).subtitlePreference
+    }
+
+    private func choose(_ choice: SubtitlePreferenceChoice, in defaults: UserDefaults) throws {
+        ProfilePreferenceStorage.apply(try SubtitlePreferenceContract.changes(for: choice), to: defaults)
+    }
+
+    @Test("a fresh TV takes a subtitle language whose two members were saved apart, and doesn't clear it for the rest")
+    func test_freshTVTakesSubtitleChoiceSavedApart() async throws {
+        // An older client wrote the language alone; the marker followed in a write of its own.
+        try await log("web1", WebSettings(["prefs": [Self.language: .string("en")]])).sync()
+        try await log("web2", WebSettings(["prefs": [Self.marker: .bool(true)]])).sync()
+
+        let defaults = UserDefaults(suiteName: "subtitle-roundtrip-\(UUID())")!
+        try await profileTV("tv02", defaults).sync()
+        #expect(choice(in: defaults) == .language("en"))
+
+        let other = WebSettings(["prefs": [Self.language: nil, Self.marker: nil]])
+        try await log("web3", other).sync()
+        #expect(await other.value("prefs", Self.language) == .string("en"), "the new TV's own push kept the choice")
+        #expect(await other.value("prefs", Self.marker) == .bool(true))
+    }
+
+    @Test("Off reaches a TV on Automatic, and Automatic reaches one on Off")
+    func test_offAndAutomaticTravel() async throws {
+        let (first, second) = (UserDefaults(suiteName: "subtitle-roundtrip-\(UUID())")!,
+                               UserDefaults(suiteName: "subtitle-roundtrip-\(UUID())")!)
+        let (tvA, tvB) = (try profileTV("tv01", first), try profileTV("tv02", second))
+        await tvA.sync()
+        await tvB.sync()
+
+        for wanted in [SubtitlePreferenceChoice.off, .automatic, .language("sv"), .off] {
+            try choose(wanted, in: first)
+            await tvA.sync()
+            await tvB.sync()
+            #expect(choice(in: second) == wanted)
+            await tvA.sync()
+            #expect(choice(in: first) == wanted, "the other TV must not send its old choice back")
+        }
     }
 }

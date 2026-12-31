@@ -31,11 +31,26 @@ extension LibraryLog {
                 changes[row.name, default: [:]][key] = remote.value
                 stamps[row.name, default: [:]][key] = remote.at
             }
+            Self.completeSubtitleChoice(from: row, managed: managed, changes: &changes, stamps: &stamps)
         }
         guard !changes.isEmpty else { return false }
         logKeyChanges(changes["keys"], in: rows)
         try SettingsApplyError.require(await settings.applyDurably(changes, stamps: stamps))
         return true
+    }
+
+    /// The subtitle choice is two members that only mean something together (preferences-v1). Off and Automatic differ
+    /// in the marker alone, so when only the marker changed, the language both sides already agree on goes with it.
+    private static func completeSubtitleChoice(from row: SettingsRow, managed: [String: ConfigValue?],
+                                               changes: inout [String: [String: ConfigValue?]],
+                                               stamps: inout [String: [String: WireStamp]]) {
+        let language = SubtitlePreferenceContract.preferredLanguageKey
+        guard row.name == "prefs", let changed = changes[row.name]?.keys,
+              changed.contains(SubtitlePreferenceContract.explicitPreferenceKey), !changed.contains(language),
+              let remote = row.values[language], case .some(let current) = managed[language],
+              remote.value == current else { return }
+        changes[row.name]?.updateValue(remote.value, forKey: language)
+        stamps[row.name]?[language] = remote.at
     }
 
     private enum SettingsApplyError: Error {
