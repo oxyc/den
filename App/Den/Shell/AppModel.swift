@@ -53,6 +53,8 @@ final class AppModel {
     /// Direct-title decisions retain the dataset provider they asked. A late answer from a provider that has
     /// since been withdrawn or replaced must not authorize work under the replacement.
     @ObservationIgnored var atlasRevision: UInt64 = 0
+    /// The choice of a dataset provider while it is being made (`settledAtlas`); nil once it has been.
+    @ObservationIgnored var datasetSelection: Task<Void, Never>?
 
     /// The subgenre and mood vocabularies the browse catalogue is built from. Read SYNCHRONOUSLY while a
     /// screen composes its rows, so it is fetched once at launch and held here; empty until it arrives, and
@@ -461,6 +463,9 @@ final class AppModel {
                     httpClient: MockStudioAtlasHTTP(mode: mode),
                     baseURL: URL(string: "https://mock-atlas.test")!
                 )
+            } else if environment.mocksKidsHome {
+                atlas = AtlasIndex(httpClient: MockKidsAtlasHTTP(), baseURL: URL(string: "https://mock-atlas.test")!,
+                                   policy: atlasPolicy)
             }
             hasTMDBKey = true
             hasOMDbKey = true   // MockRatings returns full ratings under test

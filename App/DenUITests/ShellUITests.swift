@@ -243,6 +243,33 @@ final class ShellUITests: XCTestCase {
         XCTAssertTrue(Remote.press(.right, in: app, max: 8) { app.focusedLabel == "Owner profile" })
     }
 
+    // A Kid's Home draws den-atlas's reviewed rows and no general one; without that service it offers Retry instead.
+    func test_kidHomeDrawsReviewedRowsOnly() {
+        let kid = ["--profiles", "--preview-kid", "--active-kid", "--parental-pin"]
+        var app = launch(kid + ["--mock-kids-home"])
+        XCTAssertTrue(app.staticTexts["row_Gentle Stories"].waitForExistence(timeout: 15))
+        attachScreenshot(of: app, named: "kids-home")
+        XCTAssertTrue(Remote.press(.down, in: app) { app.focusedIdentifier.hasPrefix("poster_") },
+                      "a reviewed title should be reachable; focused=\(app.focusedIdentifier)")
+        attachScreenshot(of: app, named: "kids-home-rows")
+        XCTAssertFalse(app.staticTexts["row_Trending This Week"].exists)
+
+        app.terminate()
+        app = launch(kid)
+        // By its label: the tab's identifier stands in for the error page's own.
+        let retry = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Retry'")).firstMatch
+        XCTAssertTrue(retry.waitForExistence(timeout: 15))
+        attachScreenshot(of: app, named: "kids-home-unreachable")
+        XCTAssertFalse(app.staticTexts["row_Trending This Week"].exists)
+    }
+
+    private func attachScreenshot(of app: XCUIApplication, named name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
     func test_kidHasPersonalSettingsWithoutHouseholdAdministration() {
         let app = launch(["--profiles", "--preview-kid", "--parental-pin"])
         XCTAssertTrue(app.descendants(matching: .any)["tab_home"].waitForExistence(timeout: 10))

@@ -103,6 +103,21 @@ struct AtlasFilterTests {
         #expect(checked == 6)
     }
 
+    @Test("values OR-ed in one item are normalised, sorted and counted one by one")
+    func test_valueGroups() {
+        let query = { (kind: String, id: String) in AtlasFilter.titlesQuery(items: [AtlasFilterItem(kind, id)]) }
+        #expect(query("decade", "1995|1980") == "sel=decade:1980%7C1990")
+        #expect(query("decade", "1991|1999") == "sel=decade:1990")
+        #expect(query("character", "Mickey Mouse|donald-duck") == "sel=character:donald-duck%7Cmickey-mouse")
+        #expect(query("subgenre", "Heist|Campy/Cult") == "sel=subgenre:Campy%2FCult%7CHeist")
+        for (kind, id) in [("country", "|FR"), ("genre", "18|action"), ("like", "550|680"),
+                           ("structure", "single-day|nonlinear")] {
+            #expect(query(kind, id) == nil, "\(kind):\(id)")
+        }
+        #expect(query("genre", (1...16).map(String.init).joined(separator: "|")) != nil)
+        #expect(query("genre", (1...17).map(String.init).joined(separator: "|")) == nil)
+    }
+
     @Test("a genre, decade or country browse is atlas's; the TV's pure facet browse maps whole")
     func test_expressibleQueries() {
         let genre = DiscoverQuery(mediaType: .movie, genres: [28], primaryGenre: 28, voteCountGte: 50)

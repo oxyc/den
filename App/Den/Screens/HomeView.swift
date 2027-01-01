@@ -23,7 +23,12 @@ final class HomeModel {
     /// The tail and Coming Soon's services as last built, which the next `refilter` draws.
     @ObservationIgnored private var builtCatalog: [DiscoveryCategory] = []
     @ObservationIgnored private var pooledServices: [MediaIdentifier: [String]] = [:]
-    private(set) var hasLoaded = false
+    /// A Kid profile's Home takes its discovery rows from den-atlas's reviewed list alone (`HomeKidsRows.swift`), asked
+    /// of the service this answers; nil for every other profile.
+    @ObservationIgnored let kidsAtlas: (() async -> AtlasIndex?)?
+    /// Those rows, in the order this Kid's library puts them.
+    var kidsShelves: [HomeKidsShelf] = []
+    var hasLoaded = false
     /// Off screen (a title page over Home, another tab) `refilter` publishes nothing, so Home draws nothing; what
     /// changed meanwhile — its own load, a library write — is applied once, by the `refilter` on appearing.
     @ObservationIgnored var onScreen = true
@@ -97,8 +102,9 @@ final class HomeModel {
          serviceReleases: (() async -> HomeReleases.Releases)? = nil,
          serviceArrivals: @escaping () async -> [MediaItem] = { [] },
          serviceComing: @escaping () async -> [PooledTitle] = { [] },
-         savedHome: SavedHome? = nil) {
+         savedHome: SavedHome? = nil, kidsAtlas: (() async -> AtlasIndex?)? = nil) {
         self.discovery = discovery
+        self.kidsAtlas = kidsAtlas
         self.savedHome = savedHome
         self.preferences = preferences
         self.library = library
@@ -154,7 +160,7 @@ final class HomeModel {
     /// Re-fetch the curated spine and service releases together in one pass when the household's services change,
     /// avoiding duplicate chart fetches and back-to-back reshuffles.
     func refreshForServices() async {
-        guard hasLoaded else { return }
+        guard hasLoaded, kidsAtlas == nil else { return }
         comingGeneration &+= 1
         let generation = comingGeneration
         let providerIDs = servicedProviderIDs()
@@ -204,7 +210,7 @@ final class HomeModel {
     }
 
     /// A launch milestone, from the first Home model of the process only (`launchReporter`).
-    private func reportLaunch(_ stage: PerformanceAudit.Stage) {
+    func reportLaunch(_ stage: PerformanceAudit.Stage) {
         if Self.launchReporter == nil { Self.launchReporter = ObjectIdentifier(self) }
         guard Self.launchReporter == ObjectIdentifier(self) else { return }
         PerformanceAudit.report(journey: .launch, stage: stage, route: .home, durationMs: Perf.sinceProcessStart)
@@ -214,6 +220,7 @@ final class HomeModel {
         // Re-entry: refresh the library, don't refetch the rows. Appearing already re-filtered (`onAppear`), and a library
         // the refresh changes re-filters through `LibraryRevisionGate`: a second pass here redrew the page on each return.
         guard !hasLoaded else { await library.refresh(); await continueTask?.value; return }
+        if let kidsAtlas { await loadKidsHome(kidsAtlas); return }
         if savedRows == nil { state = .loading }
         drawSavedWhenDecoded { [weak self] in self?.reportLaunch(.content) }
         let spineSpan = Perf.begin("home: spine on screen")
@@ -315,8 +322,10 @@ final class HomeModel {
         // never be reached. When the spine came back empty the catalog rows draw from the same discovery
         // source and will be empty too, so there is genuinely nothing to show.
         // A restricted profile's curated spine is deliberately empty (TMDB lists carry no maturity evidence); its
-        // shelves are the catalogue tail, which loads from atlas. That is not the missing-key empty state.
-        let next: Loadable<[MediaRow]> = rows.isEmpty && rawRows.isEmpty && !discovery.restrictsToEligible ? .empty : .loaded(rows)
+        // shelves are the catalogue tail, which loads from atlas, or a Kid's reviewed rows. That is not the missing-key
+        // empty state.
+        let spineless = discovery.restrictsToEligible || kidsAtlas != nil
+        let next: Loadable<[MediaRow]> = rows.isEmpty && rawRows.isEmpty && !spineless ? .empty : .loaded(rows)
         // `Loadable` isn't Equatable, so the observation can't skip an equal page: each return redrew the whole page.
         if !Self.sameRows(state, next) { state = next }
     }
@@ -411,7 +420,7 @@ struct HomeView: View {
                     retry: { retryTask() },
                     loadingContent: AnyView(homeSkeleton),
                     content: { rows in
-                        let ranking = self.ranking
+                        let ranking = model.kidsAtlas == nil ? self.ranking : nil
                         // The row the billboard is drawn from, dropped from the shelves below so it isn't shown
                         // twice. atlas's ranking is a pool of its own, so with it every row stays a shelf.
                         let heroRowID = ranking == nil ? Self.heroRow(from: rows)?.id : nil
@@ -420,7 +429,9 @@ struct HomeView: View {
                                 // Kept OUT of the LazyVStack so the billboard isn't recycled while its bottom fade
                                 // is still on screen (a LazyVStack culls a mostly-scrolled-off child, making the
                                 // billboard vanish mid-fade).
-                                if let ranking {
+                                if !model.kidsShelves.isEmpty {
+                                    HomeKidsHero(model: model)
+                                } else if let ranking {
                                     // Until atlas answers: the slides it picked last time, else the row the
                                     // billboard would otherwise be drawn from.
                                     let fallback = Self.heroRow(from: rows)?.items ?? []
@@ -486,6 +497,10 @@ struct HomeView: View {
                                                   loadMore: pager(for: row),
                                                   caption: HomeArrivals.caption(for: row, services: model.comingServices))
                                     }
+                                    ForEach(model.kidsShelves) { shelf in
+                                        PosterRow(title: shelf.row.title, heading: shelf.row.heading, items: [],
+                                                  images: app.images, initialLoader: shelf.pages)
+                                    }
                                     HomeAddonCatalogShelves()
                                     // DT-K — the endless, taste-ordered category tail. In a LazyVStack, only rows
                                     // near the viewport realize, so these self-loading rows cost nothing until
@@ -496,7 +511,8 @@ struct HomeView: View {
                                                   initialLoader: model.catalogFetch(for: cat), primaryGenre: DiscoveryRowFactory.primaryGenre(for: cat))
                                     }
                                 }
-                                .padding(.top, -300)
+                                // Up into the billboard's faded foot; a Kid's Home without reviewed rows has none.
+                                .padding(.top, model.kidsAtlas != nil && model.kidsShelves.isEmpty ? 0 : -300)
                             }
                             .padding(.bottom, 40)
                         }

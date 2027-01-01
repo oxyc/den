@@ -41,7 +41,7 @@ public actor AtlasIndex {
     /// or filter page is passed through this before anyone sees it; every surface drawing one gets the same.
     public typealias Artwork = @Sendable ([MediaItem]) async -> [MediaItem]
 
-    private let client: AddonClient
+    let client: AddonClient
     private let artwork: Artwork?
     private let diagnostics: DenLog
     private var taxonomyMemo: (subgenres: [String], moods: [String])?
@@ -80,7 +80,7 @@ public actor AtlasIndex {
 
     /// Pass incomplete cards through `artwork`. Some Atlas routes return an identity plus artwork but no title;
     /// treating those as drawable leaked placeholders such as `Series #42245` into every client surface.
-    private func drawable(_ cards: [MediaItem]) async -> [MediaItem] {
+    func drawable(_ cards: [MediaItem]) async -> [MediaItem] {
         guard let artwork, cards.contains(where: { $0.posterPath == nil || $0.title.isEmpty }) else { return cards }
         return await artwork(cards)
     }
