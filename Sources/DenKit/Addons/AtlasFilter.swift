@@ -67,14 +67,13 @@ public enum AtlasFilter {
     }
 
     /// The `sel` items, normalised, sorted, spelled and deduplicated; nil for one atlas cannot read, or too many.
+    /// Every value of an OR group counts toward the cap.
     static func selection(_ items: [AtlasFilterItem]) -> [String]? {
         var normal: [AtlasFilterItem] = []
         for item in items {
-            guard let pair = normalise(item.kind, item.id) else { return nil }
+            guard let pair = normaliseGroup(item.kind, item.id) else { return nil }
             normal.append(AtlasFilterItem(pair.0, pair.1, exclude: item.exclude))
         }
-        // UTF-16 order, as the web client's and atlas's own sort compare.
-        let precedes = { (a: String, b: String) in a.utf16.lexicographicallyPrecedes(b.utf16) }
         normal.sort { a, b in
             if a.kind != b.kind { return precedes(a.kind, b.kind) }
             if a.exclude != b.exclude { return !a.exclude }
@@ -86,7 +85,29 @@ public enum AtlasFilter {
             let spelled = "\(item.exclude ? "-" : "")\(item.kind):\(id)"
             if !sel.contains(spelled) { sel.append(spelled) }
         }
-        return sel.count <= maxSelection ? sel : nil
+        let values = sel.reduce(0) { $0 + $1.components(separatedBy: "%7C").count }
+        return values <= maxSelection ? sel : nil
+    }
+
+    /// UTF-16 order, as the web client's and atlas's own sort compare.
+    private static func precedes(_ a: String, _ b: String) -> Bool { a.utf16.lexicographicallyPrecedes(b.utf16) }
+
+    /// `normalise` for an id that may be an OR group of its kind's values (`decade:1930|1940`, either of them): each
+    /// value normalised alone, sorted and kept once. nil where one cannot be read, where they fall in two kinds (the
+    /// retired `structure`), and for a "Like", which atlas never groups.
+    ///
+    /// atlas's canonical group has a literal `|`, which a `URL` cannot carry. It goes out as `%7C`, the spelling atlas
+    /// answers as the same question but keeps for a minute instead of an hour.
+    static func normaliseGroup(_ rawKind: String, _ rawID: String) -> (String, String)? {
+        var kind: String?
+        var ids: Set<String> = []
+        for raw in rawID.split(separator: "|", omittingEmptySubsequences: false) {
+            guard let pair = normalise(rawKind, String(raw)), kind == nil || kind == pair.0 else { return nil }
+            kind = pair.0
+            ids.insert(pair.1)
+        }
+        guard let kind, ids.count == 1 || kind != "like" else { return nil }
+        return (kind, ids.sorted(by: precedes).joined(separator: "|"))
     }
 
     /// A kind and an id as atlas spells them, or nil for an id the kind cannot read. An unknown kind is kept,
