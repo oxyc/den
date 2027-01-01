@@ -124,7 +124,7 @@ extension AppModel {
         var clients = addonClients
         clients.transports.descriptor = services.descriptorHTTP
         clients.transports.index = services.atlasHTTP
-        Task.detached(priority: .utility) { [weak self, state = featureIndex, clients] in
+        datasetSelection = Task.detached(priority: .utility) { [weak self, state = featureIndex, clients] in
             for directory in services.staleCaches { try? FileManager.default.removeItem(at: directory) }
             // The descriptor an older build kept to rebuild the index from cached blobs on a cold start.
             // It is now fetched conditionally through the HTTP cache instead, so this is dead bytes.
@@ -162,12 +162,23 @@ extension AppModel {
             let indexBase = state.indexBase()
             await MainActor.run {
                 guard let self, self.featureIndex.isCurrent(selection: selection) else { return }
+                self.datasetSelection = nil
                 self.recommendBase = state.recommendBase()
                 self.useAtlas(indexBase.map {
                     AtlasIndex(client: clients.index(base: $0), artwork: self.artworkHydrator)
                 })
             }
         }
+    }
+
+    /// The dataset service, once the choice of one has been made; nil when none answered. Asked again after such a
+    /// choice (a Retry), it chooses anew.
+    func settledAtlas() async -> AtlasIndex? {
+        if atlas == nil, datasetSelection == nil, !AppEnvironment.current.isTestRun {
+            startFeatureIndexLoad(addons: addonStore, registry: addonRegistry)
+        }
+        while let selection = datasetSelection, !Task.isCancelled { await selection.value }
+        return atlas
     }
 
     /// Install the production AddonStore → dataset selection → Airing authority bridge. The callback is installed

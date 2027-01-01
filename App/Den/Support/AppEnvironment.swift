@@ -23,6 +23,8 @@ struct AppEnvironment {
     let startupDeepLink: URL?
     let mockMode: MockMode
     let studioMockMode: StudioMockMode?
+    /// UI tests: a den-atlas that keeps reviewed rows for a Kid profile's Home.
+    let mocksKidsHome: Bool
     /// Forces the (production-default) empty Sources provider, to test that an empty
     /// Sources screen still navigates back instead of letting focus escape to the tabs.
     let emptySources: Bool
@@ -58,6 +60,7 @@ struct AppEnvironment {
     init(arguments: [String], environment: [String: String] = [:]) {
         isUITesting = arguments.contains("--uitesting")
         isTestRun = TestRunEdgeGuard.isTestRun(arguments: arguments, environment: environment)
+        mocksKidsHome = arguments.contains("--mock-kids-home")
         emptySources = arguments.contains("--empty-sources")
         uncachedSources = arguments.contains("--uncached-sources")
         undeliverableSources = arguments.contains("--undeliverable-sources")

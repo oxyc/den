@@ -202,7 +202,8 @@ extension HomeModel {
             let page = await savedHome.page.value
             guard !Task.isCancelled, let self else { return }
             if !continueLanded { keptContinue = continuing }
-            guard let page, !hasLoaded, savedRows == nil else { return }
+            // A Kid's Home draws only the rows kept for it, so a page saved before it did is not put up again.
+            guard let page, !hasLoaded, savedRows == nil, kidsAtlas == nil else { return }
             savedRows = page
             refilter()
             DenLog.shared.info(.perf, "launch: home saved rows on screen (\(page.count) rows) at \(Perf.sinceProcessStartText)")

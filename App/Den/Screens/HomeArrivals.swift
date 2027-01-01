@@ -51,6 +51,7 @@ extension HomeModel {
                          serviceReleases: { await HomeReleases.load(services: picks(), charts: charts()) },
                          serviceArrivals: { await HomeReleases.arrivals(services: picks(), charts: charts()) },
                          serviceComing: { await HomeReleases.comingSoon(services: picks(), charts: charts()) },
-                         savedHome: app.activeProfile.savedHome)
+                         savedHome: app.activeProfile.savedHome,
+                         kidsAtlas: app.activeProfile.mode == .kid ? { await app.settledAtlas() } : nil)
     }
 }
