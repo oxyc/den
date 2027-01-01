@@ -1092,6 +1092,7 @@ struct RootView: View { // swiftlint:disable:this type_body_length
         }
         .accessibilityIdentifier("main_tabbar")
         .parentalUnlockPrompt(router: router, app: model)
+        .episodeLimitMessage(router: router, app: model)
         .alert("Progress not saved", isPresented: dismissedProgressPresented) {
             Button("Try Again") { router.retryDismissedProgress() }
                 .disabled(!router.dismissedProgressRetryAvailable)
@@ -1115,6 +1116,7 @@ struct RootView: View { // swiftlint:disable:this type_body_length
             router.setSettingsAuthority(settingsRouteAuthority)
             // Before any deep link: every play of a title passes the parental limit.
             router.parentalGate = { [model] id in await model.parentalBlocks(id) }
+            router.episodeLimitReached = { [model] in model.activeProfile.episodeLimit?.isReached() == true }
             if let link = AppEnvironment.current.startupDeepLink ?? openOnAppear {
                 handleURL(link)
             }

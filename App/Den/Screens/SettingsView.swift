@@ -287,6 +287,9 @@ struct SettingsView: View {
                 Text("Hidden genres, languages, and titles are removed from Home, Browse, and Search. "
                      + "Watched titles you hide stay under Watchlist → Watched.")
             }
+            if app.activeProfile.mode == .kid {
+                EpisodeLimitSection(defaults: app.activeProfile.preferences.storageDefaults)
+            }
 
             if app.activeProfile.mode == .owner {
                 Section("Guest access") {

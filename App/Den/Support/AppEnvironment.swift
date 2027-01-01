@@ -44,6 +44,8 @@ struct AppEnvironment {
     /// UI-test-only selection seed. Written through the production selection store after `--reset-profiles`, so
     /// role-aware journeys start from a deterministically restored Kid rather than racing focus-driven setup.
     let seedsActiveKidProfile: Bool
+    /// UI-test-only: the preview Kid has watched this sitting's episodes (`EpisodeLimit`).
+    let seedsReachedEpisodeLimit: Bool
     /// `--render-benchmark` (`make perf-ui`): keep the animations the other UI tests switch off, and time how each
     /// screen draws, writing its `perf: screen` line to the system log for the benchmark to read back.
     let isRenderBenchmark: Bool
@@ -68,10 +70,12 @@ struct AppEnvironment {
         previewsKidProfile = arguments.contains("--preview-kid")
         seedsPersistentKidProfile = isUITesting && arguments.contains("--persistent-kid")
         seedsActiveKidProfile = isUITesting && arguments.contains("--active-kid")
+        seedsReachedEpisodeLimit = isUITesting && arguments.contains("--episode-limit-reached")
 #else
         previewsKidProfile = false
         seedsPersistentKidProfile = false
         seedsActiveKidProfile = false
+        seedsReachedEpisodeLimit = false
 #endif
         if let i = arguments.firstIndex(of: "--deeplink"), i + 1 < arguments.count {
             startupDeepLink = URL(string: arguments[i + 1])

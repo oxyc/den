@@ -47,5 +47,22 @@ enum PreviewKidProfile {
             contentPolicy: ProfileContentPolicy(maximumAge: 12, unknownRatings: .block),
             capabilities: .previewKid, ownerPolicy: ownerPolicy)
     }
+
+    /// `--episode-limit-reached`: finish this sitting's episodes for `kid`.
+    static func reachEpisodeLimit(_ kid: ProfileSession) {
+        for _ in 0..<EpisodeLimit.episodes {
+            kid.episodeLimit?.finished(UUID().uuidString, play: UUID(), resumed: false)
+        }
+    }
+
+    /// The den-atlas that launch asks: it finds every title fit for the Kid, so an episode gets as far as the limit.
+    struct ApprovingAtlasHTTP: HTTPClient {
+        func data(for request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+            let isTitle = request.url?.path.hasPrefix("/index/title/") == true
+            let response = HTTPURLResponse(url: request.url!, statusCode: isTitle ? 200 : 404, httpVersion: "HTTP/1.1",
+                                           headerFields: ["Content-Type": "application/json"])!
+            return (Data(#"{"minimumAge":0,"maturityRatings":[],"eligible":true}"#.utf8), response)
+        }
+    }
 }
 #endif
