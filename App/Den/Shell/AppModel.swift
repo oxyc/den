@@ -874,6 +874,11 @@ extension AppModel {
            let root = Self.previewKidStorageRoot(for: .current) {
             kid = try? PreviewKidProfile.open(root: root, defaultsPrefix: "fi.oxy.den.profiles.preview-kid",
                                               ownerPolicy: parentalControls, deviceIdentity: deviceIdentity)
+            if let kid, AppEnvironment.current.seedsReachedEpisodeLimit {
+                PreviewKidProfile.reachEpisodeLimit(kid)
+                atlas = AtlasIndex(httpClient: PreviewKidProfile.ApprovingAtlasHTTP(),
+                                   baseURL: URL(string: "https://mock-atlas.test")!, policy: atlasPolicy)
+            }
         } else {
             kid = nil
         }

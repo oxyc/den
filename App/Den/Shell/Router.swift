@@ -143,6 +143,11 @@ final class Router { // swiftlint:disable:this type_body_length
     func cancelBlockedOpen() {
         blockedOpen = nil
     }
+    /// Whether a Kid's sitting has had its episodes (`EpisodeLimit`). Every episode passes it here before it starts,
+    /// whoever started it. nil (tests, previews) limits nothing.
+    var episodeLimitReached: (@MainActor () -> Bool)?
+    /// The episode that limit stopped, behind its message (`EpisodeLimitView`) until that is answered.
+    private(set) var limitedPlay: PlayRoute?
     /// Titles whose parental check is running. The check is asynchronous, so a second press of Play meanwhile would
     /// otherwise start a second check and present the player twice.
     private var checking: Set<MediaIdentifier> = []
@@ -339,6 +344,13 @@ final class Router { // swiftlint:disable:this type_body_length
         // cover cleared its binding and before `playerClosed` arrived. Its rejected receipt can still be retried, but
         // neither Retry nor Leave Unsaved may resurrect the abandoned episode behind this play.
         invalidateContinuationForManualPlay()
+        guard !stoppedByEpisodeLimit(route) else { return }
+        if limitedPlay != nil {
+            // The limit's message is a cover too: this play starts once that has closed (`advanceIfPending`).
+            limitedPlay = nil
+            pendingManual = route
+            return
+        }
         guard playRoute != nil else {
             publish(route)
             DenLog.shared.notice(.player, "play[\(route.logID)] published full-screen cover route")
@@ -472,9 +484,34 @@ final class Router { // swiftlint:disable:this type_body_length
     }
 
     private func publish(_ route: PlayRoute) {
+        guard !stoppedByEpisodeLimit(route) else { return }
         playbackClaimGeneration &+= 1
         activePlaybackRouteID = route.id
         playRoute = route
+    }
+
+    /// Whether the limit stops this play; its message then takes the episode's place. An episode sent from another
+    /// device while something plays is only refused, so the limit never cuts off what is on screen.
+    private func stoppedByEpisodeLimit(_ route: PlayRoute) -> Bool {
+        guard EpisodeLimit.isEpisode(route.mediaID, addon: route.addonVideo, isLive: route.addonIsLive),
+              episodeLimitReached?() == true else { return false }
+        DenLog.shared.notice(.player, "play[\(route.logID)] stopped by the episode limit: active=\(playRoute != nil)")
+        route.results?.failed(.notAllowed)
+        if playRoute == nil { limitedPlay = route }
+        return true
+    }
+
+    /// Play the episode the limit stopped, after the Owner PIN allowed more.
+    func resumeLimitedPlay() {
+        guard let route = limitedPlay else { return }
+        present(route)
+    }
+
+    /// Drop the episode the limit stopped and go to Home.
+    func leaveLimitedPlay() {
+        limitedPlay = nil
+        resetPath(for: .home)
+        selection = AppTab.home.rawValue
     }
 
     /// The viewer pressed something on the remote: someone is watching, so the streak starts over.
@@ -595,6 +632,7 @@ final class Router { // swiftlint:disable:this type_body_length
         dismissedProgressRecoveryPresented = false
         blockedPlay = nil
         blockedOpen = nil
+        limitedPlay = nil
         checking.removeAll()
         pendingSearch = nil
         consecutiveAutoAdvances = 0

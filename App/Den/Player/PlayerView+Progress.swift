@@ -224,9 +224,8 @@ extension PlayerView {
         // one. Movies keep the higher 30 s bar: a movie has no previous-episode fallback problem, and 8 s would
         // drop briefly-sampled movies into Continue Watching (which has no fraction floor, unlike episodes).
         let episodeBar = seasonNumber != nil && episodeNumber != nil
-        guard let fraction = Self.persistableFraction(model, content: episodeBar ? .episode : .movie) else {
-            return false
-        }
+        guard let fraction = Self.persistableFraction(model, content: episodeBar ? .episode : .movie) else { return false }
+        noteEpisodeLimit(target.profile, fraction: fraction, playing: periodic && model.state == .playing)
         // Remember which source is playing, so resume returns to it (#1).
         let index = model.currentStreamIndex
         // Identified by opaque Hearth source option or release filename rather than play URL, so resume

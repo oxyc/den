@@ -381,6 +381,30 @@
       "es": { "stringUnit": { "state": "translated", "value": "PIN incorrecto." } },
       "sv": { "stringUnit": { "state": "translated", "value": "Fel PIN-kod." } }
     } },
+    "Time for a break": { "localizations": {
+      "es": { "stringUnit": { "state": "translated", "value": "Hora de descansar" } },
+      "sv": { "stringUnit": { "state": "translated", "value": "Dags för en paus" } }
+    } },
+    "That was the last episode for now. The next one will be here later.": { "localizations": {
+      "es": { "stringUnit": { "state": "translated", "value": "Ese fue el último episodio por ahora. El siguiente te espera para más tarde." } },
+      "sv": { "stringUnit": { "state": "translated", "value": "Det var det sista avsnittet för den här gången. Nästa finns kvar till senare." } }
+    } },
+    "Back to Home": { "localizations": {
+      "es": { "stringUnit": { "state": "translated", "value": "Volver al inicio" } },
+      "sv": { "stringUnit": { "state": "translated", "value": "Tillbaka till Hem" } }
+    } },
+    "Watch two more": { "localizations": {
+      "es": { "stringUnit": { "state": "translated", "value": "Ver dos más" } },
+      "sv": { "stringUnit": { "state": "translated", "value": "Titta på två till" } }
+    } },
+    "Stop after two episodes": { "localizations": {
+      "es": { "stringUnit": { "state": "translated", "value": "Parar después de dos episodios" } },
+      "sv": { "stringUnit": { "state": "translated", "value": "Stanna efter två avsnitt" } }
+    } },
+    "The Owner PIN allows two more. Two hours without playing start the count over. Only on this Apple TV.": { "localizations": {
+      "es": { "stringUnit": { "state": "translated", "value": "El PIN de propietario permite dos más. Tras dos horas sin reproducir nada, la cuenta vuelve a empezar. Solo en este Apple TV." } },
+      "sv": { "stringUnit": { "state": "translated", "value": "Ägarens PIN-kod ger två till. Efter två timmar utan uppspelning börjar räkningen om. Gäller bara den här Apple TV:n." } }
+    } },
     "Discard Saved Attempt": { "localizations": {
       "es": { "stringUnit": { "state": "translated", "value": "Descartar intento guardado" } },
       "sv": { "stringUnit": { "state": "translated", "value": "Kassera sparat försök" } }
